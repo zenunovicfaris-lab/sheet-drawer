@@ -97,6 +97,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .bench { padding-block: 16px 64px; }
 .bench-head { display: grid; gap: 8px; margin-bottom: 24px; }
 .crumb { font-size: 0.9375rem; }
+.crumb { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .crumb a { display: inline-block; padding-block: 4px; }
 .maker { display: grid; grid-template-columns: minmax(0, 1fr) 336px; grid-template-rows: auto auto 1fr; column-gap: 48px; align-items: start; }
 .maker-sheet { grid-column: 1; grid-row: 1 / span 3; min-width: 0; }
@@ -142,6 +143,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .head { padding-block: 28px 36px; display: grid; gap: 16px; }
 .jump { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .jump a { display: inline-block; padding-block: 8px; }
+.jump [aria-current] { font-weight: 700; text-decoration: none; }
+.tight .group:first-child { border-top: 1px solid var(--line); }
 .group { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px 48px; padding-block: 40px; }
 .group + .group { border-top: 1px solid var(--line); }
 .group h2 { font-size: 1.375rem; }
@@ -173,6 +176,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .grid12 .hit { background: var(--blue); color: var(--paper); font-weight: 700; }
 .says { font: 700 clamp(2.5rem, 2rem + 2vw, 3.75rem)/1 var(--book); margin-block: 12px 20px; font-variant-numeric: lining-nums; }
 .grades { columns: 2; column-gap: 32px; margin-top: 28px; }
+.grades + .btn { margin-top: 8px; }
 .grades li { break-inside: avoid; }
 .grades > li { margin-bottom: 20px; }
 .grades a { display: inline-block; padding-block: 4px; line-height: 1.3; }

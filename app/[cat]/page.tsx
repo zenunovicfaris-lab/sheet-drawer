@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Json, Thumb, Top } from "@/components/bits";
 import { CATS, groups, inCat, imgOf, path, type Cat } from "@/lib/catalog";
+import { GRADES } from "@/lib/grades";
 import { SITE } from "@/lib/site";
 
 type Props = { params: Promise<{ cat: string }> };
@@ -21,6 +22,7 @@ export default async function Category({ params }: Props) {
         <div className="pad"><div className="wrap head">
           <h1>{c.h1}</h1>
           {gs.length > 2 && <nav className="jump" aria-label="On this page">{gs.map(({ g }, i) => <a key={g} href={`#g${i}`}>{g}</a>)}</nav>}
+          {(cat === "math" || cat === "writing") && <nav className="jump" aria-label="By grade">{GRADES.map((g) => <a key={g.slug} href={`/worksheets/${g.slug}`}>{g.name}</a>)}</nav>}
         </div></div>
         <div className="wrap">
           {gs.map(({ g, items }, i) => (

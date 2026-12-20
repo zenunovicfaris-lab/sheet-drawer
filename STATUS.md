@@ -14,10 +14,11 @@ Sajt ni u jednom trenutku ne smije odavati da ga je napravio AI. Svaki krug se p
 - Krug 6: 109 izmjena teksta od urednika, 12 činjeničnih grešaka ispravljeno, test zabranjuje isti pasus na dvije stranice
 - Krug 7: potražnja iz Googleovih prijedloga (`D:\projekti\ideje\printables\GOOGLE-PRIJEDLOZI-2026-12-20.txt`); cijela 2027., kvartali, faktura, račun, recepti, oznake, mjera za prsten, uglomjer, periodni sistem, z-tabela, temperature
 - Krug 8: kategorija Maps (SAD, svijet, kontinenti, glavni gradovi), tekstualni zadaci 1–5. razred, 8 novih osmosmjerki; podaci mapa se učitavaju samo na mapama (310 KB manje po stranici)
-- Stanje: 256 objavljenih + 64 u redu = 320 stranica, 734 PDF-a, 1.689 provjerenih linkova
+- Krug 9: osam stranica po razredima, početna s ručno biranim listovima, nova About stranica
+- Stanje: 264 objavljenih + 64 u redu = 320 stranica, 734 PDF-a, 1.689 provjerenih linkova
 
 ## Red poslova
-1. Stranice po razredima (npr. "3rd grade math worksheets"), jer to ljudi najviše traže
+1. Treći nezavisan pregled (dizajn, UX, upotreba tastature) u toku
 2. Još stranica po potražnji
 3. SEO: naslovi, opisi, strukturirani podaci, slike, interni linkovi
 4. Brzina (Lighthouse) i pristupačnost

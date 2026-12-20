@@ -5,6 +5,7 @@ import sharp from "sharp";
 import { PAGES, fileOf, imgOf, path } from "../lib/catalog";
 import { renderKind } from "../lib/kinds";
 import { toPdf } from "../lib/pdf";
+import { GRADES } from "../lib/grades";
 import { SITE } from "../lib/site";
 import { FILES, loadFonts, rasterizer } from "./raster";
 
@@ -34,7 +35,7 @@ if (todo.length) {
   }));
 }
 // Remove files that no longer belong to a page.
-fs.writeFileSync("public/search.json", JSON.stringify(PAGES.map((p) => [p.h1, path(p), p.grade ?? p.group])));
+fs.writeFileSync("public/search.json", JSON.stringify([...GRADES.map((g) => [g.h1, `/worksheets/${g.slug}`, "All sheets"]), ...PAGES.map((p) => [p.h1, path(p), p.grade ?? p.group])]));
 const keep = new Set(jobs.flatMap((j) => [j.pdf, j.img, j.img.replace(".webp", "-s.webp")]));
 for (const d of ["files", "img"]) for (const f of fs.readdirSync(`public/${d}`)) if (!f.startsWith(".") && !keep.has(`/${d}/${f}`)) fs.rmSync(`public/${d}/${f}`);
 fs.writeFileSync(stampFile, JSON.stringify(stamps));

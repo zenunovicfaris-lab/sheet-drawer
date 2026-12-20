@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Json, Swatch, Top } from "@/components/bits";
 import { Namer, TimesTable } from "@/components/home";
-import { find, inCat, path, type Page } from "@/lib/catalog";
+import { find, inCat, path } from "@/lib/catalog";
+import { GRADES } from "@/lib/grades";
 import { MONTHS, daysIn, dow, holidays } from "@/lib/dates";
 import { svgInner } from "@/lib/draw";
 import { renderKind } from "@/lib/kinds";
@@ -16,13 +17,15 @@ export const metadata: Metadata = {
 
 const PAPERS: [slug: string, x?: number, y?: number][] = [["graph-paper-quarter-inch"], ["college-ruled-paper", 40, 60], ["isometric-graph-paper"], ["blank-sheet-music", 20, 40], ["dot-grid-paper"], ["hexagon-graph-paper"], ["metric-graph-paper-1-cm"], ["primary-writing-paper", 20, 60]];
 const PLAY = ["easy-sudoku", "hard-sudoku", "easy-mazes", "hard-mazes", "animals-word-search", "winter-word-search", "bingo-cards", "dots-and-boxes"];
-const GRADES = ["Kindergarten", "Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5"];
 
-/** Up to n sheets, from as many different groups as possible. */
-function firsts(ps: Page[], n: number) {
-  const seen: Record<string, number> = {};
-  return ps.map((p, i) => ({ p, k: (seen[p.group] = (seen[p.group] ?? -1) + 1) * 1000 + i })).sort((a, b) => a.k - b.k).slice(0, n).map((x) => x.p);
-}
+const PICKS: Record<string, string[]> = {
+  kindergarten: ["hundreds-chart", "addition-within-10", "subtraction-within-10", "comparing-numbers-to-20"],
+  "1st-grade": ["addition-within-20", "subtraction-within-20", "telling-time-to-the-hour", "first-grade-word-problems"],
+  "2nd-grade": ["2-digit-addition-with-regrouping", "2-digit-subtraction-with-regrouping", "counting-coins", "telling-time-to-five-minutes"],
+  "3rd-grade": ["multiplication-chart-1-12", "100-multiplication-facts", "dividing-by-7", "third-grade-word-problems"],
+  "4th-grade": ["long-division-with-remainders", "2-digit-by-2-digit-multiplication", "equivalent-fractions", "printable-protractor"],
+  "5th-grade": ["adding-fractions-different-denominators", "adding-decimals", "order-of-operations", "fifth-grade-word-problems"],
+};
 
 function Month({ y, m }: { y: number; m: number }) {
   const fed = new Set(holidays(y).filter((h) => h.federal && h.m === m).map((h) => h.d));
@@ -63,10 +66,10 @@ export default function Home() {
           <div>
             <h2>Math sheets, with the answers</h2>
             <ul className="grades">
-              {GRADES.map((g) => (
-                <li key={g}>
-                  <h3>{g}</h3>
-                  <ul>{firsts(math.filter((p) => p.grade === g), 4).map((p) => <li key={p.slug}><a href={path(p)}>{p.name}</a></li>)}</ul>
+              {GRADES.slice(1, 7).map(({ slug, name }) => (
+                <li key={slug}>
+                  <h3><a href={`/worksheets/${slug}`}>{name}</a></h3>
+                  <ul>{PICKS[slug].map((x) => find("math", x)!).map((p) => <li key={p.slug}><a href={path(p)}>{p.name}</a></li>)}</ul>
                 </li>
               ))}
             </ul>
