@@ -11,10 +11,11 @@ Sajt ni u jednom trenutku ne smije odavati da ga je napravio AI. Svaki krug se p
 - Krug 3: nezavisan pregled (nalaz: dizajn prolazi, tekst odaje mašinu), tekstovi prerađeni
 - Krug 4: pisana slova, razlomci, decimale, negativni brojevi, jednačine, novac, dijeljenje po brojevima, kartice, tabele, školska godina, upis vlastitih datuma u kalendar
 - Krug 5: Lighthouse 99–100 brzina, 100 pristupačnost; testovi od 100 zadataka, sight words, organizatori, diplome, kartice, tabovi
+- Krug 6: 109 izmjena teksta od urednika, 12 činjeničnih grešaka ispravljeno, test zabranjuje isti pasus na dvije stranice
 - Stanje: 217 objavljenih + 64 u redu = 281 stranica, 636 PDF-ova, 1.464 provjerena linka
 
 ## Red poslova
-1. Primijeniti nalaz drugog pregleda teksta (u toku)
+1. Provjeriti pravu potražnju (Semrush) i prema njoj dodati stranice
 2. Još stranica po potražnji
 3. SEO: naslovi, opisi, strukturirani podaci, slike, interni linkovi
 4. Brzina (Lighthouse) i pristupačnost

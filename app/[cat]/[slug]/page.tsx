@@ -52,6 +52,7 @@ export default async function SheetPage(props: Props) {
           <div className="six">{related(p).map((q) => <Thumb key={q.slug} page={q} />)}</div>
         </div></section>
       </main>
+      <Json data={{ "@context": "https://schema.org", "@type": "WebPage", name: p.title, description: p.desc, url: SITE.url + path(p), isAccessibleForFree: true, primaryImageOfPage: { "@type": "ImageObject", contentUrl: SITE.url + imgOf(p), caption: p.h1 } }} />
       <Json data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Home", ""], [c.name, `/${p.cat}`], [p.h1, path(p)]].map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE.url + u })) }} />
     </>
   );

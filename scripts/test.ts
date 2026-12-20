@@ -138,6 +138,10 @@ for (const key of ["title", "desc", "h1", "lead"] as const) {
   }
 }
 assert.equal(new Set(ALL.map((p) => p.cat + p.slug)).size, ALL.length);
+// No paragraph may appear on two pages.
+const para = new Map<string, string>(), twice: string[] = [];
+for (const p of ALL) for (const b of p.body) for (const t of b.p) { if (para.has(t)) twice.push(`${p.slug} = ${para.get(t)}: ${t}`); para.set(t, p.slug); }
+assert.equal(twice.length, 0, `paragraphs used twice:\n${twice.join("\n")}`);
 for (const p of ALL) {
   for (const b of p.body) assert.ok(b.p.length || b.rows?.length, `empty block in ${p.slug}: ${b.h}`);
   assert.ok(p.title.length <= 75, `title too long (${p.title.length}): ${p.title}`);
