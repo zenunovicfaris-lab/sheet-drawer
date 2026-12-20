@@ -2,6 +2,7 @@ import { DAYS, MONTHS, closures, daysIn, dow, holidays, weekdaysIn } from "./dat
 import type { Opts } from "./kinds";
 import { CLASSROOM } from "./classroom";
 import "./maps-data";
+import { CHRISTMAS } from "./christmas";
 import { EVERYDAY } from "./everyday";
 import { MORE_WORDS, PLACE_PAGES } from "./places";
 import { LOG_PAGES } from "./planners";
@@ -326,6 +327,7 @@ const games: Page[] = [
   searchPage("summer", "Summer", "For the car", "Clip a few pages to a board before a long drive. The easy level can be done with a marker if the road is bumpy."),
   searchPage("fall", "Fall", "Words worth explaining", "Younger children may not know orchard, cider or harvest. Read the list together before starting."),
   ...MORE_WORDS.map(([topic, name, , h, p]) => searchPage(topic, name, h, p)),
+  { ...searchPage("christmas", "Christmas", "Two levels, one page", "Print the easy one on the front and the hard one on the back. Fast finishers just turn it over."), group: "Christmas" },
   Q("bingo-cards", "bingo", "Bingo cards 1 to 75", "Bingo Cards 1 to 75", "Bingo", {}, "Four cards on a page, all different.", [v("set-1", "4 cards", {}), v("set-10", "40 cards", { pages: 10, seed: 2 }), v("no-free", "Without the free space", { free: "no", seed: 3 })], "How the numbers are placed", "B has 1 to 15, I has 16 to 30, N has 31 to 45, G has 46 to 60 and O has 61 to 75. The columns on every card follow this rule, so callers can say the letter first.", "How many to print", "One page is enough for four players. Set Pages to 10 for forty cards, and cut them apart with a paper trimmer."),
   Q("blank-bingo-cards", "bingo", "Blank bingo cards", "Blank Bingo Cards", "Bingo", { numbers: "no" }, "Empty squares for your own words, names or sums.", [v("free", "With a free space", { numbers: "no" }), v("no-free", "Without the free space", { numbers: "no", free: "no" })], "Ideas for the classroom", "Write sight words, answers to times tables or the names of students. You read the question, and players mark the answer.", "Let them fill it in", "Put 30 words on the board and have each child choose 24 for their own card. Everyone ends up with a different card."),
   Q("bingo-call-sheet", "calls", "Bingo call sheet", "Bingo Call Sheet", "Bingo", {}, "All 75 calls, to cut apart or to check off.", [v("calls", "1 to 75", {})], "Two ways to use it", "Cut the squares apart and draw them from a bowl. Or keep the page whole and cross off each number as you call it.", "Checking a winner", "Ask the winner to read their numbers aloud and find them on your sheet."),
@@ -378,7 +380,7 @@ const schoolYear = (y: number): Page => ({ cat: "calendars", slug: `${y}-${y + 1
   body: [{ h: "Fill in from your district", p: [`First day, last day, breaks and teacher workdays are different in every district, so they aren't printed here. Copy them from your school's website once the ${y}–${y + 1} calendar is posted.`] }, { h: "Dates that are the same everywhere", p: [], rows: [...holidays(y).filter((h) => h.m >= 8).map((h) => [h, y] as const), ...holidays(y + 1).filter((h) => h.m < 8).map((h) => [h, y + 1] as const)].filter(([h]) => h.federal).map(([h, yy]) => [`${MONTHS[h.m - 1]} ${h.d}, ${yy}`, DAYS[dow(yy, h.m, h.d)], h.short]) }] });
 
 // ---------- classroom
-const classroom: Page[] = [...CLASSROOM, ...EVERYDAY, ...PLACE_PAGES].map((s) => one(s.slug, s.kind, s.name, s.title, s.group, s.grade ?? "", s.opts, s.lead, s.variants.map(([id, label, o]) => v(id, label, o)), s.body.map(([h, p]) => ({ h, p: [p] })), s.cat, s.h1 ?? s.name));
+const classroom: Page[] = [...CLASSROOM, ...EVERYDAY, ...PLACE_PAGES, ...CHRISTMAS].map((s) => one(s.slug, s.kind, s.name, s.title, s.group, s.grade ?? "", s.opts, s.lead, s.variants.map(([id, label, o]) => v(id, label, o)), s.body.map(([h, p]) => ({ h, p: [p] })), s.cat, s.h1 ?? s.name));
 
 // ---------- release queue: one page a day, letters first with 2028 months in between
 const queue: Page[] = [];
@@ -401,6 +403,7 @@ export const inCat = (c: Cat) => PAGES.filter((p) => p.cat === c);
 export const find = (cat: string, slug: string) => PAGES.find((p) => p.cat === cat && p.slug === slug);
 export const groups = (ps: Page[]) => [...new Set(ps.map((p) => p.group))].map((g) => ({ g, items: ps.filter((p) => p.group === g) }));
 export function related(p: Page): Page[] {
+  if (p.group === "Christmas") { const x = PAGES.filter((q) => q.group === p.group && q !== p), i = PAGES.filter((q) => q.group === p.group).indexOf(p); return [...x.slice(i), ...x.slice(0, i)].slice(0, 6); }
   const same = PAGES.filter((q) => q !== p && q.cat === p.cat), g = same.filter((q) => q.group === p.group);
   const at = PAGES.filter((q) => q.cat === p.cat && q.group === p.group).indexOf(p);
   const near = [...g.slice(Math.max(0, at - 2), at), ...g.slice(at, at + 4)];

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Json, Swatch, Top } from "@/components/bits";
+import { Swatch, Thumb, Top } from "@/components/bits";
 import { Namer, TimesTable } from "@/components/home";
-import { find, inCat, path } from "@/lib/catalog";
+import { PAGES, find, inCat, path } from "@/lib/catalog";
 import { GRADES } from "@/lib/grades";
 import { MONTHS, daysIn, dow, holidays } from "@/lib/dates";
 import { svgInner } from "@/lib/draw";
 import { renderKind } from "@/lib/kinds";
+import { season } from "@/lib/season";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -61,6 +62,13 @@ export default function Home() {
           </div>
         </div></div>
 
+        {season() && (
+          <section className="wrap xmas">
+            <div className="xmas-head"><h2>Christmas letters, lists and games</h2><a href="/christmas">All Christmas sheets</a></div>
+            <div className="six">{["letter-to-santa", "christmas-list", "christmas-color-by-number", "christmas-bingo", "christmas-countdown", "thank-you-notes"].map((x) => PAGES.find((p) => p.slug === x)!).map((p) => <Thumb key={p.slug} page={p} />)}</div>
+          </section>
+        )}
+
         <section className="wrap sums">
           <TimesTable />
           <div>
@@ -98,7 +106,6 @@ export default function Home() {
           </div>
         </div></section>
       </main>
-      <Json data={{ "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: SITE.url }} />
     </>
   );
 }

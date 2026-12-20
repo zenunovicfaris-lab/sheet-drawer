@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Ad } from "@/components/ads";
 import { Json, Thumb, Top } from "@/components/bits";
 import { groups, imgOf, path, type Page } from "@/lib/catalog";
 import { GRADES, ofGrade } from "@/lib/grades";
@@ -39,6 +40,7 @@ export default async function GradePage(props: Props) {
             </section>
           ))}
         </div>
+        <Ad unit="list" />
       </main>
       <Json data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: g.h1, url: `${SITE.url}/worksheets/${g.slug}`, hasPart: ps.map((p) => ({ "@type": "WebPage", name: p.h1, url: SITE.url + path(p) })) }} />
     </>

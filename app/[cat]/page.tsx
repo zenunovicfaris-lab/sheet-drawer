@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Ad } from "@/components/ads";
 import { Json, Thumb, Top } from "@/components/bits";
 import { CATS, groups, inCat, imgOf, path, type Cat } from "@/lib/catalog";
 import { GRADES } from "@/lib/grades";
@@ -32,6 +33,7 @@ export default async function Category({ params }: Props) {
             </section>
           ))}
         </div>
+        <Ad unit="list" />
       </main>
       <Json data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: c.h1, url: `${SITE.url}/${cat}`, hasPart: inCat(cat).map((p) => ({ "@type": "WebPage", name: p.h1, url: SITE.url + path(p) })) }} />
     </>

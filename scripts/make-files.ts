@@ -3,6 +3,8 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import sharp from "sharp";
 import { PAGES, fileOf, imgOf, path } from "../lib/catalog";
+import { knitSvg } from "../lib/knit";
+import { machineFiles } from "../lib/machine";
 import { renderKind } from "../lib/kinds";
 import { toPdf } from "../lib/pdf";
 import { GRADES } from "../lib/grades";
@@ -35,7 +37,10 @@ if (todo.length) {
   }));
 }
 // Remove files that no longer belong to a page.
-fs.writeFileSync("public/search.json", JSON.stringify([...GRADES.map((g) => [g.h1, `/worksheets/${g.slug}`, "All sheets"]), ...PAGES.map((p) => [p.h1, path(p), p.grade ?? p.group])]));
+fs.writeFileSync("public/search.json", JSON.stringify([...GRADES.map((g) => [g.h1, `/worksheets/${g.slug}`, "All sheets"]), ["Christmas printables", "/christmas", "All sheets"], ...PAGES.map((p) => [p.h1, path(p), p.grade ?? p.group])]));
+fs.writeFileSync("public/knit.svg", knitSvg(3, "#ffffff"));
+for (const [f, text] of Object.entries(machineFiles())) fs.writeFileSync(`public/${f}`, text);
+for (const [n, f] of [[192, "icon-192"], [512, "icon-512"], [180, "apple-touch-icon"]] as const) await sharp("public/icon.svg", { density: 600 }).resize(n, n).png().toFile(`public/${f}.png`);
 const keep = new Set(jobs.flatMap((j) => [j.pdf, j.img, j.img.replace(".webp", "-s.webp")]));
 for (const d of ["files", "img"]) for (const f of fs.readdirSync(`public/${d}`)) if (!f.startsWith(".") && !keep.has(`/${d}/${f}`)) fs.rmSync(`public/${d}/${f}`);
 fs.writeFileSync(stampFile, JSON.stringify(stamps));

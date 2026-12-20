@@ -1,11 +1,12 @@
 import { TextPage } from "@/components/text-page";
+import { Json } from "@/components/bits";
 import { SITE } from "@/lib/site";
 
 export const metadata = { title: `About ${SITE.name}`, description: `How ${SITE.name} makes its printable calendars, worksheets and paper, and how the sheets are checked.`, alternates: { canonical: "/about" } };
 
 export default function About() {
   return (
-    <TextPage title={`About ${SITE.name}`}>
+    <TextPage title={`About ${SITE.name}`} path="/about">
       <section>
         <p>Most printable sites give you a picture of a sheet and make you take it as it is. Here you can change the sheet first: another month, harder numbers, your child&apos;s name, wider lines. Then you download it or print it.</p>
         <p>It&apos;s free and there&apos;s nothing to sign up for.</p>
@@ -23,9 +24,14 @@ export default function About() {
         <p>Sheets are made in your browser. A name you type stays on your device and isn&apos;t sent to us.</p>
       </section>
       <section>
+        <h2>Who runs it</h2>
+        <p>{SITE.owner.person} started {SITE.name} and runs it from {SITE.owner.country}. It&apos;s published by {SITE.owner.company}, a small web company. Ads pay for the site, so the sheets can stay free. <a href="/editorial-policy">How sheets are made and checked</a> has the details.</p>
+      </section>
+      <section>
         <h2>Something wrong?</h2>
         <p><a href="/contact">Tell us</a> which sheet and what you saw. Corrections come before new pages.</p>
       </section>
+      <Json data={{ "@context": "https://schema.org", "@type": "AboutPage", name: `About ${SITE.name}`, url: `${SITE.url}/about`, mainEntity: { "@id": `${SITE.url}/#org` }, author: { "@type": "Person", name: SITE.owner.person, worksFor: { "@type": "Organization", name: SITE.owner.company } } }} />
     </TextPage>
   );
 }

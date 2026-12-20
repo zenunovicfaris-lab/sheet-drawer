@@ -9,6 +9,7 @@ import * as cls from "./sheets/class";
 import * as use from "./sheets/useful";
 import * as maps from "./sheets/maps";
 import { STORIES, stories } from "./sheets/words";
+import * as xm from "./sheets/christmas";
 import * as games from "./sheets/games";
 import * as logs from "./sheets/logs";
 import type { Opts } from "./sheets/shared";
@@ -117,6 +118,14 @@ export const KINDS: Record<string, Kind> = {
   region: { fields: [PAPER], defaults: { ...base, region: "europe", labels: "none" }, render: maps.worldmap },
   capitals: { fields: [pick("quiz", "Leave out", [["no", "Nothing"], ["capital", "The capitals"], ["state", "The states"]]), PAPER], defaults: { ...base, quiz: "no" }, render: maps.capitals },
   stories: { fields: [pick("grade", "Level", Object.entries(STORIES).map(([k, v]) => [k, v.name.replace(/.*, /, "").replace(/^./, (c) => c.toUpperCase())])), ANSWERS, PAPER, SEED], defaults: { ...base, grade: "g3", answers: "yes", seed: 1 }, render: stories },
+  xletter: { fields: [{ key: "hello", label: "Greeting", type: "text", max: 30 }, pick("lines", "Lines", [["plain", "Ruled"], ["primary", "Large, for kids"], ["none", "None"]]), PAPER], defaults: { ...base, hello: "Dear Santa,", lines: "plain" }, render: xm.letter },
+  xwishes: { fields: [{ key: "who", label: "Name, if you like", type: "text", max: 18 }, PAPER], defaults: { ...base, who: "" }, render: xm.wishes },
+  xdinner: { fields: [PAPER], defaults: base, render: xm.dinner },
+  xcountdown: { fields: [pick("order", "Numbers", [["up", "1 to 24"], ["down", "24 to 1"]]), PAPER], defaults: { ...base, order: "up" }, render: xm.countdown },
+  xsanta: { fields: [PAPER], defaults: base, render: xm.santa },
+  xthanks: { fields: [pick("color", "Heading", [["red", "Red"], ["black", "Black"]]), PAPER], defaults: { ...base, color: "red" }, render: xm.thanks },
+  xcolor: { fields: [pick("picture", "Picture", xm.PICS), pick("answers", "Finished picture", [["yes", "On the last page"], ["no", "Leave out"]]), PAPER], defaults: { ...base, picture: "tree", answers: "yes" }, render: xm.colorby },
+  xbingo: { fields: [count("pages", "Pages, two cards each", 1, 15), PAPER, SEED], defaults: { ...base, pages: 2, seed: 1 }, render: xm.wordbingo },
   sudoku: { fields: [LEVEL, pick("per", "Puzzles on the page", [[1, "One large"], [4, "Four"]]), SOLVED, PAPER, SEED], defaults: { ...game, per: 1 }, render: games.sudoku },
   maze: { fields: [LEVEL, SOLVED, PAPER, SEED], defaults: game, render: games.maze },
   search: { fields: [pick("topic", "Topic", Object.entries(games.WORDS).map(([k, v]) => [k, v[0]])), LEVEL, SOLVED, PAPER, SEED], defaults: { ...game, topic: "animals" }, render: games.search },

@@ -138,6 +138,7 @@ export const WORDS: Record<string, [string, string[]]> = {
   summer: ["Summer", ["BEACH", "SUNSCREEN", "PICNIC", "SWIMMING", "LEMONADE", "VACATION", "SANDCASTLE", "CAMPING", "SUNGLASSES", "POPSICLE", "FIREFLY", "HAMMOCK", "OCEAN", "SANDALS", "SPRINKLER"]],
   fall: ["Fall", ["PUMPKIN", "ACORN", "HARVEST", "SCARECROW", "LEAVES", "OCTOBER", "HAYRIDE", "SWEATER", "CORNFIELD", "ORCHARD", "SQUASH", "CIDER", "BONFIRE", "MAPLE", "RAKE"]],
 };
+WORDS.christmas = ["Christmas", ["REINDEER", "ORNAMENT", "STOCKING", "MISTLETOE", "PRESENTS", "SLEIGH", "CHIMNEY", "CAROLS", "GARLAND", "WREATH", "CANDLE", "COOKIES", "TINSEL", "GINGERBREAD", "HOLLY"]];
 for (const [k, name, words] of MORE_WORDS) WORDS[k] = [name, words];
 const BLOCK = ["ASS", "SEX", "TIT", "CUM", "FUC", "FUK", "SHIT", "DICK", "COCK", "CUNT", "PISS", "FAG", "NIG", "RAPE", "SLUT", "HOE", "KKK", "GOD", "DAMN", "HELL", "NAZI", "PORN", "ANAL", "ANUS", "POO", "PEE", "BUM", "DIE", "KILL", "GUN"];
 const DIRS: Record<string, [number, number][]> = { easy: [[1, 0], [0, 1]], medium: [[1, 0], [0, 1], [1, 1], [1, -1]], hard: [[1, 0], [0, 1], [1, 1], [1, -1], [-1, 0], [0, -1], [-1, -1], [-1, 1]] };

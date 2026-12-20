@@ -13,3 +13,9 @@ facebook
 designs
 next-env.d.ts
 public/search.json
+public/knit.svg
+public/*.txt
+public/feed.xml
+public/*.webmanifest
+public/icon-*.png
+public/apple-touch-icon.png

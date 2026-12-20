@@ -1,10 +1,12 @@
 import { CATS, imgOf, path, type Cat, type Page, type Variant } from "@/lib/catalog";
 import { renderKind } from "@/lib/kinds";
 import { svgInner } from "@/lib/draw";
+import { season } from "@/lib/season";
 import { SITE } from "@/lib/site";
+import { CookieSettings } from "./ads";
 import { Find } from "./home";
 
-export function Top({ at }: { at?: Cat }) {
+export function Top({ at, xmas }: { at?: Cat; xmas?: boolean }) {
   return (
     <header className="top pad">
       <a className="skip" href="#main">Skip to content</a>
@@ -12,6 +14,7 @@ export function Top({ at }: { at?: Cat }) {
         <a className="brand" href="/">{SITE.name}</a>
         <nav className="nav" aria-label="Main">
           {(Object.keys(CATS) as Cat[]).map((c) => <a key={c} href={`/${c}`} aria-current={c === at ? "page" : undefined}>{CATS[c].name}</a>)}
+          {season() && <a href="/christmas" aria-current={xmas ? "page" : undefined}>Christmas</a>}
         </nav>
         <Find />
       </div>
@@ -23,12 +26,17 @@ export function Foot() {
   return (
     <footer className="foot">
       <div className="wrap">
-        <p>Free to print at home and in class.</p>
+        <p>Free to print at home, at school and at work. Published by {SITE.owner.company}.</p>
         <ul>
           <li><a href="/about">About</a></li>
-          <li><a href="/contact">Report a mistake</a></li>
-          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/editorial-policy">How sheets are checked</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy-policy">Privacy</a></li>
+          <li><a href="/cookie-policy">Cookies</a></li>
           <li><a href="/terms">Terms</a></li>
+          <li><a href="/disclaimer">Disclaimer</a></li>
+          <li><a href="/dmca">Copyright</a></li>
+          <li><CookieSettings /></li>
         </ul>
       </div>
     </footer>
