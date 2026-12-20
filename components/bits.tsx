@@ -38,7 +38,7 @@ export function Foot() {
 export function Pic({ page, variant = page.variants[0], alt = "" }: { page: Page; variant?: Variant; alt?: string }) {
   const s = renderKind(page.kind, variant.opts)[0];
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={imgOf(page, variant)} width={Math.round(s.w)} height={Math.round(s.h)} alt={alt} loading="lazy" decoding="async" />;
+  return <img src={variant === page.variants[0] ? imgOf(page).replace(".webp", "-s.webp") : imgOf(page, variant)} width={Math.round(s.w)} height={Math.round(s.h)} alt={alt} loading="lazy" decoding="async" />;
 }
 // Rows of problems look alike at this size, so these show the first few up close.
 const ZOOM = new Set(["arithmetic", "drill", "divide", "table", "clocks", "rects", "coins", "flash"]);

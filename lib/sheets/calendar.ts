@@ -70,7 +70,7 @@ export function year(o: Opts): Sheet[] {
   }
   if (hol) {
     const c = land ? 4 : 3, per = Math.ceil(hs.length / c), bw = (p.w - 2 * M + gx) / c, y1 = p.h - M - listH + 20;
-    hs.forEach((q, i) => p.text(M + Math.floor(i / per) * bw, y1 + (i % per) * (land ? 12 : 15), `${MONTHS[q.m - 1].slice(0, 3)} ${q.d}  ${q.short}`, land ? 8.5 : 9, { c: RED }));
+    hs.forEach((q, i) => p.text(M + Math.floor(i / per) * bw, y1 + (i % per) * (land ? 12 : 15), `${MONTHS[q.m - 1].slice(0, 3)} ${q.d}, ${q.short}`, land ? 8.5 : 9, { c: RED }));
   }
   return [p.done()];
 }

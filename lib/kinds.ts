@@ -5,6 +5,7 @@ import * as math from "./sheets/math";
 import * as paper from "./sheets/paper";
 import * as math2 from "./sheets/math2";
 import { cursive } from "./sheets/cursive";
+import * as cls from "./sheets/class";
 import * as games from "./sheets/games";
 import * as logs from "./sheets/logs";
 import type { Opts } from "./sheets/shared";
@@ -84,6 +85,17 @@ export const KINDS: Record<string, Kind> = {
   cornell: { fields: [yes("lines", "Lines in the notes area"), COLOR, PAPER], defaults: { ...base, lines: "yes", color: "blue" }, render: paper.cornell },
   handwriting: { fields: [pick("height", "Letter height", [["large", "3/4 inch"], ["medium", "1/2 inch"], ["small", "3/8 inch"]]), yes("picture", "Picture box"), PAPER], defaults: { ...base, height: "medium", picture: "no" }, render: paper.handwriting },
   trace: { fields: [PAPER], defaults: { ...base, set: "upper" }, render: paper.trace },
+  facts: { fields: [pick("facts", "Facts", cls.FACT_NAMES), ANSWERS, PAPER, SEED], defaults: { ...base, facts: "mul", answers: "yes", seed: 1 }, render: cls.facts },
+  organizer: { fields: [pick("org", "Organizer", cls.ORG_NAMES), PAPER], defaults: { ...base, org: "venn" }, render: cls.organizer },
+  spelling: { fields: [pick("words", "Number of words", [[10, "10"], [12, "12"], [15, "15"], [20, "20"], [25, "25"], [30, "30"]]), PAPER], defaults: { ...base, words: 20 }, render: cls.spelling },
+  sightlist: { fields: [PAPER], defaults: { ...base, list: "k" }, render: cls.sightlist },
+  sighttrace: { fields: [pick("list", "List", Object.entries(cls.DOLCH).map(([k, v]) => [k, v[0]])), PAPER], defaults: { ...base, list: "k" }, render: cls.sighttrace },
+  sightcards: { fields: [pick("list", "List", Object.entries(cls.DOLCH).map(([k, v]) => [k, v[0]])), PAPER], defaults: { ...base, list: "k" }, render: cls.sightcards },
+  bigcards: { fields: [PAPER], defaults: { ...base, cards: "letters" }, render: cls.bigcards },
+  certificate: { fields: [{ key: "who", label: "Name", type: "text", max: 28 }, pick("award", "Award", cls.AWARD_NAMES), PAPER], defaults: { ...base, who: "", award: "award" }, render: cls.certificate },
+  reward: { fields: [{ key: "who", label: "Name, if you like", type: "text", max: 14 }, pick("spots", "Spots to fill", [[10, "10"], [20, "20"], [30, "30"], [40, "40"]]), PAPER], defaults: { ...base, who: "", spots: 20 }, render: cls.reward },
+  fax: { fields: [PAPER], defaults: base, render: cls.fax },
+  tabs: { fields: [pick("strings", "Strings", [["6", "Guitar, 6"], ["4", "Bass, 4"]]), count("systems", "Lines on the page", 5, 10), PAPER], defaults: { ...base, strings: "6", systems: 8 }, render: cls.tabs },
   sudoku: { fields: [LEVEL, pick("per", "Puzzles on the page", [[1, "One large"], [4, "Four"]]), SOLVED, PAPER, SEED], defaults: { ...game, per: 1 }, render: games.sudoku },
   maze: { fields: [LEVEL, SOLVED, PAPER, SEED], defaults: game, render: games.maze },
   search: { fields: [pick("topic", "Topic", Object.entries(games.WORDS).map(([k, v]) => [k, v[0]])), LEVEL, SOLVED, PAPER, SEED], defaults: { ...game, topic: "animals" }, render: games.search },

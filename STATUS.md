@@ -10,14 +10,14 @@ Sajt ni u jednom trenutku ne smije odavati da ga je napravio AI. Svaki krug se p
 - Krug 2: kategorije Games i Planners, pretraga, telefon (ime i Download na vrhu)
 - Krug 3: nezavisan pregled (nalaz: dizajn prolazi, tekst odaje mašinu), tekstovi prerađeni
 - Krug 4: pisana slova, razlomci, decimale, negativni brojevi, jednačine, novac, dijeljenje po brojevima, kartice, tabele, školska godina, upis vlastitih datuma u kalendar
-- Stanje: 189 objavljenih + 64 u redu = 253 stranice, 573 PDF-a, 1.326 provjerenih linkova
+- Krug 5: Lighthouse 99–100 brzina, 100 pristupačnost; testovi od 100 zadataka, sight words, organizatori, diplome, kartice, tabovi
+- Stanje: 217 objavljenih + 64 u redu = 281 stranica, 636 PDF-ova, 1.464 provjerena linka
 
 ## Red poslova
-1. Drugi nezavisan pregled teksta i dizajna
-2. Još stranica: testovi od 100 zadataka, grafički organizatori (Venn, T-chart, KWL, story map), kalendari po mjesecima za 2028 u istom sistemu, prazne karte za učenje, muzika (ključevi, tabovi)
+1. Primijeniti nalaz drugog pregleda teksta (u toku)
+2. Još stranica po potražnji
 3. SEO: naslovi, opisi, strukturirani podaci, slike, interni linkovi
 4. Brzina (Lighthouse) i pristupačnost
-5. Facebook: ne objavljivati jesenju osmosmjerku u februaru (sezone)
 6. About stranica: ljudskija, bez izmišljanja
 
 ## Nije uspjelo / namjerno ostavljeno

@@ -21,7 +21,8 @@ if (send && !SITE.live) throw new Error("The site is not live yet, so the links 
 // The 1st shows this month's calendar, the 25th next month's. The other days walk through the catalog without repeats.
 const iso = (d: number) => `${ym}-${String(d).padStart(2, "0")}`, out = (p: Page, d: number) => !p.publish || p.publish < iso(d);
 const cal = (yy: number, mm: number) => ALL.find((p) => p.slug === `${MONTHS[(mm - 1) % 12].toLowerCase()}-${mm > 12 ? yy + 1 : yy}-calendar`);
-const rest = ALL.filter((p) => p.kind !== "month" && !p.publish), by = ["math", "planners", "games", "writing", "math", "paper", "planners", "games"].map((c) => rest.filter((p) => p.cat === c));
+const SEASON: Record<string, number[]> = { winter: [12, 1, 2], spring: [3, 4, 5], summer: [6, 7, 8], fall: [9, 10, 11] };
+const rest = ALL.filter((p) => p.kind !== "month" && !p.publish && (SEASON[String(p.opts.topic)] ?? [m]).includes(m)), by = ["math", "planners", "games", "writing", "math", "paper", "planners", "games"].map((c) => rest.filter((p) => p.cat === c));
 const used = new Set<Page>(), monthNo = y * 12 + m;
 const pick = (d: number): Page => {
   const c = d === 1 ? cal(y, m) : d === 25 ? cal(y, m + 1) : undefined;

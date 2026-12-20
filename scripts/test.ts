@@ -7,6 +7,7 @@ import { FILES } from "./raster";
 import { DAYS, closures, daysIn, dow, easter, holidays } from "../lib/dates";
 import { KINDS, renderKind } from "../lib/kinds";
 import { DRILLS, makeDrill, prime, roman } from "../lib/sheets/math2";
+import { DOLCH, makeFacts } from "../lib/sheets/class";
 import { WORDS, makeBingo, makeMaze, makeSearch, makeSudoku, singlesOnly, solutions, times } from "../lib/sheets/games";
 import { SKILLS, makeProblems } from "../lib/sheets/math";
 
@@ -69,6 +70,15 @@ for (const id of Object.keys(DRILLS)) for (let seed = 1; seed <= 60; seed++) for
 }
 assert.equal(Array.from({ length: 100 }, (_, i) => i + 1).filter(prime).length, 25);
 assert.deepEqual([4, 9, 14, 40, 88, 90, 99, 2027].map(roman), ["IV", "IX", "XIV", "XL", "LXXXVIII", "XC", "XCIX", "MMXXVII"]);
+
+// Timed tests: 100 different facts, worked out again. Dolch lists have their published lengths.
+for (const id of ["add", "sub", "mul", "mul12", "div"]) for (let seed = 1; seed <= 50; seed++) {
+  const { op, list } = makeFacts(id, seed); assert.equal(new Set(list.map(String)).size, 100);
+  for (const [a, b, c] of list) assert.equal(op === "+" ? a + b : op === "−" ? a - b : op === "×" ? a * b : a / b, c);
+}
+assert.deepEqual(Object.values(DOLCH).map(([, w]) => new Set(w).size), [40, 52, 41, 46, 41]);
+assert.equal(new Set(Object.values(DOLCH).flatMap(([, w]) => w)).size, 220);
+for (const p of ALL) for (const v of p.variants) for (const s of renderKind(p.kind, v.opts)) for (const q of s.ops) if (q.t === "text") assert.ok(!/ {2}/.test(q.s), `double space in ${p.slug}: ${q.s}`);
 
 lap("before Puzzles:");
 // Puzzles: one solution, an open way out, every word hidden exactly once, legal bingo cards.

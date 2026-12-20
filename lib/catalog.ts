@@ -1,5 +1,6 @@
 import { DAYS, MONTHS, closures, daysIn, dow, holidays, weekdaysIn } from "./dates";
 import type { Opts } from "./kinds";
+import { CLASSROOM } from "./classroom";
 import { LOG_PAGES } from "./planners";
 import { CURSIVE_TIPS, DIVIDE_NOTES, DRILL_PAGES, TABLE_NOTES } from "./more";
 
@@ -20,7 +21,7 @@ export const CATS: Record<Cat, { name: string; h1: string; title: string; desc: 
   calendars: { name: "Calendars", h1: "Printable calendars", title: "Free Printable Calendars for 2027 and 2028 (PDF)", lead: "Pick a month or a whole year, choose Sunday or Monday start, and print.", desc: "Free printable monthly and yearly calendars with US holidays, Sunday or Monday start. Letter and A4 PDFs." },
   planners: { name: "Planners", h1: "Printable planners, logs and lists", title: "Free Printable Planners, Logs and Lists (PDF)", lead: "", desc: "Free printable weekly and daily planners, meal planner, chore chart, budget, blood pressure log, reading log, sign-up sheets and more." },
   math: { name: "Math", h1: "Printable math worksheets and charts", title: "Free Printable Math Worksheets with Answer Keys", lead: "Charts for the wall and practice sheets with answer keys, from kindergarten to grade 5.", desc: "Free math worksheets with answer keys and unlimited new problems: addition, subtraction, times tables, long division, telling time and charts." },
-  writing: { name: "Writing", h1: "Printable handwriting and tracing sheets", title: "Free Printable Handwriting and Tracing Sheets", lead: "Tracing sheets for letters, numbers and any name you type.", desc: "Free handwriting practice: trace capital and lowercase letters, numbers or any name, plus blank primary writing paper in three sizes." },
+  writing: { name: "Writing", h1: "Handwriting, sight words and organizers to print", title: "Free Printable Handwriting and Sight Word Worksheets", lead: "Tracing sheets for letters, numbers and any name you type.", desc: "Free handwriting practice: trace capital and lowercase letters, numbers or any name, learn cursive and sight words, and print graphic organizers." },
   paper: { name: "Paper", h1: "Printable lined, graph and dot paper", title: "Free Printable Paper: Lined, Graph, Dot and More", lead: "Lined, graph, dot, isometric and music paper drawn to exact measurements.", desc: "Free printable paper in exact sizes: wide and college ruled, 1/4 inch and 5 mm graph paper, dot grid, isometric, hexagon, music and Cornell notes." },
   games: { name: "Games", h1: "Printable puzzles and paper games", title: "Free Printable Puzzles and Games (PDF)", lead: "", desc: "Free printable sudoku, mazes, word searches and bingo cards with solutions, plus tic tac toe, dots and boxes and sea battle grids." },
 };
@@ -354,6 +355,9 @@ const schoolYear = (y: number): Page => ({ cat: "calendars", slug: `${y}-${y + 1
   variants: [v("holidays", "With US holidays", { year: y }), v("plain", "Without holidays", { year: y, holidays: "no" }), v("landscape", "Landscape", { year: y, turn: "landscape" })],
   body: [{ h: "Fill in from your district", p: [`First day, last day, breaks and teacher workdays are different in every district, so they aren't printed here. Copy them from your school's website once the ${y}–${y + 1} calendar is posted.`] }, { h: "Dates that are the same everywhere", p: [], rows: [...holidays(y).filter((h) => h.m >= 8).map((h) => [h, y] as const), ...holidays(y + 1).filter((h) => h.m < 8).map((h) => [h, y + 1] as const)].filter(([h]) => h.federal).map(([h, yy]) => [`${MONTHS[h.m - 1]} ${h.d}, ${yy}`, DAYS[dow(yy, h.m, h.d)], h.short]) }] });
 
+// ---------- classroom
+const classroom: Page[] = CLASSROOM.map((s) => one(s.slug, s.kind, s.name, s.title, s.group, s.grade ?? "", s.opts, s.lead, s.variants.map(([id, label, o]) => v(id, label, o)), s.body.map(([h, p]) => ({ h, p: [p] })), s.cat, s.h1 ?? s.name));
+
 // ---------- release queue: one page a day, letters first with 2028 months in between
 const queue: Page[] = [];
 for (let i = 0; i < 26; i++) {
@@ -364,8 +368,8 @@ for (let i = 0; i < 26; i++) {
 const day0 = Date.parse(SITE.queueStart + "T00:00:00Z");
 queue.forEach((p, i) => (p.publish = new Date(day0 + i * 864e5).toISOString().slice(0, 10)));
 
-const MATH_ORDER = ["Number charts", "Comparing and rounding", "Addition", "Subtraction", "Mixed practice", "Times tables", "Multiplication charts", "Multiplication", "Division tables", "Division", "Fractions", "Decimals and percent", "Telling time", "Money", "Measuring", "Negative numbers", "Equations", "Reference charts"];
-const ALL_RAW: Page[] = [...MONTHS.map((_, i) => monthPage(2027, i + 1)), yearPage(2027), yearPage(2028), schoolYear(2026), schoolYear(2027), ...planners, ...logs, ...charts, ...tablePages, ...arithPages, ...others.filter((p) => p.group !== "Number charts"), ...numbers, ...others.filter((p) => p.group === "Number charts"), ...drills, ...extra, ...papers, ...writing, ...cursives, ...games, ...queue];
+const MATH_ORDER = ["Number charts", "Comparing and rounding", "Addition", "Subtraction", "Mixed practice", "Times tables", "Multiplication charts", "Multiplication", "Division tables", "Division", "Fractions", "Decimals and percent", "Telling time", "Money", "Measuring", "Negative numbers", "Equations", "Timed tests", "Reference charts"];
+const ALL_RAW: Page[] = [...MONTHS.map((_, i) => monthPage(2027, i + 1)), yearPage(2027), yearPage(2028), schoolYear(2026), schoolYear(2027), ...planners, ...logs, ...charts, ...tablePages, ...arithPages, ...others.filter((p) => p.group !== "Number charts"), ...numbers, ...others.filter((p) => p.group === "Number charts"), ...drills, ...extra, ...papers, ...writing, ...cursives, ...classroom, ...games, ...queue];
 export const ALL: Page[] = [...ALL_RAW].sort((a, b) => (a.cat === "math" && b.cat === "math" ? MATH_ORDER.indexOf(a.group) - MATH_ORDER.indexOf(b.group) : 0));
 const today = new Date().toISOString().slice(0, 10);
 /** Pages whose release day has come. The daily build picks up new ones by itself. */

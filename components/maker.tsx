@@ -21,7 +21,7 @@ function Control({ f, value, set, say }: { f: Field; value: string | number; set
   const [draft, setDraft] = useState<string | null>(null);
   if (f.type === "seed") return null;
   return (
-    <label className={f.type === "text" || f.key === "skill" ? "wide" : undefined}>
+    <label className={f.type === "text" || (f.type === "select" && f.options.some(([, l]) => l.length > 18)) ? "wide" : undefined}>
       {f.label}
       {f.type === "select" ? (
         <select value={String(value)} onChange={(e) => set(f.options.find(([v]) => String(v) === e.target.value)![0])}>

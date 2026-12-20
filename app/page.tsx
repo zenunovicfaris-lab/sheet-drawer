@@ -27,8 +27,8 @@ function firsts(ps: Page[], n: number) {
 function Month({ y, m }: { y: number; m: number }) {
   const fed = new Set(holidays(y).filter((h) => h.federal && h.m === m).map((h) => h.d));
   return (
-    <a className="month" href={`/calendars/${MONTHS[m - 1].toLowerCase()}-${y}-calendar`} aria-label={`${MONTHS[m - 1]} ${y} calendar`}>
-      <b>{MONTHS[m - 1]}</b>
+    <a className="month" href={`/calendars/${MONTHS[m - 1].toLowerCase()}-${y}-calendar`}>
+      <b>{MONTHS[m - 1]}<span className="sr"> {y} calendar</span></b>
       <span aria-hidden="true">
         {Array.from({ length: dow(y, m, 1) }, (_, i) => <i key={`e${i}`} />)}
         {Array.from({ length: daysIn(y, m) }, (_, i) => <i key={i} className={fed.has(i + 1) ? "fed" : undefined}>{i + 1}</i>)}
