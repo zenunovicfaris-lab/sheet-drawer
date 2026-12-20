@@ -1,0 +1,29 @@
+# STATUS (rad dok Faris nije kući, počelo 20. 12. 2026)
+
+Pregled: `node scripts/serve.mjs`, pa http://localhost:4310
+
+## PRAVILO BROJ 1 (Faris, 20. 12.)
+Sajt ni u jednom trenutku ne smije odavati da ga je napravio AI. Svaki krug dizajna se prvo mjeri time, pa tek onda svim ostalim.
+
+## Gotovo
+- v1: 92 stranice + 38 u redu, alat s PDF-om i štampom, testovi, Facebook slike za februar 2027
+
+## U toku
+- Krug 1: pregled cijelog sajta očima posjetioca, lista slabosti po važnosti
+
+## Red poslova
+1. Dizajn: izbaciti sve što miriše na AI (mreža u pozadini, isti ritam sekcija), napraviti više pravaca i izabrati najbolji
+2. UX na telefonu: ime i Download su ispod lista
+3. Više korisnih stranica (cilj 250+), samo teme koje ljudi stvarno traže, bez praznih kopija
+4. Pretraga po sajtu
+5. Hallmark: previše teksta na jednom ekranu
+6. SEO: naslovi, opisi, interni linkovi, slike, strukturirani podaci
+7. Brzina
+
+## Nije uspjelo
+- (ništa zasad)
+
+## Treba od Farisa
+- Domena (sheetdrawer.com je bila slobodna 20. 12. 2026) i email hello@
+- Facebook stranica i token
+- Odgovor: zarađuje li kupac soccera preko tvog AdSense naloga?

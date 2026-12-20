@@ -1,0 +1,22 @@
+# On the 28th, makes next month's 30 posts and schedules them on the Facebook page.
+name: Facebook month
+on:
+  schedule: [{ cron: "0 8 28 * *" }]
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  posts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx tsx scripts/facebook.ts --schedule
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: posts, path: facebook }

@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+public/files
+public/img
+public/fonts
+*.tsbuildinfo
+next-env.d.ts
+.env*
+.hallmark
+facebook
+.wrangler
+designs
+next-env.d.ts

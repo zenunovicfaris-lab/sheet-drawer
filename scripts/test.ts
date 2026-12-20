@@ -1,0 +1,88 @@
+// Checks the facts people rely on: dates, holidays, arithmetic, and that every sheet stays on the page.
+import assert from "node:assert/strict";
+import { ALL } from "../lib/catalog";
+import * as fontkit from "@pdf-lib/fontkit";
+import fs from "node:fs";
+import { FILES } from "./raster";
+import { DAYS, closures, daysIn, dow, easter, holidays } from "../lib/dates";
+import { KINDS, renderKind } from "../lib/kinds";
+import { SKILLS, makeProblems } from "../lib/sheets/math";
+
+// Federal holidays as listed by the US Office of Personnel Management.
+const fed = (y: number) => holidays(y).filter((h) => h.federal).map((h) => `${h.m}/${h.d}`).join(" ");
+assert.equal(fed(2027), "1/1 1/18 2/15 5/31 6/19 7/4 9/6 10/11 11/11 11/25 12/25");
+assert.equal(fed(2028), "1/1 1/17 2/21 5/29 6/19 7/4 9/4 10/9 11/11 11/23 12/25");
+const obs = (y: number, s: string) => holidays(y).find((h) => h.short === s)?.observed;
+assert.equal(obs(2027, "Juneteenth"), "Friday, June 18");
+assert.equal(obs(2027, "July 4th"), "Monday, July 5");
+assert.equal(obs(2027, "Christmas"), "Friday, December 24");
+assert.equal(obs(2028, "New Year's Day"), "Friday, December 31, 2027");
+assert.deepEqual([2025, 2026, 2027, 2028].map(easter), [[4, 20], [4, 5], [3, 28], [4, 16]]);
+assert.equal(DAYS[dow(2027, 1, 1)], "Friday");
+assert.equal(daysIn(2028, 2), 29);
+
+assert.equal(closures(2027).length, 12); // includes Dec 31 for New Year's Day 2028
+assert.equal(closures(2028).length, 10);
+assert.ok(closures(2027).some(([m, d]) => m === 12 && d === 31));
+
+// Every answer key is recomputed here, and each skill must match its name.
+for (const skill of Object.keys(SKILLS))
+  for (let seed = 1; seed <= 300; seed++)
+    for (const q of makeProblems(skill, 25, seed)) {
+      const t = `${skill} ${q.a}${q.op}${q.b}`, ones = (q.a % 10) + (q.b % 10);
+      if (q.op === "+") assert.equal(q.a + q.b, q.ans, t);
+      if (q.op === "−") { assert.equal(q.a - q.b, q.ans, t); assert.ok(q.ans >= 0, t); }
+      if (q.op === "×") assert.equal(q.a * q.b, q.ans, t);
+      if (q.op === "÷") { assert.equal(q.b * q.ans + (q.rem ?? 0), q.a, t); assert.ok((q.rem ?? 0) < q.b, t); }
+      if (skill === "add10" || skill === "sub10") assert.ok(Math.max(q.a, q.b, q.ans) <= 10, t);
+      if (/20$|addsub/.test(skill)) assert.ok(Math.max(q.a, q.b, q.ans) <= 20, t);
+      if (skill === "add2") assert.ok(ones < 10 && q.ans < 100, t);
+      if (skill === "add2r" || skill === "add3r") assert.ok(ones > 9, t);
+      if (skill === "sub2") assert.ok(q.a % 10 >= q.b % 10, t);
+      if (skill === "sub2r" || skill === "sub3r") assert.ok(q.a % 10 < q.b % 10, t);
+      if (skill === "divr") assert.ok(q.rem! > 0, t);
+      if (skill === "div21") assert.equal(q.rem, 0, t);
+    }
+
+// Nothing may be drawn off the page, for every page variant on both paper sizes and every select option.
+const kit = ((fontkit as never as { default?: unknown }).default ?? fontkit) as { create(b: Uint8Array): { unitsPerEm: number; layout(s: string): { advanceWidth: number } } };
+const faces = Object.fromEntries(Object.entries(FILES).map(([k, f]) => [k, kit.create(fs.readFileSync(f))])), widths = new Map<string, number>();
+const widthOf = (s: string, face: string) => {
+  const k = face + s;
+  if (!widths.has(k)) widths.set(k, faces[face].layout(s).advanceWidth / faces[face].unitsPerEm);
+  return widths.get(k)!;
+};
+const fits = (kind: string, o: object, tag: string) => {
+  for (const s of renderKind(kind, o as never))
+    for (const q of s.ops) {
+      const pts = q.t === "line" ? [[q.x1, q.y1], [q.x2, q.y2]] : q.t === "rect" ? [[q.x, q.y], [q.x + q.w, q.y + q.h]] : q.t === "circle" ? [[q.x - q.r, q.y - q.r], [q.x + q.r, q.y + q.r]] : [[q.x, q.y]];
+      for (const [x, y] of pts) assert.ok(x >= -0.1 && y >= -0.1 && x <= s.w + 0.1 && y <= s.h + 0.1, `${tag} leaves the page at ${x},${y}`);
+      if (q.t === "text") {
+        const w = widthOf(String(q.s), (q.font ?? "sans") + (q.bold ? "-bold" : "")) * q.size, l = q.align === "start" ? q.x : q.align === "end" ? q.x - w : q.x - w / 2;
+        assert.ok(l > 8 && l + w < s.w - 8, `${tag} text too wide: ${q.s}`);
+      }
+    }
+};
+for (const p of ALL) for (const v of p.variants) for (const paper of ["letter", "a4"]) fits(p.kind, { ...v.opts, paper }, `${p.slug}/${v.id}/${paper}`);
+for (const [k, K] of Object.entries(KINDS)) for (const f of K.fields) if (f.type === "select") for (const [val] of f.options) fits(k, { [f.key]: val }, `${k}.${f.key}=${val}`);
+
+for (const [k, K] of Object.entries(KINDS)) for (const f of K.fields) {
+  if (f.type === "number") for (const v of [f.min, f.max]) for (const paper of ["letter", "a4"]) fits(k, { [f.key]: v, paper }, `${k}.${f.key}=${v}`);
+  if (f.type === "text") for (const c of "WMmwgi@%ÆæÅG8") fits(k, { [f.key]: c.repeat(f.max) }, `${k}.${f.key}=${c} x${f.max}`);
+}
+
+// Copy: unique addresses, titles and descriptions, sensible lengths, no dashes used as punctuation.
+for (const key of ["title", "desc", "h1", "lead"] as const) {
+  const seen = new Map<string, string>();
+  for (const p of ALL) {
+    if (key !== "lead" && seen.has(p[key])) assert.fail(`${key} used twice: ${p[key]} (${p.slug}, ${seen.get(p[key])})`);
+    seen.set(p[key], p.slug);
+  }
+}
+assert.equal(new Set(ALL.map((p) => p.cat + p.slug)).size, ALL.length);
+for (const p of ALL) {
+  for (const b of p.body) assert.ok(b.p.length || b.rows?.length, `empty block in ${p.slug}: ${b.h}`);
+  assert.ok(p.title.length <= 75, `title too long (${p.title.length}): ${p.title}`);
+  assert.ok(!/[—–]/.test(JSON.stringify([p.title, p.lead, p.desc, p.body])), `dash in ${p.slug}`);
+}
+console.log(`OK: ${ALL.length} pages, ${ALL.reduce((a, p) => a + p.variants.length, 0)} variants, ${Object.keys(SKILLS).length} skills`);

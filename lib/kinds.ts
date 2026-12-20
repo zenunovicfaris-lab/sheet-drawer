@@ -1,0 +1,74 @@
+import { MONTHS } from "./dates";
+import type { Sheet } from "./draw";
+import * as cal from "./sheets/calendar";
+import * as math from "./sheets/math";
+import * as paper from "./sheets/paper";
+import * as games from "./sheets/games";
+import type { Opts } from "./sheets/shared";
+
+export type { Opts };
+export type Field =
+  | { key: string; label: string; type: "select"; options: [string | number, string][] }
+  | { key: string; label: string; type: "number"; min: number; max: number }
+  | { key: string; label: string; type: "text"; max: number }
+  | { key: string; label: string; type: "seed" };
+export type Kind = { fields: Field[]; defaults: Opts; render: (o: Opts) => Sheet[] };
+
+const pick = (key: string, label: string, options: [string | number, string][]): Field => ({ key, label, type: "select", options });
+const count = (key: string, label: string, min: number, max: number): Field => ({ key, label, type: "number", min, max });
+const yes = (key: string, label: string, y = "Show", n = "Hide") => pick(key, label, [["yes", y], ["no", n]]);
+const PAPER = pick("paper", "Paper", [["letter", "US Letter"], ["a4", "A4"]]);
+const START = pick("start", "Week starts on", [["sun", "Sunday"], ["mon", "Monday"]]);
+const TURN = pick("turn", "Page direction", [["landscape", "Landscape"], ["portrait", "Portrait"]]);
+const HOLIDAYS = yes("holidays", "US holidays");
+const NOTES = yes("notes", "Notes area");
+const YEAR = count("year", "Year", 1900, 2199);
+const ANSWERS = pick("answers", "Answer key", [["yes", "On the last page"], ["no", "Leave out"]]);
+const FILL = pick("fill", "Numbers", [["full", "All filled in"], ["some", "Some missing"], ["blank", "Empty grid"]]);
+const COLOR = pick("color", "Line color", [["blue", "Blue"], ["gray", "Gray"], ["black", "Black"]]);
+const SEED: Field = { key: "seed", label: "New problems", type: "seed" };
+const base = { paper: "letter" };
+
+const LEVEL = pick("level", "Difficulty", [["easy", "Easy"], ["medium", "Medium"], ["hard", "Hard"]]);
+const SOLVED = pick("answers", "Solution", [["yes", "On the last page"], ["no", "Leave out"]]);
+const game = { ...base, level: "easy", answers: "yes", seed: 1 };
+
+export const KINDS: Record<string, Kind> = {
+  month: { fields: [pick("month", "Month", MONTHS.map((m, i) => [i + 1, m])), YEAR, START, HOLIDAYS, TURN, NOTES, PAPER], defaults: { ...base, year: 2027, month: 1, start: "sun", holidays: "yes", turn: "landscape", notes: "no" }, render: cal.month },
+  blank: { fields: [START, TURN, NOTES, PAPER], defaults: { ...base, mode: "blank", start: "sun", turn: "landscape", notes: "no" }, render: cal.month },
+  year: { fields: [YEAR, START, HOLIDAYS, TURN, PAPER], defaults: { ...base, year: 2027, start: "sun", holidays: "yes", turn: "portrait" }, render: cal.year },
+  week: { fields: [START, pick("hours", "Rows", [["no", "Open lines"], ["yes", "Every hour"]]), PAPER], defaults: { ...base, start: "mon", hours: "no" }, render: cal.week },
+  day: { fields: [pick("from", "First hour", [[5, "5 am"], [6, "6 am"], [7, "7 am"], [8, "8 am"], [9, "9 am"]]), PAPER], defaults: { ...base, from: 6 }, render: cal.day },
+  todo: { fields: [{ key: "title", label: "Heading", type: "text", max: 28 }, pick("cols", "Columns", [[1, "One"], [2, "Two"]]), PAPER], defaults: { ...base, title: "To do", cols: 1 }, render: cal.todo },
+  habit: { fields: [count("habits", "Number of habits", 5, 20), PAPER], defaults: { ...base, habits: 12 }, render: cal.habit },
+
+  chart: { fields: [pick("size", "Goes up to", [[10, "10 × 10"], [12, "12 × 12"], [15, "15 × 15"], [20, "20 × 20"]]), FILL, PAPER], defaults: { ...base, size: 12, fill: "full", seed: 1 }, render: math.chart },
+  arithmetic: { fields: [pick("skill", "Skill", Object.entries(math.SKILLS)), ANSWERS, PAPER, SEED], defaults: { ...base, skill: "add20", answers: "yes", seed: 1 }, render: math.arithmetic },
+  table: { fields: [count("table", "Times table", 2, 20), pick("order", "Practice order", [["mixed", "Mixed up"], ["inorder", "In order"]]), ANSWERS, PAPER, SEED], defaults: { ...base, table: 2, order: "mixed", answers: "yes", seed: 1 }, render: math.table },
+  hundred: { fields: [pick("max", "Counts to", [[50, "50"], [100, "100"], [120, "120"], [200, "200"]]), FILL, pick("step", "Highlight counting by", [[0, "Nothing"], [2, "2s"], [3, "3s"], [4, "4s"], [5, "5s"], [10, "10s"]]), PAPER], defaults: { ...base, max: 100, fill: "full", step: 0, seed: 1 }, render: math.hundred },
+  place: { fields: [pick("range", "Columns", [["thousands", "Ones to thousands"], ["millions", "Ones to millions"], ["decimals", "With decimals"]]), count("rows", "Rows", 1, 10), PAPER], defaults: { ...base, range: "thousands", rows: 6 }, render: math.place },
+  fractions: { fields: [yes("labels", "Labels"), PAPER], defaults: { ...base, labels: "yes" }, render: math.fractions },
+  clocks: { fields: [pick("step", "Times to the nearest", [[60, "Hour"], [30, "Half hour"], [15, "Quarter hour"], [5, "Five minutes"], [1, "Minute"]]), pick("task", "Task", [["read", "Write the time"], ["draw", "Draw the hands"]]), ANSWERS, PAPER, SEED], defaults: { ...base, step: 60, task: "read", answers: "yes", seed: 1 }, render: math.clocks },
+  numberline: { fields: [count("from", "Starts at", -100, 100), count("span", "Number of steps", 5, 30), count("step", "Counts by", 1, 100), count("lines", "Lines on the page", 1, 8), PAPER], defaults: { ...base, from: 0, span: 20, step: 1, lines: 6 }, render: math.numberline },
+
+  lined: { fields: [pick("rule", "Line spacing", [["wide", "Wide, 11/32 inch"], ["college", "College, 9/32 inch"], ["narrow", "Narrow, 1/4 inch"]]), yes("margin", "Red margin line"), COLOR, PAPER], defaults: { ...base, rule: "college", margin: "yes", color: "blue" }, render: paper.lined },
+  graph: { fields: [pick("grid", "Square size", Object.entries(paper.GRID).map(([k, v]) => [k, v[1]])), pick("heavy", "Heavier line", [[0, "None"], [4, "Every 4 squares"], [5, "Every 5 squares"], [10, "Every 10 squares"]]), yes("axes", "X and Y axes"), COLOR, PAPER], defaults: { ...base, grid: "quarter", heavy: 0, axes: "no", color: "blue" }, render: paper.graph },
+  dots: { fields: [pick("grid", "Dot spacing", [["5mm", "5 mm"], ["quarter", "1/4 inch"]]), COLOR, PAPER], defaults: { ...base, grid: "5mm", color: "gray" }, render: paper.dots },
+  iso: { fields: [COLOR, PAPER], defaults: { ...base, color: "blue" }, render: paper.iso },
+  hex: { fields: [pick("size", "Hexagon sides", [["small", "1/8 inch"], ["large", "1/4 inch"]]), COLOR, PAPER], defaults: { ...base, size: "large", color: "blue" }, render: paper.hex },
+  music: { fields: [count("staves", "Staves", 6, 14), PAPER], defaults: { ...base, staves: 12 }, render: paper.music },
+  cornell: { fields: [yes("lines", "Lines in the notes area"), COLOR, PAPER], defaults: { ...base, lines: "yes", color: "blue" }, render: paper.cornell },
+  handwriting: { fields: [pick("height", "Letter height", [["large", "3/4 inch"], ["medium", "1/2 inch"], ["small", "3/8 inch"]]), yes("picture", "Picture box"), PAPER], defaults: { ...base, height: "medium", picture: "no" }, render: paper.handwriting },
+  trace: { fields: [PAPER], defaults: { ...base, set: "upper" }, render: paper.trace },
+  sudoku: { fields: [LEVEL, pick("per", "Puzzles on the page", [[1, "One large"], [4, "Four"]]), SOLVED, PAPER, SEED], defaults: { ...game, per: 1 }, render: games.sudoku },
+  maze: { fields: [LEVEL, SOLVED, PAPER, SEED], defaults: game, render: games.maze },
+  search: { fields: [pick("topic", "Topic", Object.entries(games.WORDS).map(([k, v]) => [k, v[0]])), LEVEL, SOLVED, PAPER, SEED], defaults: { ...game, topic: "animals" }, render: games.search },
+  bingo: { fields: [count("pages", "Pages, four cards each", 1, 10), yes("numbers", "Numbers", "Filled in", "Empty"), yes("free", "Free space"), PAPER, SEED], defaults: { ...base, pages: 1, numbers: "yes", free: "yes", seed: 1 }, render: games.bingo },
+  calls: { fields: [PAPER], defaults: base, render: games.calls },
+  tictactoe: { fields: [pick("boards", "Boards on the page", [[1, "1"], [4, "4"], [12, "12"], [20, "20"]]), PAPER], defaults: { ...base, boards: 12 }, render: games.tictactoe },
+  dotsboxes: { fields: [pick("size", "Spacing", [["large", "Wide"], ["small", "Narrow"]]), PAPER], defaults: { ...base, size: "large" }, render: games.dotsboxes },
+  battleship: { fields: [PAPER], defaults: base, render: games.battleship },
+  name: { fields: [{ key: "text", label: "Name or word", type: "text", max: 14 }, PAPER], defaults: { ...base, set: "name", text: "Olivia" }, render: paper.trace },
+};
+
+export const renderKind = (kind: string, o: Opts = {}) => KINDS[kind].render({ ...KINDS[kind].defaults, ...o });

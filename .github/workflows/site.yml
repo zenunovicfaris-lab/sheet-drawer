@@ -1,0 +1,22 @@
+# Builds and uploads the site on every push and once a day. The daily run releases the next queued page.
+name: Site
+on:
+  push: { branches: [main] }
+  schedule: [{ cron: "15 9 * * *" }]
+  workflow_dispatch:
+concurrency: { group: site, cancel-in-progress: true }
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npx wrangler@4 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

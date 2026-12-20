@@ -1,0 +1,39 @@
+// Writes the ready-made PDFs, preview images and fonts into public/. Unchanged sheets are skipped.
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+import sharp from "sharp";
+import { PAGES, fileOf, imgOf } from "../lib/catalog";
+import { renderKind } from "../lib/kinds";
+import { toPdf } from "../lib/pdf";
+import { SITE } from "../lib/site";
+import { FILES, loadFonts, rasterizer } from "./raster";
+
+for (const d of ["files", "img", "fonts"]) fs.mkdirSync(`public/${d}`, { recursive: true });
+for (const [k, f] of Object.entries(FILES)) fs.copyFileSync(f, `public/fonts/${k}.woff`);
+const stampFile = "public/files/.stamps.json";
+const old: Record<string, string> = fs.existsSync(stampFile) ? JSON.parse(fs.readFileSync(stampFile, "utf8")) : {};
+const stamps: Record<string, string> = {}, fonts = loadFonts(), VERSION = 1;
+const jobs = PAGES.flatMap((p) => p.variants.map((v) => ({ p, v, pdf: fileOf(p, v), img: imgOf(p, v), sheets: renderKind(p.kind, v.opts) })));
+if (new Set(jobs.map((j) => j.pdf)).size !== jobs.length) throw new Error("Two variants share a file name");
+
+const todo = jobs.filter((j) => {
+  stamps[j.pdf] = createHash("sha1").update(VERSION + SITE.name + j.p.name + JSON.stringify(j.sheets)).digest("hex").slice(0, 12);
+  return stamps[j.pdf] !== old[j.pdf] || !fs.existsSync("public" + j.pdf) || !fs.existsSync("public" + j.img);
+});
+if (todo.length) {
+  const lanes = await Promise.all(Array.from({ length: 4 }, () => rasterizer()));
+  await Promise.all(lanes.map(async (r) => {
+    for (let j = todo.pop(); j; j = todo.pop()) {
+      const name = `${j.p.name}, ${j.v.label}`;
+      fs.writeFileSync("public" + j.pdf, await toPdf(j.sheets, fonts, name, SITE.name));
+      const s = j.sheets[0], main = j.v === j.p.variants[0];
+      await sharp(await r.png(s, main ? Math.round(s.w * 2) : Math.round(s.w))).webp({ quality: 86 }).toFile("public" + j.img);
+    }
+    await r.close();
+  }));
+}
+// Remove files that no longer belong to a page.
+const keep = new Set(jobs.flatMap((j) => [j.pdf, j.img]));
+for (const d of ["files", "img"]) for (const f of fs.readdirSync(`public/${d}`)) if (!f.startsWith(".") && !keep.has(`/${d}/${f}`)) fs.rmSync(`public/${d}/${f}`);
+fs.writeFileSync(stampFile, JSON.stringify(stamps));
+console.log(`${PAGES.length} pages, ${jobs.length} PDFs`);
