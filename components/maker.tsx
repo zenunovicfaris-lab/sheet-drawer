@@ -6,8 +6,8 @@ import { MISSING } from "@/lib/letters";
 import { SITE } from "@/lib/site";
 
 async function buildPdf(sheets: Sheet[], title: string) {
-  const { toPdf } = await import("@/lib/pdf");
-  const keys = ["sans", "sans-bold", "school", "school-bold", "book-bold"] as const;
+  const { fontsIn, toPdf } = await import("@/lib/pdf");
+  const keys = fontsIn(sheets);
   const bytes = await Promise.all(keys.map(async (k) => {
     const r = await fetch(`/fonts/${k}.woff`);
     if (!r.ok) throw new Error("font");
@@ -45,6 +45,9 @@ function Control({ f, value, set, say }: { f: Field; value: string | number; set
     </label>
   );
 }
+
+// Sheets people measure with.
+const EXACT = new Set(["graph", "lined", "dots", "iso", "hex", "handwriting", "ruler"]);
 
 export function Maker({ label, kind: id, preset, file, children }: { label: string; kind: string; preset: Opts; file: string; children: ReactNode }) {
   const kind = KINDS[id];
@@ -116,7 +119,7 @@ export function Maker({ label, kind: id, preset, file, children }: { label: stri
           <svg viewBox={`0 0 ${sheet.w} ${sheet.h}`} role="img" aria-label={`${label}, page ${now + 1} of ${sheets.length}`} dangerouslySetInnerHTML={inner} />
         </div>
         <div className="under">
-          <span>{opts.paper === "a4" ? "A4, 210 × 297 mm" : "US Letter, 8.5 × 11 in"}</span>
+          <span>{opts.paper === "a4" ? "A4, 210 × 297 mm" : "US Letter, 8.5 × 11 in"}{EXACT.has(id) && ". Print at 100%, not fit to page, or the sizes will be off."}</span>
           {sheets.length > 1 && (
             <span className="pager">
               <button type="button" className="btn" disabled={now < 1} onClick={() => setPage(now - 1)}>Back</button>

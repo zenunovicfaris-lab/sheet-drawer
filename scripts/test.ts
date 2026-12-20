@@ -6,6 +6,7 @@ import fs from "node:fs";
 import { FILES } from "./raster";
 import { DAYS, closures, daysIn, dow, easter, holidays } from "../lib/dates";
 import { KINDS, renderKind } from "../lib/kinds";
+import { DRILLS, makeDrill, prime, roman } from "../lib/sheets/math2";
 import { WORDS, makeBingo, makeMaze, makeSearch, makeSudoku, singlesOnly, solutions, times } from "../lib/sheets/games";
 import { SKILLS, makeProblems } from "../lib/sheets/math";
 
@@ -47,6 +48,28 @@ for (const skill of Object.keys(SKILLS))
       if (skill === "div21") assert.equal(q.rem, 0, t);
     }
 
+// Drills: work every problem out again from what is printed on the page, and compare with the key.
+const calc = (t: string) => Function(`return (${t.replace(/−/g, "-").replace(/×/g, "*").replace(/÷/g, "/").replace(/--/g, "- -").replace(/,(?=\d{3})/g, "")})`)() as number;
+const read = (t: string) => { const m = /^(?:(\d+) )?(\d+)\/(\d+)$/.exec(t); return m ? Number(m[1] ?? 0) + Number(m[2]) / Number(m[3]) : calc(t); };
+for (const id of Object.keys(DRILLS)) for (let seed = 1; seed <= 60; seed++) for (const q of makeDrill(id, seed)) {
+  const parts = q.bits.map((b) => (typeof b === "string" ? b : "n" in b ? `(${b.n}/${b.d})` : "box" in b ? "#" : "")), t = parts.join(" ").trim(), why = `${id}: ${t} -> ${q.ans}`, ok = (a: number, b: number) => assert.ok(Math.abs(a - b) < 1e-9, why);
+  const line = q.bits.find((b) => typeof b === "object" && "line" in b) as { a: string } | undefined;
+  if (line) assert.equal(line.a.replace("x = ", ""), q.ans, why);
+  const low = /(\d+)\/(\d+)$/.exec(q.ans);
+  if (low) { const [a, b] = [Number(low[1]), Number(low[2])]; for (let k = 2; k <= a; k++) assert.ok(a % k || b % k, `not in lowest terms, ${why}`); assert.ok(a < b, why); }
+  if (/^(compare|fcompare)/.test(id)) { const [a, b] = t.split("#").map(calc), d = a - b; assert.equal(q.ans, Math.abs(d) < 1e-12 ? "=" : d < 0 ? "<" : ">", why); }
+  else if (id.startsWith("round")) { const u = Number(id.slice(5)), n = calc(t); ok(read(q.ans), Math.round(n / u) * u); }
+  else if (id === "missing") { const [a, b] = t.replace("#", q.ans).split("=").map(calc); ok(a, b); }
+  else if (id === "evenodd") assert.equal(q.ans, calc(t) % 2 ? "odd" : "even");
+  else if (id === "fequal") { const [a, b] = t.replace("?", q.ans).split("=").map(calc); ok(a, b); }
+  else if (id === "percent") { const m = /(\d+)% of (\d+)/.exec(t)!; ok(Number(q.ans), (Number(m[1]) * Number(m[2])) / 100); assert.ok(Number.isInteger(Number(q.ans)), why); }
+  else if (id === "equations") { const [a, b] = t.replace(/(\d)x/, "$1*x").replace("x", `(${q.ans})`).split("=").map(calc); ok(a, b); }
+  else if (id === "change") { const m = /Cost \$([\d.]+), paid \$([\d.]+)/.exec(t)!; ok(Number(q.ans.slice(1)), Number(m[2]) - Number(m[1])); assert.ok(Number(q.ans.slice(1)) > 0, why); }
+  else ok(read(q.ans), calc(t.replace("=", "")));
+}
+assert.equal(Array.from({ length: 100 }, (_, i) => i + 1).filter(prime).length, 25);
+assert.deepEqual([4, 9, 14, 40, 88, 90, 99, 2027].map(roman), ["IV", "IX", "XIV", "XL", "LXXXVIII", "XC", "XCIX", "MMXXVII"]);
+
 lap("before Puzzles:");
 // Puzzles: one solution, an open way out, every word hidden exactly once, legal bingo cards.
 for (const level of ["easy", "medium", "hard"]) for (let seed = 1; seed <= 60; seed++) {
@@ -77,6 +100,7 @@ const widthOf = (s: string, face: string) => {
 const fits = (kind: string, o: object, tag: string) => {
   for (const s of renderKind(kind, o as never))
     for (const q of s.ops) {
+      if (q.t === "text" && q.y === 60 && q.x === 36) { const end = q.x + widthOf(q.s, q.font + (q.bold ? "-bold" : "")) * q.size, n = s.ops.find((z) => z.t === "text" && z.s === "Name" && z.y === 58); if (n && n.t === "text") assert.ok(end < (n.align === "end" ? n.x - widthOf("Name", "sans") * 10 : n.x), `${tag} title runs into the name`); }
       const pts = q.t === "line" ? [[q.x1, q.y1], [q.x2, q.y2]] : q.t === "rect" ? [[q.x, q.y], [q.x + q.w, q.y + q.h]] : q.t === "circle" ? [[q.x - q.r, q.y - q.r], [q.x + q.r, q.y + q.r]] : [[q.x, q.y]];
       for (const [x, y] of pts) assert.ok(x >= -0.1 && y >= -0.1 && x <= s.w + 0.1 && y <= s.h + 0.1, `${tag} leaves the page at ${x},${y}`);
       if (q.t === "text") {
@@ -85,6 +109,7 @@ const fits = (kind: string, o: object, tag: string) => {
       }
     }
 };
+assert.ok(ALL.filter((p) => p.cat === "math").every((p, i, a) => !i || a.findIndex((q) => q.group === p.group) <= i && (a[i - 1].group === p.group || !a.slice(0, i - 1).some((q) => q.group === p.group))), "math groups are split");
 for (const p of ALL) for (const v of p.variants) for (const paper of ["letter", "a4"]) fits(p.kind, { ...v.opts, paper }, `${p.slug}/${v.id}/${paper}`);
 for (const [k, K] of Object.entries(KINDS)) for (const f of K.fields) if (f.type === "select") for (const [val] of f.options) fits(k, { [f.key]: val }, `${k}.${f.key}=${val}`);
 
@@ -106,6 +131,6 @@ assert.equal(new Set(ALL.map((p) => p.cat + p.slug)).size, ALL.length);
 for (const p of ALL) {
   for (const b of p.body) assert.ok(b.p.length || b.rows?.length, `empty block in ${p.slug}: ${b.h}`);
   assert.ok(p.title.length <= 75, `title too long (${p.title.length}): ${p.title}`);
-  assert.ok(!/[—–]/.test(JSON.stringify([p.title, p.lead, p.desc, p.body])), `dash in ${p.slug}`);
+  assert.ok(!/(?<!\d)[—–]|[—–](?!\d)/.test(JSON.stringify([p.title, p.lead, p.desc, p.body])), `dash in ${p.slug}`);
 }
 console.log(`OK: ${ALL.length} pages, ${ALL.reduce((a, p) => a + p.variants.length, 0)} variants, ${Object.keys(SKILLS).length} skills`);

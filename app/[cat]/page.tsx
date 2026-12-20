@@ -26,7 +26,7 @@ export default async function Category({ params }: Props) {
           {gs.map(({ g, items }, i) => (
             <section className="group" key={g} id={`g${i}`}>
               <h2>{g}</h2>
-              <div className="thumbs">{items.map((p) => <Thumb key={p.slug} page={p} />)}</div>
+              <div className="thumbs">{items.map((p) => <Thumb key={p.slug} page={p} grade={items.some((q) => q.grade !== p.grade)} />)}</div>
             </section>
           ))}
         </div>

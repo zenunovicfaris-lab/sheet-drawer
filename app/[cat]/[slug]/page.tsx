@@ -28,12 +28,12 @@ export default async function SheetPage(props: Props) {
             <p>{p.lead}</p>
           </div>
           <Maker label={p.h1} kind={p.kind} preset={p.opts} file={p.slug}>
-            <div className="made">
-              <h2>Or take one as it is</h2>
+            {p.variants.length > 1 && <div className="made">
+              <h2>Ready-made PDFs</h2>
               <ul>
                 {p.variants.map((v) => <li key={v.id}><a href={fileOf(p, v)} download><Pic page={p} variant={v} alt={`${p.name}, ${v.label.toLowerCase()}`} />{v.label}</a></li>)}
               </ul>
-            </div>
+            </div>}
           </Maker>
         </div></div>
 

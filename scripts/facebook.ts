@@ -43,10 +43,10 @@ const posts = Array.from({ length: days }, (_, i) => {
 fs.mkdirSync(dir, { recursive: true });
 const b64 = (f: string) => fs.readFileSync(f).toString("base64"), ui = "node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2";
 const face = (n: string, w: string, f: string) => `@font-face{font-family:"${n}";font-weight:${w};font-stretch:62% 125%;src:url(data:font/woff2;base64,${b64(f)})}`;
-const css = `${face("UI", "100 900", ui)}${face("S", "400", FILES.sans)}${face("S", "700", FILES["sans-bold"])}${face("K", "400", FILES.school)}${face("K", "700", FILES["school-bold"])}${face("B", "700", FILES["book-bold"])}
+const css = `${face("UI", "100 900", ui)}${face("S", "400", FILES.sans)}${face("S", "700", FILES["sans-bold"])}${face("K", "400", FILES.school)}${face("K", "700", FILES["school-bold"])}${face("C", "400", FILES.cursive)}${face("B", "700", FILES["book-bold"])}
 *{box-sizing:border-box;margin:0}body{width:1080px;height:1350px;background:#ffe873;color:#16181d;font-family:UI;padding:64px 72px;display:flex;flex-direction:column;gap:44px}
 h1{font-family:B;font-size:72px;line-height:1.06;font-weight:700;letter-spacing:-.015em;text-wrap:balance}main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
-.s{background:#fff;box-shadow:0 3px 5px rgb(60 45 0/.35),0 24px 44px -14px rgb(60 45 0/.4)}.s svg{display:block;width:100%}.fb{font-family:B}.fs{font-family:S}.fk{font-family:K}footer{font-size:34px;font-weight:640}`;
+.s{background:#fff;box-shadow:0 3px 5px rgb(60 45 0/.35),0 24px 44px -14px rgb(60 45 0/.4)}.s svg{display:block;width:100%}.fc{font-family:C}.fb{font-family:B}.fs{font-family:S}.fk{font-family:K}footer{font-size:34px;font-weight:640}`;
 const browser = await chromium.launch({ channel: "chrome" }), queue = [...posts];
 await Promise.all(Array.from({ length: 4 }, async () => {
   const t = await browser.newPage({ viewport: { width: 1080, height: 1350 } });

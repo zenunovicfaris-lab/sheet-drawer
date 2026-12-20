@@ -12,6 +12,9 @@ const wrap = (s: string, max: number) => {
   return out;
 };
 
+/** Reads "14 Dentist, 22 Game at 6" into days and notes. */
+export const ownDates = (s: string): [number, string][] => s.split(/[,;\n]/).flatMap((t): [number, string][] => { const q = /^\s*(\d{1,2})\s+(\S.*?)\s*$/.exec(t); return q && Number(q[1]) <= 31 ? [[Number(q[1]), q[2].split(" ").map((w) => w.slice(0, 12)).join(" ")]] : []; });
+
 export function month(o: Opts): Sheet[] {
   const land = o.turn !== "portrait", p = new Pen(ps(o), land), blank = o.mode === "blank";
   const y = num(o.year, 1900, 2199, 2027), m = num(o.month, 1, 12, 1), mon = o.start === "mon" ? 1 : 0, notes = o.notes === "yes";
@@ -30,11 +33,13 @@ export function month(o: Opts): Sheet[] {
   for (let r = 0; r <= rows; r++) p.line(M, y0 + r * ch, p.w - M, y0 + r * ch, r ? 0.75 : 1.75, r ? RULE : INK);
 
   if (!blank) {
-    const hs = o.holidays !== "no" ? holidays(y).filter((h) => h.m === m) : [], fs = land ? 10.5 : 8.5;
+    const mine = ownDates(String(o.events ?? "")), hs = o.holidays !== "no" ? holidays(y).filter((h) => h.m === m) : [], fs = land ? 10.5 : 8.5;
     for (let d = 1; d <= n; d++) {
       const i = off + d - 1, x = M + (i % 7) * cw + pad, yy = y0 + Math.floor(i / 7) * ch, here = hs.filter((h) => h.d === d);
       p.text(x, yy + (land ? 20 : 18), d, land ? 17 : 15, { bold: true, c: here.some((h) => h.federal) ? RED : INK });
       const lines = here.flatMap((h) => wrap(h.short, Math.floor((cw - 8) / (fs * 0.53))).map((s) => ({ s, c: h.federal ? RED : SOFT })));
+      const room = Math.max(0, Math.floor((ch - (land ? 24 : 21)) / (fs + 1.5)) - lines.length);
+      lines.unshift(...mine.filter((q) => q[0] === d).flatMap((q) => wrap(q[1], Math.floor((cw - 8) / (fs * 0.56)))).slice(0, room).map((s) => ({ s, c: INK })));
       lines.forEach((l, k) => p.text(x, yy + ch - 7 - (lines.length - 1 - k) * (fs + 1.5), l.s, fs, { c: l.c }));
     }
   }
@@ -48,15 +53,17 @@ export function month(o: Opts): Sheet[] {
 
 export function year(o: Opts): Sheet[] {
   const land = o.turn === "landscape", p = new Pen(ps(o), land), y = num(o.year, 1900, 2199, 2027), mon = o.start === "mon" ? 1 : 0, hol = o.holidays !== "no";
-  const cols = land ? 4 : 3, rows = 12 / cols, hs = holidays(y).filter((h) => h.federal);
-  p.text(M, M + 30, y, 42, { bold: true, font: "book" });
+  const cols = land ? 4 : 3, rows = 12 / cols, a = num(o.from, 1, 12, 1), yOf = (m: number) => (m < a ? y + 1 : y);
+  const hs = [...holidays(y).filter((h) => h.m >= a), ...(a > 1 ? holidays(y + 1).filter((h) => h.m < a) : [])].filter((h) => h.federal);
+  p.text(M, M + 30, a > 1 ? `${y}–${y + 1}` : y, 42, { bold: true, font: "book" });
+  if (a > 1) p.text(p.w - M, M + 28, "School year", 15, { align: "end", bold: true, font: "book" });
   const listH = hol ? (land ? 50 : 80) : 0, top = M + 48, gx = 24, w = (p.w - 2 * M - gx * (cols - 1)) / cols, h = (p.h - top - M - listH) / rows, cw = w / 7;
-  for (let m = 1; m <= 12; m++) {
-    const x = M + ((m - 1) % cols) * (w + gx), yy = top + Math.floor((m - 1) / cols) * h, lh = Math.min((h - 42) / 6, 20);
+  for (let k = 0; k < 12; k++) {
+    const m = ((a - 1 + k) % 12) + 1, yr = yOf(m), x = M + (k % cols) * (w + gx), yy = top + Math.floor(k / cols) * h, lh = Math.min((h - 42) / 6, 20);
     p.text(x, yy + 14, MONTHS[m - 1], 13, { bold: true, font: "book" }).line(x, yy + 20, x + w, yy + 20, 1.25);
     for (let i = 0; i < 7; i++) p.text(x + cw * (i + 0.5), yy + 31, DAYS[(i + mon) % 7][0], 7.5, { align: "middle", c: SOFT });
-    const off = (dow(y, m, 1) - mon + 7) % 7;
-    for (let d = 1; d <= daysIn(y, m); d++) {
+    const off = (dow(yr, m, 1) - mon + 7) % 7;
+    for (let d = 1; d <= daysIn(yr, m); d++) {
       const i = off + d - 1, f = hol && hs.some((q) => q.m === m && q.d === d);
       p.text(x + cw * ((i % 7) + 0.5), yy + 31 + lh * (Math.floor(i / 7) + 1), d, 9, { align: "middle", bold: f, c: f ? RED : INK });
     }

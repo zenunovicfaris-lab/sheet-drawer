@@ -40,7 +40,9 @@ export function Pic({ page, variant = page.variants[0], alt = "" }: { page: Page
   // eslint-disable-next-line @next/next/no-img-element
   return <img src={imgOf(page, variant)} width={Math.round(s.w)} height={Math.round(s.h)} alt={alt} loading="lazy" decoding="async" />;
 }
-export const Thumb = ({ page }: { page: Page }) => <a className="thumb" href={path(page)}><Pic page={page} /><span>{page.name}</span>{page.grade && <small>{page.grade}</small>}</a>;
+// Rows of problems look alike at this size, so these show the first few up close.
+const ZOOM = new Set(["arithmetic", "drill", "divide", "table", "clocks", "rects", "coins", "flash"]);
+export const Thumb = ({ page, grade = true }: { page: Page; grade?: boolean }) => <a className="thumb" href={path(page)}>{ZOOM.has(page.kind) ? <span className="zoom"><Pic page={page} /></span> : <Pic page={page} />}<span>{page.name}</span>{grade && page.grade && <small>{page.grade}</small>}</a>;
 
 /** The top left corner of a real sheet at the size it prints: 1 point is 4/3 of a pixel. */
 export function Swatch({ kind, opts, x = 0, y = 0, w = 520, h = 270 }: { kind: string; opts: Record<string, string | number>; x?: number; y?: number; w?: number; h?: number }) {

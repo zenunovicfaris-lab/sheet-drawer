@@ -6,6 +6,7 @@
 @font-face { font-family: "Sheet Book"; font-weight: 700; src: url(../fonts/schola-bold.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "Sheet Sans"; font-weight: 400; src: url(/fonts/sans.woff) format("woff"); font-display: swap; }
 @font-face { font-family: "Sheet Sans"; font-weight: 700; src: url(/fonts/sans-bold.woff) format("woff"); font-display: swap; }
+@font-face { font-family: "Sheet Cursive"; font-weight: 400; src: url(/fonts/cursive.woff) format("woff"); font-display: swap; }
 @font-face { font-family: "Sheet School"; font-weight: 400; src: url(/fonts/school.woff) format("woff"); font-display: swap; }
 @font-face { font-family: "Sheet School"; font-weight: 700; src: url(/fonts/school-bold.woff) format("woff"); font-display: swap; }
 
@@ -20,11 +21,14 @@
   --blue: #1b45a6;
   --blue-dark: #12317a;
   --red: #c4232f;
+  --lift: 0 1px 2px rgb(60 45 0 / 0.35), 0 10px 24px -8px rgb(60 45 0 / 0.35);
+  --lift-small: 0 1px 2px rgb(60 45 0 / 0.45);
   --off: #d9d9d2;
   --off-text: #55564f;
   --book: "Sheet Book", "Century Schoolbook", Georgia, serif;
   --ui: "Archivo Variable", Arial, sans-serif;
   --sheet-sans: "Sheet Sans", Arial, sans-serif;
+  --sheet-cursive: "Sheet Cursive", cursive;
   --sheet-school: "Sheet School", Verdana, sans-serif;
 }
 
@@ -53,8 +57,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* Sheets */
 .fb { font-family: var(--book); }
 .fs { font-family: var(--sheet-sans); }
+.fc { font-family: var(--sheet-cursive); }
 .fk { font-family: var(--sheet-school); }
-.sheet { background: var(--paper); box-shadow: 0 1px 2px rgb(60 45 0 / 0.35), 0 10px 24px -8px rgb(60 45 0 / 0.35); }
+.sheet { background: var(--paper); box-shadow: var(--lift); }
 .sheet svg { width: 100%; height: auto; }
 
 /* Head of the site */
@@ -67,7 +72,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .find { position: relative; }
 .find input { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid var(--ink); border-radius: 0; background: var(--paper); color: var(--ink); font: 400 1rem var(--ui); }
 .find input::placeholder { color: var(--soft); opacity: 1; }
-.hits { position: absolute; z-index: 5; right: 0; top: calc(100% + 4px); width: min(380px, calc(100vw - 32px)); background: var(--paper); border: 1px solid var(--ink); }
+.hits { position: absolute; z-index: 5; right: 0; top: calc(100% + 4px); width: 380px; max-width: calc(100% + 190px); background: var(--paper); border: 1px solid var(--ink); }
 .hits a, .hits p { display: flex; justify-content: space-between; gap: 16px; padding: 12px; color: var(--ink); text-decoration: none; line-height: 1.3; }
 .hits li + li { border-top: 1px solid var(--line); }
 .hits a:hover, .hits [aria-selected="true"] a { background: var(--wash); text-decoration: underline; }
@@ -109,7 +114,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .made h2 { font-size: 1.1875rem; margin-bottom: 4px; }
 .made a { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: center; padding-block: 8px; min-height: 56px; }
 .made li + li { border-top: 1px solid var(--pad-dark); }
-.made img { width: auto; height: auto; max-width: 56px; max-height: 56px; margin-inline: auto; background: var(--paper); box-shadow: 0 1px 2px rgb(60 45 0 / 0.45); }
+.made img { width: auto; height: auto; max-width: 56px; max-height: 56px; margin-inline: auto; background: var(--paper); box-shadow: var(--lift-small); }
 
 /* Text under a sheet: each subject gets its own column */
 .facts { padding-block: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px 48px; align-items: start; }
@@ -124,9 +129,12 @@ ul { margin: 0; padding: 0; list-style: none; }
 .more h2 { font-size: 1.5rem; margin-bottom: 20px; }
 .six { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px; align-items: start; }
 .thumb { display: block; color: var(--ink); min-width: 0; line-height: 1.35; text-decoration: none; }
-.thumb span { text-decoration: underline; text-decoration-thickness: 1px; }
-.thumb:hover span { text-decoration-thickness: 2px; }
+.thumb > span:not(.zoom) { text-decoration: underline; text-decoration-thickness: 1px; }
+.thumb:hover > span:not(.zoom) { text-decoration-thickness: 2px; }
 .thumb img { width: 100%; height: auto; border: 1px solid var(--line); margin-bottom: 8px; }
+.thumb .zoom { display: block; overflow: hidden; aspect-ratio: 5 / 4; border: 1px solid var(--line); margin-bottom: 8px; }
+.zoom img { width: 190%; max-width: none; margin: -13% 0 0 -8%; border: 0; }
+.thumb:hover .zoom { border-color: var(--blue); }
 .thumb:hover img { border-color: var(--blue); }
 .thumb small { display: block; font-size: 0.9375rem; color: var(--soft); }
 
@@ -137,7 +145,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .group { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px 48px; padding-block: 40px; }
 .group + .group { border-top: 1px solid var(--line); }
 .group h2 { font-size: 1.375rem; }
-.thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px 28px; align-items: start; }
+.thumbs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 32px 28px; align-items: start; }
 
 /* Home: the year */
 .year { padding-block: 20px 56px; }
@@ -166,7 +174,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .grades { columns: 2; column-gap: 32px; margin-top: 28px; }
 .grades li { break-inside: avoid; }
 .grades > li { margin-bottom: 20px; }
-.grades a { display: inline-block; padding-block: 3px; line-height: 1.3; }
+.grades a { display: inline-block; padding-block: 4px; line-height: 1.3; }
 
 /* Home: paper at its real size, edge to edge */
 .quilt { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--ink); }
@@ -225,7 +233,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 520px) {
   .wrap { padding-inline: 16px; }
   .top .wrap { grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; padding-block: 8px; }
-  .nav { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; }
+  .nav { display: grid; grid-template-columns: repeat(3, max-content); column-gap: 32px; }
   .six, .thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid12 th, .grid12 td { height: 30px; font-size: 0.8125rem; }
   .quilt a { height: 190px; }

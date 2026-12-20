@@ -3,6 +3,8 @@ import type { Sheet } from "./draw";
 import * as cal from "./sheets/calendar";
 import * as math from "./sheets/math";
 import * as paper from "./sheets/paper";
+import * as math2 from "./sheets/math2";
+import { cursive } from "./sheets/cursive";
 import * as games from "./sheets/games";
 import * as logs from "./sheets/logs";
 import type { Opts } from "./sheets/shared";
@@ -35,9 +37,10 @@ const SOLVED = pick("answers", "Solution", [["yes", "On the last page"], ["no", 
 const game = { ...base, level: "easy", answers: "yes", seed: 1 };
 
 export const KINDS: Record<string, Kind> = {
-  month: { fields: [pick("month", "Month", MONTHS.map((m, i) => [i + 1, m])), YEAR, START, HOLIDAYS, TURN, NOTES, PAPER], defaults: { ...base, year: 2027, month: 1, start: "sun", holidays: "yes", turn: "landscape", notes: "no" }, render: cal.month },
+  month: { fields: [{ key: "events", label: "Your own dates, like 14 Dentist, 22 Game", type: "text", max: 300 }, pick("month", "Month", MONTHS.map((m, i) => [i + 1, m])), YEAR, START, HOLIDAYS, TURN, NOTES, PAPER], defaults: { ...base, events: "", year: 2027, month: 1, start: "sun", holidays: "yes", turn: "landscape", notes: "no" }, render: cal.month },
   blank: { fields: [START, TURN, NOTES, PAPER], defaults: { ...base, mode: "blank", start: "sun", turn: "landscape", notes: "no" }, render: cal.month },
   year: { fields: [YEAR, START, HOLIDAYS, TURN, PAPER], defaults: { ...base, year: 2027, start: "sun", holidays: "yes", turn: "portrait" }, render: cal.year },
+  school: { fields: [count("year", "Starts in fall of", 1900, 2198), START, HOLIDAYS, TURN, PAPER], defaults: { ...base, year: 2027, from: 8, start: "sun", holidays: "yes", turn: "portrait" }, render: cal.year },
   week: { fields: [START, pick("hours", "Rows", [["no", "Open lines"], ["yes", "Every hour"]]), PAPER], defaults: { ...base, start: "mon", hours: "no" }, render: cal.week },
   day: { fields: [pick("from", "First hour", [[5, "5 am"], [6, "6 am"], [7, "7 am"], [8, "8 am"], [9, "9 am"]]), PAPER], defaults: { ...base, from: 6 }, render: cal.day },
   todo: { fields: [{ key: "title", label: "Heading", type: "text", max: 28 }, pick("cols", "Columns", [[1, "One"], [2, "Two"]]), PAPER], defaults: { ...base, title: "To do", cols: 1 }, render: cal.todo },
@@ -55,6 +58,18 @@ export const KINDS: Record<string, Kind> = {
   arithmetic: { fields: [pick("skill", "Skill", Object.entries(math.SKILLS)), ANSWERS, PAPER, SEED], defaults: { ...base, skill: "add20", answers: "yes", seed: 1 }, render: math.arithmetic },
   table: { fields: [count("table", "Times table", 2, 20), pick("order", "Practice order", [["mixed", "Mixed up"], ["inorder", "In order"]]), ANSWERS, PAPER, SEED], defaults: { ...base, table: 2, order: "mixed", answers: "yes", seed: 1 }, render: math.table },
   hundred: { fields: [pick("max", "Counts to", [[50, "50"], [100, "100"], [120, "120"], [200, "200"]]), FILL, pick("step", "Highlight counting by", [[0, "Nothing"], [2, "2s"], [3, "3s"], [4, "4s"], [5, "5s"], [10, "10s"]]), PAPER], defaults: { ...base, max: 100, fill: "full", step: 0, seed: 1 }, render: math.hundred },
+  drill: { fields: [pick("drill", "Skill", Object.entries(math2.DRILLS).map(([k, d]) => [k, d.name])), ANSWERS, PAPER, SEED], defaults: { ...base, drill: "compare20", answers: "yes", seed: 1 }, render: math2.drill },
+  divide: { fields: [count("by", "Divide by", 2, 12), pick("order", "Order", [["mixed", "Mixed up"], ["inorder", "In order"]]), ANSWERS, PAPER, SEED], defaults: { ...base, by: 2, order: "mixed", answers: "yes", seed: 1 }, render: math2.divide },
+  flash: { fields: [pick("table", "Cards", [[0, "2s to 9s, 36 cards"], ...Array.from({ length: 11 }, (_, i): [number, string] => [i + 2, `${i + 2}s, 12 cards`])]), PAPER], defaults: { ...base, table: 0, op: "mul" }, render: math2.flash },
+  rects: { fields: [pick("find", "Find the", [["area", "Area"], ["perimeter", "Perimeter"]]), ANSWERS, PAPER, SEED], defaults: { ...base, find: "area", answers: "yes", seed: 1 }, render: math2.rects },
+  coins: { fields: [pick("level", "Coins", [["easy", "Without quarters"], ["all", "With quarters"]]), ANSWERS, PAPER, SEED], defaults: { ...base, level: "all", answers: "yes", seed: 1 }, render: math2.coins },
+  addchart: { fields: [pick("size", "Goes up to", [[10, "10 + 10"], [12, "12 + 12"]]), pick("fill", "Numbers", [["full", "All filled in"], ["blank", "Empty grid"]]), PAPER], defaults: { ...base, size: 10, fill: "full" }, render: math2.addchart },
+  roman: { fields: [PAPER], defaults: base, render: math2.romanchart },
+  primes: { fields: [PAPER], defaults: base, render: math2.primes },
+  squares: { fields: [PAPER], defaults: base, render: math2.squares },
+  cursive: { fields: [pick("set", "Letters", [["lower", "Lowercase a to z"], ["upper", "Capitals A to Z"]]), PAPER], defaults: { ...base, set: "lower" }, render: cursive },
+  cursiveletter: { fields: [PAPER], defaults: { ...base, set: "letter", text: "a" }, render: cursive },
+  cursivename: { fields: [{ key: "text", label: "Name or word", type: "text", max: 14 }, PAPER], defaults: { ...base, set: "name", text: "Olivia" }, render: cursive },
   place: { fields: [pick("range", "Columns", [["thousands", "Ones to thousands"], ["millions", "Ones to millions"], ["decimals", "With decimals"]]), count("rows", "Rows", 1, 10), PAPER], defaults: { ...base, range: "thousands", rows: 6 }, render: math.place },
   fractions: { fields: [yes("labels", "Labels"), PAPER], defaults: { ...base, labels: "yes" }, render: math.fractions },
   clocks: { fields: [pick("step", "Times to the nearest", [[60, "Hour"], [30, "Half hour"], [15, "Quarter hour"], [5, "Five minutes"], [1, "Minute"]]), pick("task", "Task", [["read", "Write the time"], ["draw", "Draw the hands"]]), ANSWERS, PAPER, SEED], defaults: { ...base, step: 60, task: "read", answers: "yes", seed: 1 }, render: math.clocks },

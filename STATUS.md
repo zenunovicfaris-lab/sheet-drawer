@@ -3,29 +3,25 @@
 Pregled: `node scripts/serve.mjs`, pa http://localhost:4310
 
 ## PRAVILO BROJ 1 (Faris, 20. 12.)
-Sajt ni u jednom trenutku ne smije odavati da ga je napravio AI. Svaki krug dizajna se prvo mjeri time, pa tek onda svim ostalim.
+Sajt ni u jednom trenutku ne smije odavati da ga je napravio AI. Svaki krug se prvo mjeri time, pa tek onda svim ostalim. Za tekst: bez "mudrih" završnih rečenica, bez ponovljenih pasusa, sa skraćenicama (don't, it's), različita dužina i oblik.
 
 ## Gotovo
-- v1: 92 stranice + 38 u redu, alat s PDF-om i štampom, testovi, Facebook slike za februar 2027
-
-- v2 dizajn (žuti blok, školska slova, listovi u pravoj veličini). Stari je u `designs/v1-green` i u gitu
-- Nove kategorije: Games (21 stranica) i Planners (29). Ukupno 138 objavljenih + 38 u redu
-- Pretraga po sajtu, ime i Download na vrhu na telefonu
-
-## U toku
-- Nezavisan pregled: traže se tragovi AI-ja u dizajnu i tekstu
+- Krug 1: novi dizajn (žuti blok, školska slova, listovi u pravoj veličini). Stari: `designs/v1-green` i git
+- Krug 2: kategorije Games i Planners, pretraga, telefon (ime i Download na vrhu)
+- Krug 3: nezavisan pregled (nalaz: dizajn prolazi, tekst odaje mašinu), tekstovi prerađeni
+- Krug 4: pisana slova, razlomci, decimale, negativni brojevi, jednačine, novac, dijeljenje po brojevima, kartice, tabele, školska godina, upis vlastitih datuma u kalendar
+- Stanje: 189 objavljenih + 64 u redu = 253 stranice, 573 PDF-a, 1.326 provjerenih linkova
 
 ## Red poslova
-1. Dizajn: izbaciti sve što miriše na AI (mreža u pozadini, isti ritam sekcija), napraviti više pravaca i izabrati najbolji
-2. UX na telefonu: ime i Download su ispod lista
-3. Više korisnih stranica (cilj 250+), samo teme koje ljudi stvarno traže, bez praznih kopija
-4. Pretraga po sajtu
-5. Hallmark: previše teksta na jednom ekranu
-6. SEO: naslovi, opisi, interni linkovi, slike, strukturirani podaci
-7. Brzina
+1. Drugi nezavisan pregled teksta i dizajna
+2. Još stranica: testovi od 100 zadataka, grafički organizatori (Venn, T-chart, KWL, story map), kalendari po mjesecima za 2028 u istom sistemu, prazne karte za učenje, muzika (ključevi, tabovi)
+3. SEO: naslovi, opisi, strukturirani podaci, slike, interni linkovi
+4. Brzina (Lighthouse) i pristupačnost
+5. Facebook: ne objavljivati jesenju osmosmjerku u februaru (sezone)
+6. About stranica: ljudskija, bez izmišljanja
 
-## Nije uspjelo
-- (ništa zasad)
+## Nije uspjelo / namjerno ostavljeno
+- Hallmark FAIL 58 (više od 80 riječi na ekranu): stranice su za pretragu i čitanje, tekst ostaje
 
 ## Treba od Farisa
 - Domena (sheetdrawer.com je bila slobodna 20. 12. 2026) i email hello@

@@ -2,12 +2,14 @@ import { PDFDocument, rgb, type PDFFont } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import type { Sheet } from "./draw";
 
-export type FontKey = "sans" | "sans-bold" | "school" | "school-bold" | "book-bold";
-export type FontBytes = Record<FontKey, Uint8Array | ArrayBuffer>;
+export type FontKey = "sans" | "sans-bold" | "school" | "school-bold" | "book-bold" | "cursive";
+export type FontBytes = Partial<Record<FontKey, Uint8Array | ArrayBuffer>>;
 const hex = (c: string) => {
   const v = parseInt(c.slice(1), 16);
   return rgb((v >> 16) / 255, ((v >> 8) & 255) / 255, (v & 255) / 255);
 };
+/** The fonts a set of sheets needs, so the browser loads no others. */
+export const fontsIn = (sheets: Sheet[]) => [...new Set(sheets.flatMap((s) => s.ops.flatMap((o) => (o.t === "text" ? [key(o)] : []))))];
 const key = (o: { font: string; bold?: boolean }) => (o.font + (o.bold ? "-bold" : "")) as FontKey;
 
 export async function toPdf(sheets: Sheet[], fonts: FontBytes, title: string, site: string): Promise<Uint8Array> {
@@ -23,7 +25,7 @@ export async function toPdf(sheets: Sheet[], fonts: FontBytes, title: string, si
   const cache: Partial<Record<FontKey, PDFFont>> = {};
   for (const s of sheets)
     for (const o of s.ops)
-      if (o.t === "text" && !cache[key(o)]) cache[key(o)] = await doc.embedFont(fonts[key(o)], { subset: true, features: { liga: false } });
+      if (o.t === "text" && !cache[key(o)]) cache[key(o)] = await doc.embedFont(fonts[key(o)]!, { subset: true, features: { liga: false } });
 
   for (const s of sheets) {
     const p = doc.addPage([s.w, s.h]);
