@@ -27,14 +27,14 @@ export default async function SheetPage(props: Props) {
         <div className="pad"><div className="wrap bench">
           <div className="bench-head">
             <nav className="crumb" aria-label="Breadcrumb"><a href={`/${p.cat}`}>{c.h1}</a>{GRADES.filter((g) => g.tag === p.grade).map((g) => <a key={g.slug} href={`/worksheets/${g.slug}`}>{g.h1}</a>)}</nav>
-            <h1>{p.h1}</h1>
+            <h1 id="title">{p.h1}</h1>
             <p>{p.lead}</p>
           </div>
           <Maker first={mapFor(p.kind) && renderKind(p.kind, p.opts)} label={p.h1} kind={p.kind} preset={p.opts} file={p.slug}>
             {p.variants.length > 1 && <div className="made">
               <h2>Ready-made PDFs</h2>
               <ul>
-                {p.variants.map((v) => <li key={v.id}><a href={fileOf(p, v)} download><Pic page={p} variant={v} alt={`${p.name}, ${v.label.toLowerCase()}`} />{v.label}</a></li>)}
+                {p.variants.map((v) => <li key={v.id}><a href={fileOf(p, v)} download><Pic page={p} variant={v} />{v.label}</a></li>)}
               </ul>
             </div>}
           </Maker>

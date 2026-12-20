@@ -143,7 +143,7 @@ const AWARDS: Record<string, [title: string, line: string]> = {
 };
 export const AWARD_NAMES: [string, string][] = Object.entries(AWARDS).map(([k, v]) => [k, v[0]]);
 export function certificate(o: Opts): Sheet[] {
-  const [title, line] = AWARDS[String(o.award)] ?? AWARDS.award, p = new Pen(ps(o), true), cx = p.w / 2, name = String(o.who ?? "").trim().slice(0, 28), mid = { align: "middle" as const };
+  const [title, line] = AWARDS[String(o.award)] ?? AWARDS.award, p = new Pen(ps(o), true), cx = p.w / 2, name = String(o.who ?? "").trim().slice(0, 60), mid = { align: "middle" as const };
   // A guilloche border: two waves that cross, like the edge of an old bond.
   const a = 30, per = 18, nx = Math.round((p.w - 2 * a) / per), ny = Math.round((p.h - 2 * a) / per), dx = (p.w - 2 * a) / nx, dy = (p.h - 2 * a) / ny, C = "#1b45a6";
   for (const s of [1, -1]) for (let k = 0; k < 4; k++) {

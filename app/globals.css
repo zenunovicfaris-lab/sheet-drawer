@@ -85,6 +85,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .btn-main, .pad .btn-main { background: var(--blue); border-color: var(--blue); color: var(--paper); }
 .btn-main:hover { background: var(--blue-dark); }
 .btn-main:active { background: var(--ink); }
+.fields [aria-invalid] { border-color: var(--red); outline: 1px solid var(--red); }
 .btn[disabled] { background: var(--off); border-color: var(--off); color: var(--off-text); cursor: not-allowed; }
 .acts { display: flex; flex-wrap: wrap; gap: 8px; }
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -125,6 +126,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .rows td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .rows td:last-child { padding-right: 0; }
 .rows td:first-child { white-space: nowrap; }
+.facts section { min-width: 0; }
 
 .more { border-top: 1px solid var(--line); padding-block: 32px 64px; }
 .more h2 { font-size: 1.5rem; margin-bottom: 20px; }
@@ -242,6 +244,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   .six, .thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid12 th, .grid12 td { height: 30px; font-size: 0.8125rem; }
   .quilt a { height: 190px; }
+  .rows td { padding-right: 8px; overflow-wrap: anywhere; }
+  .rows td:first-child { white-space: normal; }
   .sums, .namer { padding-block: 48px; }
   .play ul { grid-template-columns: minmax(0, 1fr); }
 }

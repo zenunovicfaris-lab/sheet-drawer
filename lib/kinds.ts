@@ -95,7 +95,7 @@ export const KINDS: Record<string, Kind> = {
   sighttrace: { fields: [pick("list", "List", Object.entries(cls.DOLCH).map(([k, v]) => [k, v[0]])), PAPER], defaults: { ...base, list: "k" }, render: cls.sighttrace },
   sightcards: { fields: [pick("list", "List", Object.entries(cls.DOLCH).map(([k, v]) => [k, v[0]])), PAPER], defaults: { ...base, list: "k" }, render: cls.sightcards },
   bigcards: { fields: [PAPER], defaults: { ...base, cards: "letters" }, render: cls.bigcards },
-  certificate: { fields: [{ key: "who", label: "Name", type: "text", max: 28 }, pick("award", "Award", cls.AWARD_NAMES), PAPER], defaults: { ...base, who: "", award: "award" }, render: cls.certificate },
+  certificate: { fields: [{ key: "who", label: "Name", type: "text", max: 60 }, pick("award", "Award", cls.AWARD_NAMES), PAPER], defaults: { ...base, who: "", award: "award" }, render: cls.certificate },
   reward: { fields: [{ key: "who", label: "Name, if you like", type: "text", max: 14 }, pick("spots", "Spots to fill", [[10, "10"], [20, "20"], [30, "30"], [40, "40"]]), PAPER], defaults: { ...base, who: "", spots: 20 }, render: cls.reward },
   fax: { fields: [PAPER], defaults: base, render: cls.fax },
   tabs: { fields: [pick("strings", "Strings", [["6", "Guitar, 6"], ["4", "Bass, 4"]]), count("systems", "Lines on the page", 5, 10), PAPER], defaults: { ...base, strings: "6", systems: 8 }, render: cls.tabs },

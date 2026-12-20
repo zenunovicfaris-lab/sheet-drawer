@@ -1,10 +1,11 @@
 "use client";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { svgInner, type Sheet } from "@/lib/draw";
 import { KINDS, renderKind, type Field, type Opts } from "@/lib/kinds";
 import { MISSING } from "@/lib/letters";
 import { loadMap, mapFor } from "@/lib/maps-load";
 import { SITE } from "@/lib/site";
+import { datesOf, slugOf, titleOf } from "@/lib/titles";
 
 async function buildPdf(sheets: Sheet[], title: string) {
   const { fontsIn, toPdf } = await import("@/lib/pdf");
@@ -18,6 +19,8 @@ async function buildPdf(sheets: Sheet[], title: string) {
   return URL.createObjectURL(new Blob([pdf as BlobPart], { type: "application/pdf" }));
 }
 
+const fits = (t: string, f: { min: number; max: number }) => /^-?\d+$/.test(t.trim()) && Number(t) >= f.min && Number(t) <= f.max;
+
 function Control({ f, value, set, say }: { f: Field; value: string | number; set: (v: string | number) => void; say: (s: string) => void }) {
   const [draft, setDraft] = useState<string | null>(null);
   if (f.type === "seed") return null;
@@ -29,17 +32,17 @@ function Control({ f, value, set, say }: { f: Field; value: string | number; set
           {f.options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
         </select>
       ) : f.type === "number" ? (
-        <input type="number" inputMode="numeric" min={f.min} max={f.max} value={draft ?? value}
+        <input type="number" inputMode="numeric" min={f.min} max={f.max} value={draft ?? value} aria-invalid={draft !== null && !fits(draft, f) ? true : undefined}
           onChange={(e) => {
             setDraft(e.target.value);
-            const n = Number(e.target.value);
-            if (e.target.value !== "" && n >= f.min && n <= f.max) set(n);
+            if (fits(e.target.value, f)) set(Number(e.target.value));
           }}
-          onBlur={() => setDraft(null)} />
+          onBlur={() => { if (draft !== null && !fits(draft, f)) say(`${f.label}: use a whole number from ${f.min} to ${f.max}.`); setDraft(null); }} />
       ) : (
         <input type="text" maxLength={f.max} value={String(value)} autoComplete="off" onChange={(e) => {
             const typed = e.target.value.normalize("NFC"), ok = typed.replace(MISSING, "");
             set(ok);
+            if (ok.length >= f.max) say(`That's as long as it can be, ${f.max} letters.`);
             if (ok !== typed) say("That letter is not in our tracing font yet. English and Western European letters work.");
           }} />
       )}
@@ -57,11 +60,29 @@ export function Maker({ label, kind: id, preset, file, first: given, children }:
   const [busy, setBusy] = useState("");
   const [note, setNote] = useState("");
   const [ready, setReady] = useState(!given); // maps start from the drawn sheet while their outlines load
-  const sheets = useMemo(() => (ready || !given ? renderKind(id, opts) : given), [id, opts, ready, given]);
+  const [copies, setCopies] = useState(1);
+  const many = "seed" in kind.defaults && "answers" in kind.defaults;
+  // Several sheets with different problems: all the sheets first, then all the keys.
+  const sheets = useMemo(() => {
+    if (!ready && given) return given;
+    if (!many || copies < 2) return renderKind(id, opts);
+    const sets = Array.from({ length: copies }, (_, k) => renderKind(id, { ...opts, seed: Number(opts.seed) + k }));
+    return [...sets.map((s) => s[0]), ...sets.flatMap((s) => s.slice(1))];
+  }, [id, opts, ready, given, many, copies]);
   const now = Math.min(page, sheets.length - 1), sheet = sheets[now], land = sheet.w > sheet.h;
   const seed = kind.fields.some((f) => f.type === "seed"), first = kind.fields.filter((f) => f.type === "text"), rest = kind.fields.filter((f) => f.type !== "text" && f.type !== "seed");
   const inner = useMemo(() => ({ __html: svgInner(sheet) }), [sheet]);
   const set = (k: string, v: string | number) => { setOpts((o) => ({ ...o, [k]: v })); setNote(""); };
+
+  // Heading, file name and screen reader text follow the settings.
+  const title = titleOf(id, opts, sheets[0]), start = useRef(title), name = title && title !== start.current ? title : label, changed = useRef(false);
+  const [said, setSaid] = useState("");
+  useEffect(() => { const h = document.getElementById("title"); if (h) h.textContent = name; }, [name]);
+  useEffect(() => {
+    if (!changed.current) { changed.current = true; return; }
+    const t = setTimeout(() => setSaid(`Preview updated: ${name}, ${sheets.length === 1 ? "1 page" : `${sheets.length} pages`}.`), 700);
+    return () => clearTimeout(t);
+  }, [name, sheets]);
 
   // The home page hands over a name (#Amelia) or a puzzle number (#seed=12).
   useEffect(() => {
@@ -77,9 +98,9 @@ export function Maker({ label, kind: id, preset, file, first: given, children }:
     setBusy(what);
     setNote("");
     try {
-      const url = await buildPdf(sheets, label);
+      const url = await buildPdf(sheets, name);
       if (what === "download") {
-        const a = Object.assign(document.createElement("a"), { href: url, download: `${file}.pdf` });
+        const a = Object.assign(document.createElement("a"), { href: url, download: `${name === label ? file : slugOf(name)}.pdf` });
         document.body.append(a);
         a.click();
         a.remove();
@@ -114,13 +135,13 @@ export function Maker({ label, kind: id, preset, file, first: given, children }:
         <div className="acts">
           <button type="button" className="btn btn-main" disabled={!!busy} onClick={() => run("download")}>{busy === "download" ? "Making the PDF" : "Download PDF"}</button>
           <button type="button" className="btn" disabled={!!busy} onClick={() => run("print")}>{busy === "print" ? "Opening" : "Print"}</button>
-          {seed && <button type="button" className="btn" onClick={() => { set("seed", 1 + Math.floor(Math.random() * 99999)); setPage(0); }}>{"level" in kind.defaults ? "New puzzle" : id === "bingo" ? "New cards" : "New problems"}</button>}
+          {seed && <button type="button" className="btn" onClick={() => { set("seed", 1 + Math.floor(Math.random() * 999)); setPage(0); }}>{"level" in kind.defaults ? "New puzzle" : id === "bingo" ? "New cards" : "New problems"}</button>}
         </div>
         <p className="note" role="status">{note}</p>
       </div>
       <div className={`maker-sheet ${land ? "land" : "port"}`}>
         <div className="sheet">
-          <svg viewBox={`0 0 ${sheet.w} ${sheet.h}`} role="img" aria-label={`${label}, page ${now + 1} of ${sheets.length}`} dangerouslySetInnerHTML={inner} />
+          <svg viewBox={`0 0 ${sheet.w} ${sheet.h}`} role="img" aria-label={[`${name}, page ${now + 1} of ${sheets.length}`, datesOf(id, opts)].filter(Boolean).join(". ")} dangerouslySetInnerHTML={inner} />
         </div>
         <div className="under">
           <span>{opts.paper === "a4" ? "A4, 210 × 297 mm" : "US Letter, 8.5 × 11 in"}{EXACT.has(id) && ". Print at 100%, not fit to page, or the sizes will be off."}</span>
@@ -133,7 +154,11 @@ export function Maker({ label, kind: id, preset, file, first: given, children }:
           )}
         </div>
       </div>
-      <div className="maker-set fields">{rest.map(control)}</div>
+      <div className="maker-set fields">
+        {rest.map(control)}
+        {many && <label>{"level" in kind.defaults && id !== "coins" ? "Different puzzles" : "Different sheets"}<select value={copies} onChange={(e) => { setCopies(Number(e.target.value)); setPage(0); setNote(""); }}>{[1, 2, 3, 4, 5, 10, 20, 30].map((n) => <option key={n} value={n}>{n}</option>)}</select></label>}
+      </div>
+      <p className="sr" role="status">{said}</p>
       <div className="maker-more">{children}</div>
     </div>
   );
