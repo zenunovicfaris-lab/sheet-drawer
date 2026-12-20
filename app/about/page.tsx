@@ -5,7 +5,7 @@ export const metadata = { title: `About ${SITE.name}`, description: `How ${SITE.
 
 export default function About() {
   return (
-    <TextPage title={`About ${SITE.name}`} lead="A small independent site for things you print at home or at school.">
+    <TextPage title={`About ${SITE.name}`}>
       <section>
         <h2>How the sheets are made</h2>
         <p>Every sheet is drawn by a program we wrote, not scanned or copied from other sites. That is why you can change the month, the numbers or the line spacing and get a clean PDF in a few seconds.</p>

@@ -2,7 +2,7 @@ import { PDFDocument, rgb, type PDFFont } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import type { Sheet } from "./draw";
 
-export type FontKey = "sans" | "sans-bold" | "school" | "school-bold";
+export type FontKey = "sans" | "sans-bold" | "school" | "school-bold" | "book-bold";
 export type FontBytes = Record<FontKey, Uint8Array | ArrayBuffer>;
 const hex = (c: string) => {
   const v = parseInt(c.slice(1), 16);

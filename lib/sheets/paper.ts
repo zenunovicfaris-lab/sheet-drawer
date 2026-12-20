@@ -112,7 +112,7 @@ export function handwriting(o: Opts): Sheet[] {
   return [p.done()];
 }
 
-const TRACE = "#b4bfbb", CAP = 0.72; // Andika capital height as a share of font size
+const TRACE = "#b3b8c0", CAP = 0.72; // Andika capital height as a share of font size
 const SETS: Record<string, [string, string]> = {
   upper: ["Trace the capital letters", "ABCDEFGHIJKLMNOPQRSTUVWXYZ"],
   lower: ["Trace the lowercase letters", "abcdefghijklmnopqrstuvwxyz"],
@@ -140,7 +140,7 @@ export function trace(o: Opts): Sheet[] {
     [...chars.slice(pg * per, pg * per + per)].forEach((ch, i) => {
       const y = 102 + i * h * 1.78;
       guide(p, y, h);
-      for (let k = 0; k < 6; k++) p.text(M + 34 + k * 67, y + h, ch, fs, { ...mid, c: k ? TRACE : INK });
+      for (let k = 0; k < 8; k++) p.text(M + 34 + k * 67, y + h, ch, fs, { ...mid, c: k ? TRACE : INK });
     });
     out.push(p.done());
   }

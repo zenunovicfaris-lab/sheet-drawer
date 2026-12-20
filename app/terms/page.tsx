@@ -5,7 +5,8 @@ export const metadata = { title: `Terms of Use | ${SITE.name}`, description: "Ho
 
 export default function Terms() {
   return (
-    <TextPage title="Terms of use" lead="Last updated December 20, 2026.">
+    <TextPage title="Terms of use">
+      <p>Last updated December 20, 2026.</p>
       <section>
         <h2>What you may do</h2>
         <p>Print as many copies as you like for yourself, your family, your classroom or your office. You may share a link to any page.</p>

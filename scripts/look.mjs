@@ -7,7 +7,7 @@ const dir = process.argv[2] ?? "shots";
 fs.mkdirSync(dir, { recursive: true });
 const { base, close } = serve();
 const browser = await chromium.launch({ channel: "chrome" });
-const PAGES = { home: "/", month: "/calendars/january-2027-calendar", math: "/math/2-digit-addition-with-regrouping", graph: "/paper/graph-paper-quarter-inch", name: "/writing/name-tracing", cat: "/math", about: "/about", missing: "/nope" };
+const PAGES = { home: "/", month: "/calendars/january-2027-calendar", math: "/math/2-digit-addition-with-regrouping", graph: "/paper/graph-paper-quarter-inch", name: "/writing/name-tracing", cat: "/math", plan: "/planners", log: "/planners/blood-pressure-log", sudoku: "/games/easy-sudoku", about: "/about", missing: "/nope" };
 const SIZES = { desk: [1280, 800], wide: [1920, 1080], tab: [820, 1100], phone: [390, 844], small: [320, 640] };
 let bad = 0;
 const all = new Map();

@@ -6,6 +6,7 @@ import fs from "node:fs";
 import { FILES } from "./raster";
 import { DAYS, closures, daysIn, dow, easter, holidays } from "../lib/dates";
 import { KINDS, renderKind } from "../lib/kinds";
+import { WORDS, makeBingo, makeMaze, makeSearch, makeSudoku, singlesOnly, solutions, times } from "../lib/sheets/games";
 import { SKILLS, makeProblems } from "../lib/sheets/math";
 
 // Federal holidays as listed by the US Office of Personnel Management.
@@ -24,6 +25,8 @@ assert.equal(daysIn(2028, 2), 29);
 assert.equal(closures(2027).length, 12); // includes Dec 31 for New Year's Day 2028
 assert.equal(closures(2028).length, 10);
 assert.ok(closures(2027).some(([m, d]) => m === 12 && d === 31));
+
+const T0 = Date.now(), lap = (n: string) => process.env.LAPS && console.log(n, Date.now() - T0);
 
 // Every answer key is recomputed here, and each skill must match its name.
 for (const skill of Object.keys(SKILLS))
@@ -44,6 +47,25 @@ for (const skill of Object.keys(SKILLS))
       if (skill === "div21") assert.equal(q.rem, 0, t);
     }
 
+lap("before Puzzles:");
+// Puzzles: one solution, an open way out, every word hidden exactly once, legal bingo cards.
+for (const level of ["easy", "medium", "hard"]) for (let seed = 1; seed <= 60; seed++) {
+  const { puzzle, solution } = makeSudoku(level, seed), r = solutions(puzzle), n = puzzle.filter(Boolean).length;
+  assert.equal(r.count, 1); assert.deepEqual(r.first, solution);
+  assert.ok(level === "easy" ? n >= 38 && n <= 42 : level === "medium" ? n >= 30 && n <= 34 : n < 30, `${level} ${n}`);
+  if (level !== "hard") assert.ok(singlesOnly(puzzle), `${level} ${seed} needs guessing`);
+  const c = { easy: 12, medium: 20, hard: 32 }[level]!, m = makeMaze(c, c + 5, seed);
+  assert.equal(m.reached, c * (c + 5)); assert.equal(m.path[0], 0); assert.equal(m.path.at(-1), c * (c + 5) - 1);
+}
+for (const [, ws] of Object.values(WORDS)) for (const a of ws) for (const b of ws) assert.ok(a === b || !a.includes(b), `${b} hides inside ${a}`);
+for (const topic of Object.keys(WORDS)) for (const level of ["easy", "medium", "hard"]) for (let seed = 1; seed <= 12; seed++) {
+  const q = makeSearch(topic, level, seed);
+  for (const w of q.words) assert.equal(times(q.grid, q.n, w), 1, `${topic} ${level} ${seed} ${w}`);
+  assert.equal(q.words.length, level === "easy" ? 10 : 15);
+}
+for (let s = 1; s < 500; s++) makeBingo(s).forEach((c, i) => { assert.equal(new Set(c).size, 5); assert.ok(c.every((n) => n > i * 15 && n <= i * 15 + 15)); });
+
+lap("before Nothing m");
 // Nothing may be drawn off the page, for every page variant on both paper sizes and every select option.
 const kit = ((fontkit as never as { default?: unknown }).default ?? fontkit) as { create(b: Uint8Array): { unitsPerEm: number; layout(s: string): { advanceWidth: number } } };
 const faces = Object.fromEntries(Object.entries(FILES).map(([k, f]) => [k, kit.create(fs.readFileSync(f))])), widths = new Map<string, number>();
@@ -71,6 +93,7 @@ for (const [k, K] of Object.entries(KINDS)) for (const f of K.fields) {
   if (f.type === "text") for (const c of "WMmwgi@%ÆæÅG8") fits(k, { [f.key]: c.repeat(f.max) }, `${k}.${f.key}=${c} x${f.max}`);
 }
 
+lap("before Copy: uni");
 // Copy: unique addresses, titles and descriptions, sensible lengths, no dashes used as punctuation.
 for (const key of ["title", "desc", "h1", "lead"] as const) {
   const seen = new Map<string, string>();

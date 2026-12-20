@@ -128,7 +128,7 @@ export function maze(o: Opts): Sheet[] {
 // ---------- word search
 export const WORDS: Record<string, [string, string[]]> = {
   animals: ["Animals", ["TIGER", "ZEBRA", "MONKEY", "RABBIT", "GIRAFFE", "ELEPHANT", "KANGAROO", "DOLPHIN", "TURTLE", "PENGUIN", "SQUIRREL", "HEDGEHOG", "CHEETAH", "OTTER", "BADGER"]],
-  fruit: ["Fruit", ["APPLE", "BANANA", "CHERRY", "ORANGE", "MANGO", "PEACH", "GRAPE", "LEMON", "PAPAYA", "APRICOT", "BLUEBERRY", "PINEAPPLE", "COCONUT", "RASPBERRY", "MELON"]],
+  fruit: ["Fruit", ["PLUM", "BANANA", "CHERRY", "ORANGE", "MANGO", "PEACH", "GRAPE", "LEMON", "PAPAYA", "APRICOT", "BLUEBERRY", "PINEAPPLE", "COCONUT", "RASPBERRY", "MELON"]],
   space: ["Space", ["PLANET", "COMET", "SATURN", "JUPITER", "GALAXY", "ROCKET", "ORBIT", "ECLIPSE", "ASTEROID", "NEPTUNE", "TELESCOPE", "GRAVITY", "MERCURY", "URANUS", "METEOR"]],
   weather: ["Weather", ["THUNDER", "RAINBOW", "CLOUDY", "BLIZZARD", "SUNSHINE", "FROST", "HURRICANE", "DRIZZLE", "TORNADO", "BREEZE", "LIGHTNING", "FOGGY", "ICICLE", "STORM", "HUMID"]],
   school: ["School", ["PENCIL", "TEACHER", "NOTEBOOK", "LIBRARY", "RECESS", "SCIENCE", "BACKPACK", "ERASER", "CRAYON", "READING", "HISTORY", "MARKER", "DESK", "LESSON", "RULER"]],

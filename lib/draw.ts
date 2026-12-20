@@ -1,6 +1,6 @@
 // A sheet is a list of drawing operations in points (1/72 in), y pointing down.
 // The same list becomes the SVG preview and the PDF, so they always match.
-export type Font = "sans" | "school";
+export type Font = "sans" | "school" | "book";
 export type Op =
   | { t: "line"; x1: number; y1: number; x2: number; y2: number; w: number; c: string; dash?: number[] }
   | { t: "rect"; x: number; y: number; w: number; h: number; fill?: string; stroke?: string; sw?: number }
@@ -8,7 +8,7 @@ export type Op =
   | { t: "text"; x: number; y: number; s: string; size: number; c: string; align: "start" | "middle" | "end"; bold?: boolean; font: Font };
 export type Sheet = { w: number; h: number; ops: Op[] };
 
-export const INK = "#14211e", SOFT = "#5d6b67", RULE = "#9aa8a3", FAINT = "#c9d3cf", RED = "#c4223d", WASH = "#eef3f1";
+export const INK = "#16181d", SOFT = "#545a64", RULE = "#a6aeb9", FAINT = "#d6dbe1", RED = "#c4232f", WASH = "#eef1f5";
 export const PAPER = { letter: [612, 792], a4: [595.28, 841.89] } as const;
 export type PaperSize = keyof typeof PAPER;
 type Shape = { fill?: string; stroke?: string; sw?: number };
@@ -54,7 +54,7 @@ export function svgInner(sheet: Sheet): string {
       if (o.t === "line") return `<path d="M${n(o.x1)} ${n(o.y1)}L${n(o.x2)} ${n(o.y2)}" stroke="${o.c}" stroke-width="${n(o.w)}"${o.dash ? ` stroke-dasharray="${o.dash.join(" ")}"` : ""}/>`;
       if (o.t === "rect") return `<rect x="${n(o.x)}" y="${n(o.y)}" width="${n(o.w)}" height="${n(o.h)}" ${paint(o)}/>`;
       if (o.t === "circle") return `<circle cx="${n(o.x)}" cy="${n(o.y)}" r="${n(o.r)}" ${paint(o)}/>`;
-      return `<text x="${n(o.x)}" y="${n(o.y)}" font-size="${n(o.size)}" fill="${o.c}"${o.align !== "start" ? ` text-anchor="${o.align}"` : ""}${o.bold ? ` font-weight="700"` : ""} class="${o.font === "school" ? "fk" : "fs"}">${esc(o.s)}</text>`;
+      return `<text x="${n(o.x)}" y="${n(o.y)}" font-size="${n(o.size)}" fill="${o.c}"${o.align !== "start" ? ` text-anchor="${o.align}"` : ""}${o.bold ? ` font-weight="700"` : ""} class="${o.font === "school" ? "fk" : o.font === "book" ? "fb" : "fs"}">${esc(o.s)}</text>`;
     })
     .join("");
 }

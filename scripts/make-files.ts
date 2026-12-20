@@ -2,7 +2,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import sharp from "sharp";
-import { PAGES, fileOf, imgOf } from "../lib/catalog";
+import { PAGES, fileOf, imgOf, path } from "../lib/catalog";
 import { renderKind } from "../lib/kinds";
 import { toPdf } from "../lib/pdf";
 import { SITE } from "../lib/site";
@@ -12,7 +12,7 @@ for (const d of ["files", "img", "fonts"]) fs.mkdirSync(`public/${d}`, { recursi
 for (const [k, f] of Object.entries(FILES)) fs.copyFileSync(f, `public/fonts/${k}.woff`);
 const stampFile = "public/files/.stamps.json";
 const old: Record<string, string> = fs.existsSync(stampFile) ? JSON.parse(fs.readFileSync(stampFile, "utf8")) : {};
-const stamps: Record<string, string> = {}, fonts = loadFonts(), VERSION = 1;
+const stamps: Record<string, string> = {}, fonts = loadFonts(), VERSION = 2;
 const jobs = PAGES.flatMap((p) => p.variants.map((v) => ({ p, v, pdf: fileOf(p, v), img: imgOf(p, v), sheets: renderKind(p.kind, v.opts) })));
 if (new Set(jobs.map((j) => j.pdf)).size !== jobs.length) throw new Error("Two variants share a file name");
 
@@ -33,6 +33,7 @@ if (todo.length) {
   }));
 }
 // Remove files that no longer belong to a page.
+fs.writeFileSync("public/search.json", JSON.stringify(PAGES.map((p) => [p.h1, path(p), p.grade ?? p.group])));
 const keep = new Set(jobs.flatMap((j) => [j.pdf, j.img]));
 for (const d of ["files", "img"]) for (const f of fs.readdirSync(`public/${d}`)) if (!f.startsWith(".") && !keep.has(`/${d}/${f}`)) fs.rmSync(`public/${d}/${f}`);
 fs.writeFileSync(stampFile, JSON.stringify(stamps));

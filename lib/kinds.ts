@@ -4,6 +4,7 @@ import * as cal from "./sheets/calendar";
 import * as math from "./sheets/math";
 import * as paper from "./sheets/paper";
 import * as games from "./sheets/games";
+import * as logs from "./sheets/logs";
 import type { Opts } from "./sheets/shared";
 
 export type { Opts };
@@ -41,6 +42,14 @@ export const KINDS: Record<string, Kind> = {
   day: { fields: [pick("from", "First hour", [[5, "5 am"], [6, "6 am"], [7, "7 am"], [8, "8 am"], [9, "9 am"]]), PAPER], defaults: { ...base, from: 6 }, render: cal.day },
   todo: { fields: [{ key: "title", label: "Heading", type: "text", max: 28 }, pick("cols", "Columns", [[1, "One"], [2, "Two"]]), PAPER], defaults: { ...base, title: "To do", cols: 1 }, render: cal.todo },
   habit: { fields: [count("habits", "Number of habits", 5, 20), PAPER], defaults: { ...base, habits: 12 }, render: cal.habit },
+
+  log: { fields: [PAPER], defaults: { ...base, log: "pressure" }, render: logs.log },
+  weeklog: { fields: [START, PAPER], defaults: { ...base, log: "time", start: "mon" }, render: logs.log },
+  meals: { fields: [START, yes("shop", "Shopping list"), PAPER], defaults: { ...base, start: "mon", shop: "yes" }, render: logs.meals },
+  chores: { fields: [{ key: "who", label: "Name, if you like", type: "text", max: 14 }, count("rows", "Number of chores", 4, 14), START, PAPER], defaults: { ...base, who: "", rows: 8, start: "mon" }, render: logs.chores },
+  budget: { fields: [PAPER], defaults: base, render: logs.budget },
+  timetable: { fields: [count("periods", "Rows", 4, 12), PAPER], defaults: { ...base, periods: 8 }, render: logs.timetable },
+  ruler: { fields: [count("count", "Rulers on the page", 1, 4), PAPER], defaults: { ...base, count: 3 }, render: logs.ruler },
 
   chart: { fields: [pick("size", "Goes up to", [[10, "10 × 10"], [12, "12 × 12"], [15, "15 × 15"], [20, "20 × 20"]]), FILL, PAPER], defaults: { ...base, size: 12, fill: "full", seed: 1 }, render: math.chart },
   arithmetic: { fields: [pick("skill", "Skill", Object.entries(math.SKILLS)), ANSWERS, PAPER, SEED], defaults: { ...base, skill: "add20", answers: "yes", seed: 1 }, render: math.arithmetic },

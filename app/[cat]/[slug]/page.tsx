@@ -4,6 +4,7 @@ import { Maker } from "@/components/maker";
 import { CATS, PAGES, fileOf, find, imgOf, path, related } from "@/lib/catalog";
 import { SITE } from "@/lib/site";
 
+const MORE: Record<string, string> = { Health: "More health logs", Home: "More for the house", Money: "More for money", "School and groups": "More for school and groups", "Week and day": "More planners", "Full year and blank": "More calendars", "Telling time": "More clocks", "Note taking": "More paper", "Mixed practice": "More practice" };
 type Props = { params: Promise<{ cat: string; slug: string }> };
 export const dynamicParams = false;
 export const generateStaticParams = () => PAGES.map(({ cat, slug }) => ({ cat, slug }));
@@ -20,27 +21,23 @@ export default async function SheetPage(props: Props) {
     <>
       <Top at={p.cat} />
       <main id="main">
-        <div className="mat"><div className="wrap desk">
-          <Maker presets={[{ label: p.h1, kind: p.kind, opts: p.opts, file: p.slug }]}>
-            <nav aria-label="Breadcrumb"><ul className="crumbs"><li><a href="/">Home</a></li><li><a href={`/${p.cat}`}>{c.name}</a></li></ul></nav>
+        <div className="pad"><div className="wrap bench">
+          <div className="bench-head">
+            <nav className="crumb" aria-label="Breadcrumb"><a href={`/${p.cat}`}>{c.h1}</a></nav>
             <h1>{p.h1}</h1>
-            <p className="lead">{p.lead}{p.grade ? ` Good for ${p.grade.toLowerCase()}.` : ""}</p>
+            <p>{p.lead}</p>
+          </div>
+          <Maker label={p.h1} kind={p.kind} preset={p.opts} file={p.slug}>
+            <div className="made">
+              <h2>Or take one as it is</h2>
+              <ul>
+                {p.variants.map((v) => <li key={v.id}><a href={fileOf(p, v)} download><Pic page={p} variant={v} alt={`${p.name}, ${v.label.toLowerCase()}`} />{v.label}</a></li>)}
+              </ul>
+            </div>
           </Maker>
         </div></div>
 
-        <section className="sec wrap">
-          <div className="sec-head"><h2>Ready to download</h2></div>
-          <div className="thumbs variants">
-            {p.variants.map((v) => (
-              <a key={v.id} className="thumb" href={fileOf(p, v)} download>
-                <Pic page={p} variant={v} alt={`${p.name}, ${v.label.toLowerCase()}`} />
-                <div><strong>{v.label}</strong><span>PDF, US Letter</span></div>
-              </a>
-            ))}
-          </div>
-        </section>
-
-        <div className="sec wrap"><div className="prose">
+        <div className="wrap facts">
           {p.body.map((b) => (
             <section key={b.h}>
               <h2>{b.h}</h2>
@@ -48,12 +45,12 @@ export default async function SheetPage(props: Props) {
               {b.rows && <table className="rows"><tbody>{b.rows.map((r) => <tr key={r.join()}>{r.map((x) => <td key={x}>{x}</td>)}</tr>)}</tbody></table>}
             </section>
           ))}
-        </div></div>
+        </div>
 
-        <section className="sec wrap">
-          <div className="sec-head"><h2>Print next</h2></div>
-          <div className="thumbs six">{related(p).map((q) => <Thumb key={q.slug} page={q} />)}</div>
-        </section>
+        <section className="wrap"><div className="more">
+          <h2>{MORE[p.group] ?? `More ${p.group.toLowerCase()}`}</h2>
+          <div className="six">{related(p).map((q) => <Thumb key={q.slug} page={q} />)}</div>
+        </div></section>
       </main>
       <Json data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Home", ""], [c.name, `/${p.cat}`], [p.h1, path(p)]].map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE.url + u })) }} />
     </>

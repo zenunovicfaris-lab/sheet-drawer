@@ -21,7 +21,7 @@ if (send && !SITE.live) throw new Error("The site is not live yet, so the links 
 // The 1st shows this month's calendar, the 25th next month's. The other days walk through the catalog without repeats.
 const iso = (d: number) => `${ym}-${String(d).padStart(2, "0")}`, out = (p: Page, d: number) => !p.publish || p.publish < iso(d);
 const cal = (yy: number, mm: number) => ALL.find((p) => p.slug === `${MONTHS[(mm - 1) % 12].toLowerCase()}-${mm > 12 ? yy + 1 : yy}-calendar`);
-const rest = ALL.filter((p) => p.kind !== "month" && !p.publish), by = ["math", "paper", "math", "writing", "math", "calendars"].map((c) => rest.filter((p) => p.cat === c));
+const rest = ALL.filter((p) => p.kind !== "month" && !p.publish), by = ["math", "planners", "games", "writing", "math", "paper", "planners", "games"].map((c) => rest.filter((p) => p.cat === c));
 const used = new Set<Page>(), monthNo = y * 12 + m;
 const pick = (d: number): Page => {
   const c = d === 1 ? cal(y, m) : d === 25 ? cal(y, m + 1) : undefined;
@@ -43,10 +43,10 @@ const posts = Array.from({ length: days }, (_, i) => {
 fs.mkdirSync(dir, { recursive: true });
 const b64 = (f: string) => fs.readFileSync(f).toString("base64"), ui = "node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2";
 const face = (n: string, w: string, f: string) => `@font-face{font-family:"${n}";font-weight:${w};font-stretch:62% 125%;src:url(data:font/woff2;base64,${b64(f)})}`;
-const css = `${face("UI", "100 900", ui)}${face("S", "400", FILES.sans)}${face("S", "700", FILES["sans-bold"])}${face("K", "400", FILES.school)}${face("K", "700", FILES["school-bold"])}
-*{box-sizing:border-box;margin:0}body{width:1080px;height:1350px;background:linear-gradient(#1a5c50 2px,transparent 2px),linear-gradient(90deg,#1a5c50 2px,transparent 2px) #0c4a40;background-size:90px 90px;color:#fff;font-family:UI;padding:64px 72px;display:flex;flex-direction:column;gap:44px}
-h1{font-size:68px;line-height:1.08;font-weight:740;font-stretch:116%;letter-spacing:-.012em;text-wrap:balance}main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
-.s{background:#fff;box-shadow:0 30px 40px -20px rgb(0 0 0/.6);border-top:26px solid #ffd23f}.s svg{display:block;width:100%}.fs{font-family:S}.fk{font-family:K}footer{font-size:34px;font-weight:640}`;
+const css = `${face("UI", "100 900", ui)}${face("S", "400", FILES.sans)}${face("S", "700", FILES["sans-bold"])}${face("K", "400", FILES.school)}${face("K", "700", FILES["school-bold"])}${face("B", "700", FILES["book-bold"])}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1350px;background:#ffe873;color:#16181d;font-family:UI;padding:64px 72px;display:flex;flex-direction:column;gap:44px}
+h1{font-family:B;font-size:72px;line-height:1.06;font-weight:700;letter-spacing:-.015em;text-wrap:balance}main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.s{background:#fff;box-shadow:0 3px 5px rgb(60 45 0/.35),0 24px 44px -14px rgb(60 45 0/.4)}.s svg{display:block;width:100%}.fb{font-family:B}.fs{font-family:S}.fk{font-family:K}footer{font-size:34px;font-weight:640}`;
 const browser = await chromium.launch({ channel: "chrome" }), queue = [...posts];
 await Promise.all(Array.from({ length: 4 }, async () => {
   const t = await browser.newPage({ viewport: { width: 1080, height: 1350 } });

@@ -12,3 +12,4 @@ facebook
 .wrangler
 designs
 next-env.d.ts
+public/search.json

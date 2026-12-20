@@ -5,7 +5,7 @@ export const metadata = { title: `Contact ${SITE.name}`, description: "Report a 
 
 export default function Contact() {
   return (
-    <TextPage title="Contact" lead="Report a mistake or ask for a sheet you could not find.">
+    <TextPage title="Contact">
       <section>
         <h2>Write to us</h2>
         <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>

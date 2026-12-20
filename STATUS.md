@@ -8,8 +8,12 @@ Sajt ni u jednom trenutku ne smije odavati da ga je napravio AI. Svaki krug diza
 ## Gotovo
 - v1: 92 stranice + 38 u redu, alat s PDF-om i štampom, testovi, Facebook slike za februar 2027
 
+- v2 dizajn (žuti blok, školska slova, listovi u pravoj veličini). Stari je u `designs/v1-green` i u gitu
+- Nove kategorije: Games (21 stranica) i Planners (29). Ukupno 138 objavljenih + 38 u redu
+- Pretraga po sajtu, ime i Download na vrhu na telefonu
+
 ## U toku
-- Krug 1: pregled cijelog sajta očima posjetioca, lista slabosti po važnosti
+- Nezavisan pregled: traže se tragovi AI-ja u dizajnu i tekstu
 
 ## Red poslova
 1. Dizajn: izbaciti sve što miriše na AI (mreža u pozadini, isti ritam sekcija), napraviti više pravaca i izabrati najbolji

@@ -23,7 +23,7 @@ export function rng(seed: number) {
 }
 
 export function header(p: Pen, title: string, sub = "", name = true) {
-  p.text(M, 60, title, 19, { bold: true });
+  p.text(M, 60, title, 20, { bold: true, font: "book" });
   if (sub) p.text(M, 77, sub, 10, { c: SOFT });
   if (name) p.text(p.w - M - 178, 58, "Name", 10, { c: SOFT }).line(p.w - M - 148, 60, p.w - M, 60, 0.75, RULE);
 }

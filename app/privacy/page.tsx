@@ -5,7 +5,8 @@ export const metadata = { title: `Privacy Policy | ${SITE.name}`, description: `
 
 export default function Privacy() {
   return (
-    <TextPage title="Privacy policy" lead="Last updated December 20, 2026.">
+    <TextPage title="Privacy policy">
+      <p>Last updated December 20, 2026.</p>
       <section>
         <h2>What you type stays with you</h2>
         <p>Sheets are made in your browser. Names, headings and settings are not sent to us and are not saved. There are no accounts, and we do not ask for your name or email address.</p>
