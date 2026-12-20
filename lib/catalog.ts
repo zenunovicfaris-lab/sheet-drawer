@@ -1,14 +1,16 @@
 import { DAYS, MONTHS, closures, daysIn, dow, holidays, weekdaysIn } from "./dates";
 import type { Opts } from "./kinds";
 import { CLASSROOM } from "./classroom";
+import "./maps-data";
 import { EVERYDAY } from "./everyday";
+import { MORE_WORDS, PLACE_PAGES } from "./places";
 import { LOG_PAGES } from "./planners";
 import { CURSIVE_TIPS, DIVIDE_NOTES, DRILL_PAGES, TABLE_NOTES } from "./more";
 
 import { LOGS } from "./sheets/logs";
 import { SITE } from "./site";
 
-export type Cat = "calendars" | "planners" | "math" | "writing" | "paper" | "games";
+export type Cat = "calendars" | "planners" | "math" | "writing" | "paper" | "games" | "maps";
 export type Block = { h: string; p: string[]; rows?: [string, string, string][] };
 export type Variant = { id: string; label: string; opts: Opts };
 export type Page = {
@@ -25,6 +27,7 @@ export const CATS: Record<Cat, { name: string; h1: string; title: string; desc: 
   writing: { name: "Writing", h1: "Handwriting, sight words and organizers to print", title: "Free Printable Handwriting and Sight Word Worksheets", lead: "Tracing sheets for letters, numbers and any name you type.", desc: "Free handwriting practice: trace capital and lowercase letters, numbers or any name, learn cursive and sight words, and print graphic organizers." },
   paper: { name: "Paper", h1: "Printable lined, graph and dot paper", title: "Free Printable Paper: Lined, Graph, Dot and More", lead: "Lined, graph, dot, isometric and music paper drawn to exact measurements.", desc: "Free printable paper in exact sizes: wide and college ruled, 1/4 inch and 5 mm graph paper, dot grid, isometric, hexagon, music and Cornell notes." },
   games: { name: "Games", h1: "Printable puzzles and paper games", title: "Free Printable Puzzles and Games (PDF)", lead: "", desc: "Free printable sudoku, mazes, word searches and bingo cards with solutions, plus tic tac toe, dots and boxes and sea battle grids." },
+  maps: { name: "Maps", h1: "Printable maps", title: "Free Printable Maps of the US and the World (PDF)", lead: "", desc: "Free printable maps: blank US map, state names and abbreviations, states and capitals quiz, world map and blank maps of the continents." },
 };
 export const path = (p: { cat: Cat; slug: string }) => `/${p.cat}/${p.slug}`;
 
@@ -322,6 +325,7 @@ const games: Page[] = [
   searchPage("spring", "Spring", "Take it outside", "Use the list for a walk: find a robin, a tulip, a puddle and a nest, and circle the words you have seen."),
   searchPage("summer", "Summer", "For the car", "Clip a few pages to a board before a long drive. The easy level can be done with a marker if the road is bumpy."),
   searchPage("fall", "Fall", "Words worth explaining", "Younger children may not know orchard, cider or harvest. Read the list together before starting."),
+  ...MORE_WORDS.map(([topic, name, , h, p]) => searchPage(topic, name, h, p)),
   Q("bingo-cards", "bingo", "Bingo cards 1 to 75", "Bingo Cards 1 to 75", "Bingo", {}, "Four cards on a page, all different.", [v("set-1", "4 cards", {}), v("set-10", "40 cards", { pages: 10, seed: 2 }), v("no-free", "Without the free space", { free: "no", seed: 3 })], "How the numbers are placed", "B has 1 to 15, I has 16 to 30, N has 31 to 45, G has 46 to 60 and O has 61 to 75. The columns on every card follow this rule, so callers can say the letter first.", "How many to print", "One page is enough for four players. Set Pages to 10 for forty cards, and cut them apart with a paper trimmer."),
   Q("blank-bingo-cards", "bingo", "Blank bingo cards", "Blank Bingo Cards", "Bingo", { numbers: "no" }, "Empty squares for your own words, names or sums.", [v("free", "With a free space", { numbers: "no" }), v("no-free", "Without the free space", { numbers: "no", free: "no" })], "Ideas for the classroom", "Write sight words, answers to times tables or the names of students. You read the question, and players mark the answer.", "Let them fill it in", "Put 30 words on the board and have each child choose 24 for their own card. Everyone ends up with a different card."),
   Q("bingo-call-sheet", "calls", "Bingo call sheet", "Bingo Call Sheet", "Bingo", {}, "All 75 calls, to cut apart or to check off.", [v("calls", "1 to 75", {})], "Two ways to use it", "Cut the squares apart and draw them from a bowl. Or keep the page whole and cross off each number as you call it.", "Checking a winner", "Ask the winner to read their numbers aloud and find them on your sheet."),
@@ -374,7 +378,7 @@ const schoolYear = (y: number): Page => ({ cat: "calendars", slug: `${y}-${y + 1
   body: [{ h: "Fill in from your district", p: [`First day, last day, breaks and teacher workdays are different in every district, so they aren't printed here. Copy them from your school's website once the ${y}–${y + 1} calendar is posted.`] }, { h: "Dates that are the same everywhere", p: [], rows: [...holidays(y).filter((h) => h.m >= 8).map((h) => [h, y] as const), ...holidays(y + 1).filter((h) => h.m < 8).map((h) => [h, y + 1] as const)].filter(([h]) => h.federal).map(([h, yy]) => [`${MONTHS[h.m - 1]} ${h.d}, ${yy}`, DAYS[dow(yy, h.m, h.d)], h.short]) }] });
 
 // ---------- classroom
-const classroom: Page[] = [...CLASSROOM, ...EVERYDAY].map((s) => one(s.slug, s.kind, s.name, s.title, s.group, s.grade ?? "", s.opts, s.lead, s.variants.map(([id, label, o]) => v(id, label, o)), s.body.map(([h, p]) => ({ h, p: [p] })), s.cat, s.h1 ?? s.name));
+const classroom: Page[] = [...CLASSROOM, ...EVERYDAY, ...PLACE_PAGES].map((s) => one(s.slug, s.kind, s.name, s.title, s.group, s.grade ?? "", s.opts, s.lead, s.variants.map(([id, label, o]) => v(id, label, o)), s.body.map(([h, p]) => ({ h, p: [p] })), s.cat, s.h1 ?? s.name));
 
 // ---------- release queue: one page a day, letters first with 2028 months in between
 const queue: Page[] = [];
@@ -386,7 +390,7 @@ for (let i = 0; i < 26; i++) {
 const day0 = Date.parse(SITE.queueStart + "T00:00:00Z");
 queue.forEach((p, i) => (p.publish = new Date(day0 + i * 864e5).toISOString().slice(0, 10)));
 
-const MATH_ORDER = ["Number charts", "Comparing and rounding", "Addition", "Subtraction", "Mixed practice", "Times tables", "Multiplication charts", "Multiplication", "Division tables", "Division", "Fractions", "Decimals and percent", "Telling time", "Money", "Measuring", "Negative numbers", "Equations", "Timed tests", "Reference charts"];
+const MATH_ORDER = ["Number charts", "Comparing and rounding", "Addition", "Subtraction", "Mixed practice", "Times tables", "Multiplication charts", "Multiplication", "Division tables", "Division", "Fractions", "Decimals and percent", "Telling time", "Money", "Measuring", "Negative numbers", "Equations", "Word problems", "Timed tests", "Reference charts"];
 const ALL_RAW: Page[] = [...MONTHS.map((_, i) => monthPage(2027, i + 1)), yearPage(2027), yearPage(2028), schoolYear(2026), schoolYear(2027), ...planners, ...logs, ...charts, ...tablePages, ...arithPages, ...others.filter((p) => p.group !== "Number charts"), ...numbers, ...others.filter((p) => p.group === "Number charts"), ...drills, ...extra, ...papers, ...writing, ...cursives, ...classroom, ...games, ...queue];
 const CAT_ORDER = Object.keys(CATS);
 export const ALL: Page[] = [...ALL_RAW].sort((a, b) => CAT_ORDER.indexOf(a.cat) - CAT_ORDER.indexOf(b.cat) || (a.cat === "math" ? MATH_ORDER.indexOf(a.group) - MATH_ORDER.indexOf(b.group) : 0));

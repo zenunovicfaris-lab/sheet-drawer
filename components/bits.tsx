@@ -41,7 +41,7 @@ export function Pic({ page, variant = page.variants[0], alt = "" }: { page: Page
   return <img src={variant === page.variants[0] ? imgOf(page).replace(".webp", "-s.webp") : imgOf(page, variant)} width={Math.round(s.w)} height={Math.round(s.h)} alt={alt} loading="lazy" decoding="async" />;
 }
 // Rows of problems look alike at this size, so these show the first few up close.
-const ZOOM = new Set(["arithmetic", "drill", "divide", "table", "clocks", "rects", "coins", "flash"]);
+const ZOOM = new Set(["arithmetic", "drill", "divide", "table", "clocks", "rects", "coins", "flash", "stories"]);
 export const Thumb = ({ page, grade = true }: { page: Page; grade?: boolean }) => <a className="thumb" href={path(page)}>{ZOOM.has(page.kind) ? <span className="zoom"><Pic page={page} /></span> : <Pic page={page} />}<span>{page.name}</span>{grade && page.grade && <small>{page.grade}</small>}</a>;
 
 /** The top left corner of a real sheet at the size it prints: 1 point is 4/3 of a pixel. */
@@ -51,6 +51,7 @@ export function Swatch({ kind, opts, x = 0, y = 0, w = 520, h = 270 }: { kind: s
     q.t === "line" ? hit(Math.min(q.x1, q.x2), Math.min(q.y1, q.y2), Math.max(q.x1, q.x2), Math.max(q.y1, q.y2))
     : q.t === "rect" ? hit(q.x, q.y, q.x + q.w, q.y + q.h)
     : q.t === "circle" ? hit(q.x - q.r, q.y - q.r, q.x + q.r, q.y + q.r)
+    : q.t === "path" ? true
     : hit(q.x, q.y - q.size, q.x, q.y));
   return <svg width={w} height={h} viewBox={`${x} ${y} ${w * 0.75} ${h * 0.75}`} aria-hidden="true" dangerouslySetInnerHTML={{ __html: svgInner({ ...sheet, ops }) }} />;
 }

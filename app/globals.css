@@ -234,7 +234,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 520px) {
   .wrap { padding-inline: 16px; }
   .top .wrap { grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; padding-block: 8px; }
-  .nav { display: grid; grid-template-columns: repeat(3, max-content); column-gap: 32px; }
+  .nav { display: grid; grid-template-columns: repeat(4, max-content); column-gap: clamp(12px, 5vw, 28px); }
   .six, .thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid12 th, .grid12 td { height: 30px; font-size: 0.8125rem; }
   .quilt a { height: 190px; }

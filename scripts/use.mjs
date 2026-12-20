@@ -29,6 +29,9 @@ await p.getByRole("textbox").first().fill("<b>&"); assert.ok(!(await sheet()).in
 await p.getByRole("textbox").first().fill("Łukasz"); assert.equal(await p.getByRole("textbox").first().inputValue(), "ukasz"); assert.match(await p.locator(".note").textContent(), /not in our tracing font/);
 await p.goto(base + "/calendars/january-2027-calendar");
 await p.getByLabel("Year").fill("20"); await p.getByLabel("Year").blur(); assert.equal(await p.getByLabel("Year").inputValue(), "2027");
+await p.goto(base + "/maps/blank-us-map", { waitUntil: "networkidle" });
+await p.getByLabel("Labels").selectOption({ label: "State names" }); assert.match(await sheet(), />Kansas</);
+const m = await save("map"); assert.equal(m.pages, 1);
 const links = new Set(), queue = ["/"]; // every internal link and file must exist
 while (queue.length) { const u = queue.pop(); if (links.has(u)) continue; links.add(u); const res = await fetch(base + u); assert.equal(res.status, 200, u); if (!(res.headers.get("content-type") ?? "").includes("html")) { await res.arrayBuffer(); continue; } const h = await res.text(); for (const m of h.matchAll(/(?:href|src)="(\/[^"#]*)"/g)) queue.push(m[1]); }
 console.log("links ok:", links.size);

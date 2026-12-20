@@ -8,6 +8,8 @@ import { DAYS, closures, daysIn, dow, easter, holidays } from "../lib/dates";
 import { KINDS, renderKind } from "../lib/kinds";
 import { DRILLS, makeDrill, prime, roman } from "../lib/sheets/math2";
 import { ELEMENTS, phi, ringmm, spot } from "../lib/sheets/useful";
+import { MAPS, STATES } from "../lib/sheets/maps";
+import { STORIES, makeStories } from "../lib/sheets/words";
 import { DOLCH, makeFacts } from "../lib/sheets/class";
 import { WORDS, makeBingo, makeMaze, makeSearch, makeSudoku, singlesOnly, solutions, times } from "../lib/sheets/games";
 import { SKILLS, makeProblems } from "../lib/sheets/math";
@@ -71,6 +73,14 @@ for (const id of Object.keys(DRILLS)) for (let seed = 1; seed <= 60; seed++) for
 }
 assert.equal(Array.from({ length: 100 }, (_, i) => i + 1).filter(prime).length, 25);
 assert.deepEqual([4, 9, 14, 40, 88, 90, 99, 2027].map(roman), ["IV", "IX", "XIV", "XL", "LXXXVIII", "XC", "XCIX", "MMXXVII"]);
+
+// Maps and stories.
+assert.equal(STATES.length, 50); assert.equal(new Set(STATES.map((s) => s[2])).size, 50);
+for (const [n] of STATES) assert.ok(MAPS.us.items.some((i) => i[0] === n), `no outline for ${n}`);
+for (const id of Object.keys(STORIES)) for (let seed = 1; seed <= 300; seed++) for (const [t, a, c] of makeStories(id, seed)) {
+  assert.ok(c > 0 && Number.isFinite(c), `${id} ${seed}: ${t} ${a}`);
+  assert.ok(!/NaN|undefined|\$-|-\d/.test(t + a), `${t} ${a}`); assert.ok(!/(^| )1 (stickers|birds|cups|cartons|teams|quarters|dimes|nickels|inches|rolls|seats)\b/.test(`${t} ${a}`), `${t} ${a}`);
+}
 
 // Reference: normal table against published values, ring sizes, and the shape of the periodic table.
 for (const [z, v] of [[0, 0.5], [1, 0.8413], [1.96, 0.975], [-1.64, 0.0505], [2.58, 0.9951], [3.49, 0.9998], [-3.49, 0.0002]]) assert.equal(phi(z).toFixed(4), v.toFixed(4), `z ${z}`);

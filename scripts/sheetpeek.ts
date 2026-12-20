@@ -1,4 +1,5 @@
 // Draws a contact sheet. Usage: npx tsx scripts/sheetpeek.ts out.png 'kind {"opt":1} page' ...
+import "../lib/maps-data";
 import sharp from "sharp";
 import { renderKind } from "../lib/kinds";
 import { rasterizer } from "./raster";

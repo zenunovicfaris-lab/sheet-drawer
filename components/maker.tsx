@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { svgInner, type Sheet } from "@/lib/draw";
 import { KINDS, renderKind, type Field, type Opts } from "@/lib/kinds";
 import { MISSING } from "@/lib/letters";
+import { loadMap, mapFor } from "@/lib/maps-load";
 import { SITE } from "@/lib/site";
 
 async function buildPdf(sheets: Sheet[], title: string) {
@@ -49,13 +50,14 @@ function Control({ f, value, set, say }: { f: Field; value: string | number; set
 // Sheets people measure with.
 const EXACT = new Set(["graph", "lined", "dots", "iso", "hex", "handwriting", "ruler", "rings", "protractor", "eyechart", "recipe"]);
 
-export function Maker({ label, kind: id, preset, file, children }: { label: string; kind: string; preset: Opts; file: string; children: ReactNode }) {
+export function Maker({ label, kind: id, preset, file, first: given, children }: { first?: Sheet[]; label: string; kind: string; preset: Opts; file: string; children: ReactNode }) {
   const kind = KINDS[id];
   const [opts, setOpts] = useState<Opts>(() => ({ ...kind.defaults, ...preset }));
   const [page, setPage] = useState(0);
   const [busy, setBusy] = useState("");
   const [note, setNote] = useState("");
-  const sheets = useMemo(() => renderKind(id, opts), [id, opts]);
+  const [ready, setReady] = useState(!given); // maps start from the drawn sheet while their outlines load
+  const sheets = useMemo(() => (ready || !given ? renderKind(id, opts) : given), [id, opts, ready, given]);
   const now = Math.min(page, sheets.length - 1), sheet = sheets[now], land = sheet.w > sheet.h;
   const seed = kind.fields.some((f) => f.type === "seed"), first = kind.fields.filter((f) => f.type === "text"), rest = kind.fields.filter((f) => f.type !== "text" && f.type !== "seed");
   const inner = useMemo(() => ({ __html: svgInner(sheet) }), [sheet]);
@@ -63,6 +65,8 @@ export function Maker({ label, kind: id, preset, file, children }: { label: stri
 
   // The home page hands over a name (#Amelia) or a puzzle number (#seed=12).
   useEffect(() => {
+    const map = mapFor(id);
+    if (map) loadMap(map).then(() => setReady(true)).catch(() => setNote("The map settings didn't load. You can still download this one."));
     const h = decodeURIComponent(location.hash.slice(1)), n = /^seed=(\d{1,6})$/.exec(h);
     if (n && seed) set("seed", Number(n[1]));
     else if (h && first[0] && !h.includes("=") && h !== "main") set(first[0].key, h.replace(MISSING, "").slice(0, 14));

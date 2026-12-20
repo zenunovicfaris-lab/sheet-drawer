@@ -38,7 +38,8 @@ export async function toPdf(sheets: Sheet[], fonts: FontBytes, title: string, si
         p.drawText(o.s, { x: o.x - (o.align === "middle" ? w / 2 : w), y: s.h - o.y, size: o.size, font: f, color: hex(o.c) });
       } else {
         const look = { color: o.fill ? hex(o.fill) : undefined, borderColor: o.stroke ? hex(o.stroke) : undefined, borderWidth: o.stroke ? (o.sw ?? 0.75) : 0 };
-        if (o.t === "rect") p.drawRectangle({ x: o.x, y: s.h - o.y - o.h, width: o.w, height: o.h, ...look });
+        if (o.t === "path") p.drawSvgPath(o.d, { x: o.x, y: s.h - o.y, scale: o.k, ...look, borderWidth: (o.sw ?? 0.75) / o.k });
+        else if (o.t === "rect") p.drawRectangle({ x: o.x, y: s.h - o.y - o.h, width: o.w, height: o.h, ...look });
         else p.drawCircle({ x: o.x, y: s.h - o.y, size: o.r, ...look });
       }
     }

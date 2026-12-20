@@ -7,6 +7,8 @@ import * as math2 from "./sheets/math2";
 import { cursive } from "./sheets/cursive";
 import * as cls from "./sheets/class";
 import * as use from "./sheets/useful";
+import * as maps from "./sheets/maps";
+import { STORIES, stories } from "./sheets/words";
 import * as games from "./sheets/games";
 import * as logs from "./sheets/logs";
 import type { Opts } from "./sheets/shared";
@@ -110,6 +112,11 @@ export const KINDS: Record<string, Kind> = {
   recipe: { fields: [pick("back", "Back of the card", [["no", "Leave empty"], ["yes", "More lines"]]), PAPER], defaults: { ...base, back: "no" }, render: use.recipe },
   nametags: { fields: [{ key: "line", label: "Small line at the bottom", type: "text", max: 26 }, pick("color", "Color", [["blue", "Blue"], ["red", "Red"], ["black", "Black"]]), PAPER], defaults: { ...base, line: "", color: "blue" }, render: use.nametags },
   gifttags: { fields: [pick("color", "Color", [["red", "Red"], ["blue", "Blue"], ["black", "Black"]]), PAPER], defaults: { ...base, color: "red" }, render: use.gifttags },
+  usmap: { fields: [pick("labels", "Labels", [["none", "None"], ["abbr", "Abbreviations"], ["names", "State names"]]), PAPER], defaults: { ...base, labels: "none" }, render: maps.usmap },
+  worldmap: { fields: [pick("labels", "Labels", [["none", "None"], ["names", "Continents and oceans"]]), PAPER], defaults: { ...base, region: "world", labels: "none" }, render: maps.worldmap },
+  region: { fields: [PAPER], defaults: { ...base, region: "europe", labels: "none" }, render: maps.worldmap },
+  capitals: { fields: [pick("quiz", "Leave out", [["no", "Nothing"], ["capital", "The capitals"], ["state", "The states"]]), PAPER], defaults: { ...base, quiz: "no" }, render: maps.capitals },
+  stories: { fields: [pick("grade", "Level", Object.entries(STORIES).map(([k, v]) => [k, v.name.replace(/.*, /, "").replace(/^./, (c) => c.toUpperCase())])), ANSWERS, PAPER, SEED], defaults: { ...base, grade: "g3", answers: "yes", seed: 1 }, render: stories },
   sudoku: { fields: [LEVEL, pick("per", "Puzzles on the page", [[1, "One large"], [4, "Four"]]), SOLVED, PAPER, SEED], defaults: { ...game, per: 1 }, render: games.sudoku },
   maze: { fields: [LEVEL, SOLVED, PAPER, SEED], defaults: game, render: games.maze },
   search: { fields: [pick("topic", "Topic", Object.entries(games.WORDS).map(([k, v]) => [k, v[0]])), LEVEL, SOLVED, PAPER, SEED], defaults: { ...game, topic: "animals" }, render: games.search },
