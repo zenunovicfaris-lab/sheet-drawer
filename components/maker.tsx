@@ -47,7 +47,7 @@ function Control({ f, value, set, say }: { f: Field; value: string | number; set
 }
 
 // Sheets people measure with.
-const EXACT = new Set(["graph", "lined", "dots", "iso", "hex", "handwriting", "ruler"]);
+const EXACT = new Set(["graph", "lined", "dots", "iso", "hex", "handwriting", "ruler", "rings", "protractor", "eyechart", "recipe"]);
 
 export function Maker({ label, kind: id, preset, file, children }: { label: string; kind: string; preset: Opts; file: string; children: ReactNode }) {
   const kind = KINDS[id];

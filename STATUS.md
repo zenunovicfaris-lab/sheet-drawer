@@ -12,10 +12,11 @@ Sajt ni u jednom trenutku ne smije odavati da ga je napravio AI. Svaki krug se p
 - Krug 4: pisana slova, razlomci, decimale, negativni brojevi, jednačine, novac, dijeljenje po brojevima, kartice, tabele, školska godina, upis vlastitih datuma u kalendar
 - Krug 5: Lighthouse 99–100 brzina, 100 pristupačnost; testovi od 100 zadataka, sight words, organizatori, diplome, kartice, tabovi
 - Krug 6: 109 izmjena teksta od urednika, 12 činjeničnih grešaka ispravljeno, test zabranjuje isti pasus na dvije stranice
-- Stanje: 217 objavljenih + 64 u redu = 281 stranica, 636 PDF-ova, 1.464 provjerena linka
+- Krug 7: potražnja iz Googleovih prijedloga (`D:\projekti\ideje\printables\GOOGLE-PRIJEDLOZI-2026-12-20.txt`); cijela 2027., kvartali, faktura, račun, recepti, oznake, mjera za prsten, uglomjer, periodni sistem, z-tabela, temperature
+- Stanje: 233 objavljenih + 64 u redu = 297 stranica
 
 ## Red poslova
-1. Provjeriti pravu potražnju (Semrush) i prema njoj dodati stranice
+1. Mapa SAD-a (prazna, s imenima, regije) i svijeta; tekstualni zadaci po razredima; osmosmjerke za praznike i odrasle
 2. Još stranica po potražnji
 3. SEO: naslovi, opisi, strukturirani podaci, slike, interni linkovi
 4. Brzina (Lighthouse) i pristupačnost
@@ -25,6 +26,7 @@ Sajt ni u jednom trenutku ne smije odavati da ga je napravio AI. Svaki krug se p
 - Hallmark FAIL 58 (više od 80 riječi na ekranu): stranice su za pretragu i čitanje, tekst ostaje
 
 ## Treba od Farisa
+- Semrush (groupseotools) traži prijavu; kad se prijaviš u Chromeu, mogu provjeriti tačne brojke
 - Domena (sheetdrawer.com je bila slobodna 20. 12. 2026) i email hello@
 - Facebook stranica i token
 - Odgovor: zarađuje li kupac soccera preko tvog AdSense naloga?

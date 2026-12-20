@@ -6,6 +6,7 @@ import * as paper from "./sheets/paper";
 import * as math2 from "./sheets/math2";
 import { cursive } from "./sheets/cursive";
 import * as cls from "./sheets/class";
+import * as use from "./sheets/useful";
 import * as games from "./sheets/games";
 import * as logs from "./sheets/logs";
 import type { Opts } from "./sheets/shared";
@@ -96,6 +97,19 @@ export const KINDS: Record<string, Kind> = {
   reward: { fields: [{ key: "who", label: "Name, if you like", type: "text", max: 14 }, pick("spots", "Spots to fill", [[10, "10"], [20, "20"], [30, "30"], [40, "40"]]), PAPER], defaults: { ...base, who: "", spots: 20 }, render: cls.reward },
   fax: { fields: [PAPER], defaults: base, render: cls.fax },
   tabs: { fields: [pick("strings", "Strings", [["6", "Guitar, 6"], ["4", "Bass, 4"]]), count("systems", "Lines on the page", 5, 10), PAPER], defaults: { ...base, strings: "6", systems: 8 }, render: cls.tabs },
+  allmonths: { fields: [YEAR, START, HOLIDAYS, TURN, NOTES, PAPER], defaults: { ...base, year: 2027, start: "sun", holidays: "yes", turn: "landscape", notes: "no" }, render: use.allmonths },
+  stack: { fields: [pick("first", "First month", MONTHS.map((m, i) => [i + 1, m])), YEAR, pick("count", "Months on the page", [[2, "2"], [3, "3"]]), START, HOLIDAYS, PAPER], defaults: { ...base, year: 2027, first: 1, count: 3, start: "sun", holidays: "yes" }, render: use.stack },
+  rings: { fields: [PAPER], defaults: base, render: use.rings },
+  protractor: { fields: [pick("count", "On the page", [["2", "Two"], ["1", "One"]]), PAPER], defaults: { ...base, count: "2" }, render: use.protractor },
+  eyechart: { fields: [PAPER], defaults: base, render: use.eyechart },
+  ztable: { fields: [PAPER], defaults: base, render: use.ztable },
+  periodic: { fields: [pick("fill", "In each box", [["full", "Name and mass"], ["symbols", "Symbol only"]]), pick("shade", "Shading", [["yes", "Nonmetals and metalloids"], ["no", "None"]]), PAPER], defaults: { ...base, fill: "full", shade: "yes" }, render: use.periodic },
+  temps: { fields: [PAPER], defaults: base, render: use.temps },
+  invoice: { fields: [{ key: "from", label: "Your name or business", type: "text", max: 34 }, pick("doc", "Kind", [["invoice", "Invoice"], ["estimate", "Estimate"]]), PAPER], defaults: { ...base, from: "", doc: "invoice" }, render: use.invoice },
+  receipt: { fields: [PAPER], defaults: base, render: use.receipt },
+  recipe: { fields: [pick("back", "Back of the card", [["no", "Leave empty"], ["yes", "More lines"]]), PAPER], defaults: { ...base, back: "no" }, render: use.recipe },
+  nametags: { fields: [{ key: "line", label: "Small line at the bottom", type: "text", max: 26 }, pick("color", "Color", [["blue", "Blue"], ["red", "Red"], ["black", "Black"]]), PAPER], defaults: { ...base, line: "", color: "blue" }, render: use.nametags },
+  gifttags: { fields: [pick("color", "Color", [["red", "Red"], ["blue", "Blue"], ["black", "Black"]]), PAPER], defaults: { ...base, color: "red" }, render: use.gifttags },
   sudoku: { fields: [LEVEL, pick("per", "Puzzles on the page", [[1, "One large"], [4, "Four"]]), SOLVED, PAPER, SEED], defaults: { ...game, per: 1 }, render: games.sudoku },
   maze: { fields: [LEVEL, SOLVED, PAPER, SEED], defaults: game, render: games.maze },
   search: { fields: [pick("topic", "Topic", Object.entries(games.WORDS).map(([k, v]) => [k, v[0]])), LEVEL, SOLVED, PAPER, SEED], defaults: { ...game, topic: "animals" }, render: games.search },

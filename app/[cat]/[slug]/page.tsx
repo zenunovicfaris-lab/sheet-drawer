@@ -4,7 +4,7 @@ import { Maker } from "@/components/maker";
 import { CATS, PAGES, fileOf, find, imgOf, path, related } from "@/lib/catalog";
 import { SITE } from "@/lib/site";
 
-const MORE: Record<string, string> = { Health: "More health logs", Home: "More for the house", Money: "More for money", "School and groups": "More for school and groups", "Week and day": "More planners", "Full year and blank": "More calendars", "Telling time": "More clocks", "Note taking": "More paper", "Mixed practice": "More practice", Awards: "More planners and charts", Office: "More planners and lists", "Cards and spelling": "More for writing", Cursive: "More handwriting", "Cursive letters": "More cursive" };
+const MORE: Record<string, string> = { Health: "More health logs", Home: "More for the house", Money: "More for money", "School and groups": "More for school and groups", "Week and day": "More planners", "Full year and blank": "More calendars", "Telling time": "More clocks", "Note taking": "More paper", "Mixed practice": "More practice", Awards: "More planners and charts", Office: "More for the office", "Cards and tags": "More cards and lists", Measuring: "More to measure with", "Cards and spelling": "More for writing", Cursive: "More handwriting", "Cursive letters": "More cursive" };
 type Props = { params: Promise<{ cat: string; slug: string }> };
 export const dynamicParams = false;
 export const generateStaticParams = () => PAGES.map(({ cat, slug }) => ({ cat, slug }));

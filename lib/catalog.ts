@@ -1,6 +1,7 @@
 import { DAYS, MONTHS, closures, daysIn, dow, holidays, weekdaysIn } from "./dates";
 import type { Opts } from "./kinds";
 import { CLASSROOM } from "./classroom";
+import { EVERYDAY } from "./everyday";
 import { LOG_PAGES } from "./planners";
 import { CURSIVE_TIPS, DIVIDE_NOTES, DRILL_PAGES, TABLE_NOTES } from "./more";
 
@@ -171,7 +172,7 @@ const arith: M[] = [
     { h: "When to use it", p: ["Print it once a child has met all four operations. It works as a five-minute warm-up or a quick check after a school break."] }, { h: "Timing it", p: ["Let the child finish without a clock first. If you time later sheets, write the time down privately and compare it only with their own last result."] }]],
 ];
 const arithPages: Page[] = arith.map(([slug, name, title, skill, group, grade, lead, body]) => ({
-  cat: "math", slug, kind: "arithmetic", opts: { skill }, name, group, grade, h1: `${name} worksheets`, title: `${title}: Free PDF with Answers`, lead,
+  cat: "math", slug, kind: "arithmetic", opts: { skill }, name, group, grade, h1: `${name} worksheets`, title: `${title}: Free ${title.length > 40 ? "PDF" : "PDF with Answers"}`, lead,
   desc: `${lead} Free printable PDF for ${grade.toLowerCase()}. Press New problems for as many different sheets as you need.`,
   variants: [1, 2, 3, 4].map((seed) => ({ id: `sheet-${seed}`, label: `Sheet ${seed}`, opts: { skill, seed } })), body,
 }));
@@ -229,7 +230,7 @@ const charts: Page[] = [
 ];
 
 const hund = (slug: string, name: string, opts: Opts, grade: string, lead: string, body: Block[]): Page => ({
-  cat: "math", slug, kind: "hundred", opts, name, group: "Number charts", grade, h1: name, title: `${name}: Free Printable PDF`, lead, desc: `${lead} Free printable PDF, Letter or A4.`,
+  cat: "math", slug, kind: "hundred", opts, name, group: "Number charts", grade, h1: name, title: `${name}: Free Printable PDF`, lead, desc: `${lead} Print it filled in, with gaps, or empty. Free PDF, US Letter or A4.`,
   variants: [{ id: "main", label: opts.step ? "Highlighted" : opts.fill === "blank" ? "Empty" : "Filled in", opts }, { id: "missing", label: "Some missing", opts: { ...opts, fill: "some", seed: 1 } }, opts.fill === "blank" ? { id: "full", label: "Filled in", opts: { ...opts, fill: "full" } } : { id: "empty", label: "Empty grid", opts: { ...opts, fill: "blank", step: 0 } }], body,
 });
 const numbers: Page[] = [
@@ -240,7 +241,7 @@ const numbers: Page[] = [
   hund("counting-by-5s", "Counting by 5s chart", { max: 100, step: 5 }, G[2], "A hundreds chart with every fifth number highlighted.", [{ h: "The pattern", p: ["Two straight columns light up: one ends in 5 and the other in 0. Skip counting by 5s is part of the grade 2 standard 2.NBT.A.2."] }, { h: "Clocks and nickels", p: ["A nickel is worth five cents, so counting nickels is counting by 5s. Once this is easy, move to a clock face. Each big number is five minutes, so counting by 5s to 60 is how children learn to read the minute hand."] }]),
   hund("counting-by-10s", "Counting by 10s chart", { max: 100, step: 10 }, G.k, "A hundreds chart with the tens highlighted.", [{ h: "The pattern", p: ["Only the last column is yellow. Counting to 100 by tens is a kindergarten standard (K.CC.A.1)."] }, { h: "Start somewhere else", p: ["Put a finger on 7 and go down: 17, 27, 37. Counting by tens from any number is the step that makes mental addition easy."] }]),
 ];
-const one = (slug: string, kind: string, name: string, title: string, group: string, grade: string, opts: Opts, lead: string, variants: Variant[], body: Block[], cat: Cat = "math", h1 = name): Page => ({ cat, slug, kind, opts, name, group, grade: grade || undefined, h1, title: `${title}: Free Printable PDF`, lead, desc: `${name}: ${lead[0].toLowerCase() + lead.slice(1)} Free to print on Letter or A4.`, variants, body });
+const one = (slug: string, kind: string, name: string, title: string, group: string, grade: string, opts: Opts, lead: string, variants: Variant[], body: Block[], cat: Cat = "math", h1 = name): Page => ({ cat, slug, kind, opts, name, group, grade: grade || undefined, h1, title: `${title}: Free ${title.length > 38 ? "" : "Printable "}PDF`, lead, desc: `${name}: ${lead[0].toLowerCase() + lead.slice(1)} Free to print on Letter or A4.`, variants, body });
 const v = (id: string, label: string, opts: Opts): Variant => ({ id, label, opts });
 const CLOCK: Record<string, string> = { hour: "Only one hand matters", "half hour": "Halfway between two numbers", "quarter hour": "Quarter past and quarter to", "nearest five minutes": "Every number is five minutes", minute: "Between the numbers" };
 const clockPage = (slug: string, word: string, step: number, grade: string, p1: string, h2: string, p2: string) => one(slug, "clocks", `Telling time to the ${word}`, `Telling Time to the ${word.replace(/\b\w/g, (c) => c.toUpperCase())} Worksheets`, "Telling time", grade, { step }, `Nine clock faces to read to the ${word}, with an answer key.`,
@@ -373,7 +374,7 @@ const schoolYear = (y: number): Page => ({ cat: "calendars", slug: `${y}-${y + 1
   body: [{ h: "Fill in from your district", p: [`First day, last day, breaks and teacher workdays are different in every district, so they aren't printed here. Copy them from your school's website once the ${y}–${y + 1} calendar is posted.`] }, { h: "Dates that are the same everywhere", p: [], rows: [...holidays(y).filter((h) => h.m >= 8).map((h) => [h, y] as const), ...holidays(y + 1).filter((h) => h.m < 8).map((h) => [h, y + 1] as const)].filter(([h]) => h.federal).map(([h, yy]) => [`${MONTHS[h.m - 1]} ${h.d}, ${yy}`, DAYS[dow(yy, h.m, h.d)], h.short]) }] });
 
 // ---------- classroom
-const classroom: Page[] = CLASSROOM.map((s) => one(s.slug, s.kind, s.name, s.title, s.group, s.grade ?? "", s.opts, s.lead, s.variants.map(([id, label, o]) => v(id, label, o)), s.body.map(([h, p]) => ({ h, p: [p] })), s.cat, s.h1 ?? s.name));
+const classroom: Page[] = [...CLASSROOM, ...EVERYDAY].map((s) => one(s.slug, s.kind, s.name, s.title, s.group, s.grade ?? "", s.opts, s.lead, s.variants.map(([id, label, o]) => v(id, label, o)), s.body.map(([h, p]) => ({ h, p: [p] })), s.cat, s.h1 ?? s.name));
 
 // ---------- release queue: one page a day, letters first with 2028 months in between
 const queue: Page[] = [];
@@ -387,7 +388,8 @@ queue.forEach((p, i) => (p.publish = new Date(day0 + i * 864e5).toISOString().sl
 
 const MATH_ORDER = ["Number charts", "Comparing and rounding", "Addition", "Subtraction", "Mixed practice", "Times tables", "Multiplication charts", "Multiplication", "Division tables", "Division", "Fractions", "Decimals and percent", "Telling time", "Money", "Measuring", "Negative numbers", "Equations", "Timed tests", "Reference charts"];
 const ALL_RAW: Page[] = [...MONTHS.map((_, i) => monthPage(2027, i + 1)), yearPage(2027), yearPage(2028), schoolYear(2026), schoolYear(2027), ...planners, ...logs, ...charts, ...tablePages, ...arithPages, ...others.filter((p) => p.group !== "Number charts"), ...numbers, ...others.filter((p) => p.group === "Number charts"), ...drills, ...extra, ...papers, ...writing, ...cursives, ...classroom, ...games, ...queue];
-export const ALL: Page[] = [...ALL_RAW].sort((a, b) => (a.cat === "math" && b.cat === "math" ? MATH_ORDER.indexOf(a.group) - MATH_ORDER.indexOf(b.group) : 0));
+const CAT_ORDER = Object.keys(CATS);
+export const ALL: Page[] = [...ALL_RAW].sort((a, b) => CAT_ORDER.indexOf(a.cat) - CAT_ORDER.indexOf(b.cat) || (a.cat === "math" ? MATH_ORDER.indexOf(a.group) - MATH_ORDER.indexOf(b.group) : 0));
 const today = new Date().toISOString().slice(0, 10);
 /** Pages whose release day has come. The daily build picks up new ones by itself. */
 export const PAGES = ALL.filter((p) => !p.publish || p.publish <= today);

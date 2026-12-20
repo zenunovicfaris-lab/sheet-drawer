@@ -7,6 +7,7 @@ import { FILES } from "./raster";
 import { DAYS, closures, daysIn, dow, easter, holidays } from "../lib/dates";
 import { KINDS, renderKind } from "../lib/kinds";
 import { DRILLS, makeDrill, prime, roman } from "../lib/sheets/math2";
+import { ELEMENTS, phi, ringmm, spot } from "../lib/sheets/useful";
 import { DOLCH, makeFacts } from "../lib/sheets/class";
 import { WORDS, makeBingo, makeMaze, makeSearch, makeSudoku, singlesOnly, solutions, times } from "../lib/sheets/games";
 import { SKILLS, makeProblems } from "../lib/sheets/math";
@@ -70,6 +71,12 @@ for (const id of Object.keys(DRILLS)) for (let seed = 1; seed <= 60; seed++) for
 }
 assert.equal(Array.from({ length: 100 }, (_, i) => i + 1).filter(prime).length, 25);
 assert.deepEqual([4, 9, 14, 40, 88, 90, 99, 2027].map(roman), ["IV", "IX", "XIV", "XL", "LXXXVIII", "XC", "XCIX", "MMXXVII"]);
+
+// Reference: normal table against published values, ring sizes, and the shape of the periodic table.
+for (const [z, v] of [[0, 0.5], [1, 0.8413], [1.96, 0.975], [-1.64, 0.0505], [2.58, 0.9951], [3.49, 0.9998], [-3.49, 0.0002]]) assert.equal(phi(z).toFixed(4), v.toFixed(4), `z ${z}`);
+assert.equal(ringmm(7).toFixed(1), "17.3"); assert.equal(ringmm(10).toFixed(1), "19.8");
+assert.equal(ELEMENTS.length, 118); assert.equal(new Set(ELEMENTS.map((e) => e[0])).size, 118); assert.equal(new Set(ELEMENTS.map((_, i) => spot(i + 1).join())).size, 118);
+for (const [n, c, r] of [[5, 13, 2], [10, 18, 2], [13, 13, 3], [26, 8, 4], [36, 18, 4], [47, 11, 5], [72, 4, 6], [79, 11, 6], [86, 18, 6], [104, 4, 7], [118, 18, 7]]) assert.deepEqual(spot(n), [c, r], `element ${n}`);
 
 // Timed tests: 100 different facts, worked out again. Dolch lists have their published lengths.
 for (const id of ["add", "sub", "mul", "mul12", "div"]) for (let seed = 1; seed <= 50; seed++) {

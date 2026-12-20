@@ -43,6 +43,7 @@ export const LOGS: Record<string, Log> = {
   books: { title: "Books I have read", rows: 24, number: true, cols: [["", 6], ["Title", 42], ["Author", 28], ["Finished", 14], ["Out of 5", 12]] },
   signup: { title: "Sign-up sheet", blanks: [["For", 170]], rows: 22, number: true, cols: [["", 6], ["Name", 36], ["Phone or email", 34], ["I will bring", 26]] },
   signin: { title: "Sign-in sheet", blanks: [["Event", 110], ["Date", 70]], rows: 24, number: true, cols: [["", 6], ["Name", 38], ["Time in", 14], ["Time out", 14], ["Signature", 30]] },
+  signout: { title: "Sign-out sheet", blanks: [["For", 170]], rows: 24, number: true, cols: [["", 6], ["Item", 30], ["Name", 30], ["Out", 14], ["Back", 14], ["OK", 8]] },
   attendance: { title: "Attendance sheet", land: true, blanks: [["Class", 110], ["Month", 80]], rows: 24, number: true, cols: [["", 4], ["Name", 24], ...Array.from({ length: 23 }, (): Col => ["", 3])] },
   time: { title: "Weekly time sheet", land: true, blanks: [["Name", 150], ["Week of", 100]], rows: 7, cols: [["Day", 15], ["Start", 12], ["Break out", 12], ["Break in", 12], ["End", 12], ["Hours", 11], ["Notes", 28]], foot: "Total hours:" },
   cleaning: { title: "Cleaning schedule", rows: 7, cols: [["Day", 18], ["Room or job", 60], ["Who", 14], ["Done", 10]] },
