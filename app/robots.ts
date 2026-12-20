@@ -8,5 +8,5 @@ const COPIERS = ["GPTBot", "CCBot", "ClaudeBot", "Bytespider", "meta-externalage
 const WELCOME = ["Googlebot", "Googlebot-Image", "Bingbot", "Mediapartners-Google", "AdsBot-Google", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Perplexity-User", "Claude-SearchBot", "Claude-User", "Google-Extended", "Applebot", "DuckAssistBot", "Pinterestbot"];
 export default function robots(): MetadataRoute.Robots {
   // Pages stay crawlable before launch so search engines can read their noindex tag.
-  return { rules: [{ userAgent: "*", allow: "/" }, { userAgent: WELCOME, allow: "/" }, { userAgent: COPIERS, disallow: "/" }], ...(SITE.live ? { sitemap: `${SITE.url}/sitemap.xml`, host: SITE.url } : {}) };
+  return { rules: [{ userAgent: "*", allow: "/" }, { userAgent: WELCOME, allow: "/" }, { userAgent: COPIERS, disallow: "/" }], ...(SITE.live ? { sitemap: `${SITE.url}/sitemap.xml` } : {}) };
 }

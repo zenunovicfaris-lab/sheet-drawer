@@ -9,11 +9,11 @@ export default function Page() {
       <p>This policy covers {SITE.domain}, which is run by {SITE.owner.company}, {SITE.owner.country} ("we"). Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a> about anything on this page.</p>
       <section>
         <h2>What you type on a sheet</h2>
-        <p>Sheets are drawn in your browser. Names, dates, headings and settings stay on your device. They are not sent to us and not saved. If you open a tracing sheet from the home page, the name travels in the part of the address after #, which browsers do not send to a server.</p>
+        <p>Sheets are drawn in your browser. Names, dates, headings and settings stay on your device. They are not sent to us and not saved. The search box works the same way: it looks through a list on your device. If you open a tracing sheet from the home page, the name travels in the part of the address after #, which browsers do not send to a server.</p>
       </section>
       <section>
         <h2>What we collect</h2>
-        <p>You don't need an account and we don't ask for your name. Our hosting provider, Cloudflare, processes technical data such as your IP address, browser type and the page requested, to deliver the site and protect it from abuse.</p>
+        <p>You don't need an account and we don't ask for your name. Our hosting provider, Cloudflare, processes technical data such as your IP address, browser type and the page requested, to deliver the site and protect it from abuse. We don't keep a copy of those logs ourselves.</p>
         <p>If you write to us, we keep your message and address only as long as we need to answer it.</p>
       </section>
       <section>

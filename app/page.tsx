@@ -23,7 +23,7 @@ const PICKS: Record<string, string[]> = {
   kindergarten: ["hundreds-chart", "addition-within-10", "subtraction-within-10", "comparing-numbers-to-20"],
   "1st-grade": ["addition-within-20", "subtraction-within-20", "telling-time-to-the-hour", "first-grade-word-problems"],
   "2nd-grade": ["2-digit-addition-with-regrouping", "2-digit-subtraction-with-regrouping", "counting-coins", "telling-time-to-five-minutes"],
-  "3rd-grade": ["multiplication-chart-1-12", "100-multiplication-facts", "dividing-by-7", "third-grade-word-problems"],
+  "3rd-grade": ["multiplication-chart-1-12", "100-multiplication-facts", "division-tables", "third-grade-word-problems"],
   "4th-grade": ["long-division-with-remainders", "2-digit-by-2-digit-multiplication", "equivalent-fractions", "printable-protractor"],
   "5th-grade": ["adding-fractions-different-denominators", "adding-decimals", "order-of-operations", "fifth-grade-word-problems"],
 };
@@ -50,6 +50,7 @@ export default function Home() {
       <main id="main">
         <div className="pad"><div className="wrap year">
           <h1>Calendars, worksheets and paper to print</h1>
+          <p>Pick a month. You can type in your own dates before you print it.</p>
           <div className="sheet wall">
             <div className="wall-head"><strong>2027</strong><a className="btn btn-main" href="/calendars/2027-calendar">Print the whole year</a></div>
             <div className="months">{MONTHS.map((_, i) => <Month key={i} y={2027} m={i + 1} />)}</div>
@@ -73,6 +74,7 @@ export default function Home() {
           <TimesTable />
           <div>
             <h2>Math sheets, with the answers</h2>
+            <p>Ask for 30 different sheets of the same skill and you get them in one PDF, with all the keys at the end.</p>
             <ul className="grades">
               {GRADES.slice(1, 7).map(({ slug, name }) => (
                 <li key={slug}>
@@ -86,7 +88,7 @@ export default function Home() {
         </section>
 
         <section>
-          <div className="wrap quilt-head"><h2>Paper, shown at its real size</h2><a href="/paper">All printable paper</a></div>
+          <div className="wrap quilt-head"><div><h2>Paper, shown at its real size</h2><p>A quarter inch here is a quarter inch on paper, as long as you print at 100%.</p></div><a href="/paper">All printable paper</a></div>
           <div className="quilt">
             {PAPERS.map(([slug, x, y]) => {
               const p = find("paper", slug) ?? find("writing", slug)!;

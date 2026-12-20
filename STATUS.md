@@ -16,7 +16,9 @@ Sajt ni u jednom trenutku ne smije odavati da ga je napravio AI. Svaki krug se p
 - Krug 8: kategorija Maps (SAD, svijet, kontinenti, glavni gradovi), tekstualni zadaci 1–5. razred, 8 novih osmosmjerki; podaci mapa se učitavaju samo na mapama (310 KB manje po stranici)
 - Krug 9: osam stranica po razredima, početna s ručno biranim listovima, nova About stranica
 - Krug 10: treći pregled (sajt stvarno korišten na računaru, telefonu i tastaturom). Ispravljeno: naslov i ime fajla prate izbor, dugo ime na diplomi, poruke za pogrešan broj, tabele na 320 px, pretraga s greškama u kucanju, opisi za čitače ekrana. Novo: do 30 različitih listova s ključevima u jednom PDF-u
-- Stanje: 264 objavljenih + 64 u redu = 320 stranica, 734 PDF-a, 1.689 provjerenih linkova
+- Krug 11: božićna tema do 28. 2. 2027. i 11 božićnih listova; pravne stranice, AdSense priprema (pristanak, ads.txt, mjesta za oglase), llms.txt, feed, IndexNow, manifest, ikone, sheme
+- Krug 12: četiri SEO/GEO/AdSense provjere. Dodani odgovori u tekst, popunjeni primjeri i vodiči na svim sekcijama; 11 stranica za dijeljenje spojeno u jednu, slične osmosmjerke idu u red za kasnije
+- Stanje: 246 listova + 25 ostalih stranica = 271 objavljena, 75 u redu, 702 PDF-a
 
 ## Spremno za puštanje. Sljedeće, kad domena proradi
 1. Google Search Console: prijaviti sitemap, gledati koje stranice Google uzima
@@ -27,9 +29,8 @@ Sajt ni u jednom trenutku ne smije odavati da ga je napravio AI. Svaki krug se p
 - Hallmark FAIL 58 (više od 80 riječi na ekranu): stranice su za pretragu i čitanje, tekst ostaje
 
 ## Treba od Farisa
-- Hoćeš li ime na About stranici? Pregled kaže da sajt bez imena izgleda bezlično. Ne izmišljam osobu
-- Odluka: hoćeš li teme Božić i Halloween (u SAD-u ogromna potražnja)? Namjerno ih nisam pravio bez tebe
+- Provjeri About stranicu: piše tvoje ime i ZT Media, kao na socceru
 - Semrush (groupseotools) traži prijavu; kad se prijaviš u Chromeu, mogu provjeriti tačne brojke
 - Domena (sheetdrawer.com je bila slobodna 20. 12. 2026) i email hello@
 - Facebook stranica i token
-- Odgovor: zarađuje li kupac soccera preko tvog AdSense naloga?
+- HITNO: soccer365.news i dalje ima tvoj AdSense broj (ads.txt i početna, provjereno 20. 12. 2026)

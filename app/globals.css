@@ -150,13 +150,14 @@ ul { margin: 0; padding: 0; list-style: none; }
 .made img { width: auto; height: auto; max-width: 56px; max-height: 56px; margin-inline: auto; background: var(--paper); box-shadow: var(--lift-small); }
 
 /* Text under a sheet: each subject gets its own column */
-.facts { padding-block: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px 48px; align-items: start; }
+.facts { padding-block: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 40px 48px; align-items: start; }
 .facts section { display: grid; gap: 12px; max-width: 38rem; }
 .facts h2 { font-size: 1.5rem; }
 .rows { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; line-height: 1.35; }
 .rows td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.rows th { text-align: left; padding: 0 12px 8px 0; border-bottom: 1px solid var(--ink); font-weight: 600; vertical-align: bottom; }
 .rows td:last-child { padding-right: 0; }
-.rows td:first-child { white-space: nowrap; }
+.rows:not(:has(thead)) td:first-child { white-space: nowrap; }
 .facts section { min-width: 0; }
 
 .more { border-top: 1px solid var(--line); padding-block: 32px 64px; }
@@ -189,7 +190,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* Home: the year */
 .year { padding-block: 20px 56px; }
-.year h1 { margin-bottom: 24px; }
+.year h1 { margin-bottom: 8px; }
+.year h1 + p { margin-bottom: 20px; }
+.sums h2 + p, .quilt-head h2 + p { margin-top: 8px; }
 .wall { padding: 28px 36px 32px; }
 .wall-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 24px; }
 .wall-head strong { font: 700 clamp(3rem, 2rem + 4vw, 4.5rem)/0.9 var(--book); letter-spacing: -0.03em; }

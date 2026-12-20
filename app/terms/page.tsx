@@ -13,7 +13,7 @@ export default function Page() {
       </section>
       <section>
         <h2>What you may not do</h2>
-        <p>Don't sell the sheets, alone or inside a product or a paid download. Don't upload the files to another website or app, and don't remove pages in bulk with a program. If you want to use a sheet in something you publish, <a href="/contact">ask us</a>.</p>
+        <p>Don't sell the sheets, alone or inside a product or a paid download. Don't upload the files to another website or app, and don't copy pages in bulk with a program. Search and answer engines that our robots.txt lets in may read and quote the site with a link. If you want to use a sheet in something you publish, <a href="/contact">ask us</a>.</p>
       </section>
       <section>
         <h2>Who owns what</h2>

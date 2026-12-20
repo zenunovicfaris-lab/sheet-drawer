@@ -25,14 +25,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <head>
           {/* Consent defaults have to run before any Google tag. */}
           <script dangerouslySetInnerHTML={{ __html: CONSENT }} />
-          <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsense}`} crossOrigin="anonymous" />
+          {/* React moves async scripts to the top of the head, ahead of the consent defaults. One with itemProp stays where it is. */}
+          <script itemProp="ads" async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsense}`} crossOrigin="anonymous" />
         </head>
       )}
       <body>
         {children}
         <Foot />
         <Json data={{ "@context": "https://schema.org", "@graph": [
-          { "@type": "Organization", "@id": `${SITE.url}/#org`, name: SITE.name, url: SITE.url, logo: { "@type": "ImageObject", url: `${SITE.url}/icon-512.png`, width: 512, height: 512 }, email: SITE.email, parentOrganization: { "@type": "Organization", name: SITE.owner.company }, publishingPrinciples: `${SITE.url}/editorial-policy`, correctionsPolicy: `${SITE.url}/editorial-policy` },
+          { "@type": "Organization", "@id": `${SITE.url}/#org`, name: SITE.name, url: SITE.url, logo: { "@type": "ImageObject", url: `${SITE.url}/icon-512.png`, width: 512, height: 512 }, email: SITE.email, parentOrganization: { "@type": "Organization", name: SITE.owner.company, url: "https://zt-media.digital" }, publishingPrinciples: `${SITE.url}/editorial-policy`, correctionsPolicy: `${SITE.url}/editorial-policy` },
           { "@type": "WebSite", "@id": `${SITE.url}/#site`, name: SITE.name, url: SITE.url, inLanguage: "en-US", publisher: { "@id": `${SITE.url}/#org` } },
         ] }} />
       </body>

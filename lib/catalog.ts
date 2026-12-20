@@ -3,6 +3,7 @@ import type { Opts } from "./kinds";
 import { CLASSROOM } from "./classroom";
 import "./maps-data";
 import { CHRISTMAS } from "./christmas";
+import { extraBlocks } from "./extra";
 import { EVERYDAY } from "./everyday";
 import { MORE_WORDS, PLACE_PAGES } from "./places";
 import { LOG_PAGES } from "./planners";
@@ -12,7 +13,7 @@ import { LOGS } from "./sheets/logs";
 import { SITE } from "./site";
 
 export type Cat = "calendars" | "planners" | "math" | "writing" | "paper" | "games" | "maps";
-export type Block = { h: string; p: string[]; rows?: [string, string, string][] };
+export type Block = { h: string; p: string[]; head?: string[]; rows?: string[][] };
 export type Variant = { id: string; label: string; opts: Opts };
 export type Page = {
   cat: Cat; slug: string; kind: string; opts: Opts;
@@ -40,7 +41,7 @@ const USE: Record<number, string[]> = {
   2027: [
     "Birthdays, school breaks and bill due dates go in first. Everything else can wait.",
     "If something is due on the 26th, count back and mark the day you have to start.",
-    "Daylight saving time starts on Sunday, March 14, except in Arizona and Hawaii. Set the clocks ahead on Saturday night.",
+    "Daylight saving time starts on Sunday, March 14, and at 2:00 a.m. the clocks jump to 3:00. Hawaii, most of Arizona and the US territories don't change.",
     "Federal tax returns are due Thursday, April 15. Mark the day your papers should be ready, about two weeks earlier.",
     "Concerts, exams and playoff games pile up in May. With more than one child, print a sheet for each.",
     "Mark the last day of school, any camp weeks and the days you still need childcare.",
@@ -48,13 +49,13 @@ const USE: Record<number, string[]> = {
     "Mark supply shopping, the open house and the first day of class. Some districts start in early August, so check yours.",
     "Add practice days and pickup times now, then copy them onto the next months.",
     "Book the dentist, flu shots and parent conferences now, before November fills up.",
-    "Thanksgiving is November 25. Mark the day you order the food, the day you shop and the day you start cooking.",
+    "Clocks go back from 2:00 to 1:00 a.m. on Sunday, November 7. Thanksgiving is November 25. Mark the day you order the food, the day you shop and the day you start cooking.",
     "Shipping deadlines, school concerts and days off go on the same page. Try to keep one weekend free.",
   ],
   2028: [
     "Put in the birthdays and the school breaks, then the bills.",
     "February 29 is a Tuesday this year, so there is one more school and work day than usual.",
-    "Daylight saving time starts on Sunday, March 12, except in Arizona and Hawaii. Set the clocks ahead on Saturday night.",
+    "Daylight saving time starts on Sunday, March 12, and at 2:00 a.m. the clocks jump to 3:00. Hawaii, most of Arizona and the US territories don't change.",
     "April 15, 2028 is a Saturday, so federal returns are due Tuesday, April 18. Mark the day your papers should be ready, about two weeks earlier.",
     "Expect concerts, games and exams. Two events at the same hour are easier to catch on a separate sheet for each child.",
     "Last days of school differ by district, so check yours. Camp weeks and childcare gaps go on the page too.",
@@ -93,6 +94,8 @@ function monthPage(y: number, m: number): Page {
     ] as Block[]).filter((b) => b.p.length || b.rows?.length),
   };
 }
+/** Days of the week that come 53 times: the first day of the year, and the second one too in a leap year. */
+const extraDays = (y: number) => { const a = dow(y, 1, 1); return (daysIn(y, 2) === 29 ? [a, (a + 1) % 7] : [a]).map((d) => `${DAYS[d]}s`); };
 function yearPage(y: number): Page {
   const fed = holidays(y).filter((h) => h.federal), leap = daysIn(y, 2) === 29, wk = MONTHS.reduce((a, _, i) => a + weekdaysIn(y, i + 1), 0), off = closures(y).length;
   const long = fed.filter((h) => { const w = dow(y, h.m, h.d); return w === 1 || w === 5 || !!h.observed; });
@@ -109,7 +112,8 @@ function yearPage(y: number): Page {
     ],
     body: [
       { h: `Federal holidays in ${y}`, p: [`In ${y}, ${list(fed.filter((h) => h.observed).map((h) => h.short))} fall on a weekend, so federal offices close on the nearest weekday.`], rows: fed.map((h) => [`${MONTHS[h.m - 1]} ${h.d}`, DAYS[dow(y, h.m, h.d)], h.name + (h.observed ? `, observed ${h.observed}` : "")]) },
-      { h: `${y} in numbers`, p: [`${y} ${leap ? "is a leap year with 366 days, so February has 29 days" : "has 365 days"}. It starts on a ${DAYS[dow(y, 1, 1)]} and ends on a ${DAYS[dow(y, 12, 31)]}. There are ${wk} weekdays. Federal offices close on ${off} of them, which leaves ${wk - off} working days.${dow(y + 1, 1, 1) === 6 ? ` The count includes Friday, December 31, when New Year's Day ${y + 1} is observed.` : dow(y, 1, 1) === 6 ? ` New Year's Day is not in the count, because it falls on a Saturday and is observed on December 31, ${y - 1}.` : ""}`, `${long.length} of the ${fed.length} holidays in ${y} make a three-day weekend on the federal schedule. Your employer or school may not close for all of them.`] },
+      { h: `Other dates in ${y}`, p: [], rows: holidays(y).filter((h) => !h.federal && ["Easter", "Mother's Day", "Father's Day", "Halloween", "Election Day", "DST begins", "DST ends", "Good Friday"].includes(h.short)).map((h) => [`${MONTHS[h.m - 1]} ${h.d}`, DAYS[dow(y, h.m, h.d)], h.name]) },
+      { h: `${y} in numbers`, p: [`${[...extraDays(y)].join(" and ")} fall${extraDays(y).length > 1 ? "" : " "}`.replace(/ $/, "") + ` 53 times in ${y}, and every other day of the week 52 times.`, `${y} ${leap ? "is a leap year with 366 days, so February has 29 days" : "has 365 days"}. It starts on a ${DAYS[dow(y, 1, 1)]} and ends on a ${DAYS[dow(y, 12, 31)]}. There are ${wk} weekdays. Federal offices close on ${off} of them, which leaves ${wk - off} working days.${dow(y + 1, 1, 1) === 6 ? ` The count includes Friday, December 31, when New Year's Day ${y + 1} is observed.` : dow(y, 1, 1) === 6 ? ` New Year's Day is not in the count, because it falls on a Saturday and is observed on December 31, ${y - 1}.` : ""}`, `${long.length} of the ${fed.length} holidays in ${y} make a three-day weekend on the federal schedule. Your employer or school may not close for all of them.`] },
       ...(leap ? [] : [{ h: "One page or twelve", p: ["One page shows the whole year, which helps when you count weeks. For appointments, print the monthly pages instead. They have room to write in every square."] }]),
     ],
   };
@@ -203,7 +207,7 @@ const tablePages: Page[] = Object.entries(TIPS).map(([k, tip]): Page => {
     variants: [{ id: "mixed", label: "Mixed order", opts: { table: t } }, { id: "in-order", label: "In order", opts: { table: t, order: "inorder" } }, { id: "mixed-2", label: "Mixed order, sheet 2", opts: { table: t, seed: 2 } }],
     body: [
       { h: `A trick for the ${t}s`, p: [tip] },
-      { h: `${t} times table answers`, p: [], rows: Array.from({ length: 4 }, (_, i) => [0, 4, 8].map((j) => `${t} × ${i + j + 1} = ${t * (i + j + 1)}`) as [string, string, string]) },
+      { h: `${t} times table answers`, p: [], rows: Array.from({ length: 4 }, (_, i) => [0, 4, 8].map((j) => `${t} × ${i + j + 1} = ${t * (i + j + 1)}`) as string[]) },
       { h: TABLE_NOTES[t][0], p: [TABLE_NOTES[t][1]] },
     ],
   };
@@ -333,7 +337,7 @@ const games: Page[] = [
   Q("bingo-call-sheet", "calls", "Bingo call sheet", "Bingo Call Sheet", "Bingo", {}, "All 75 calls, to cut apart or to check off.", [v("calls", "1 to 75", {})], "Two ways to use it", "Cut the squares apart and draw them from a bowl. Or keep the page whole and cross off each number as you call it.", "Checking a winner", "Ask the winner to read their numbers aloud and find them on your sheet."),
   Q("tic-tac-toe", "tictactoe", "Tic tac toe", "Tic Tac Toe Boards", "Pencil games", {}, "Twelve boards on one page.", [v("12", "12 boards", {}), v("20", "20 boards", { boards: 20 }), v("4", "4 large boards", { boards: 4 })], "Never lose again", "Start in a corner. If the other player doesn't answer in the center, you can force a win. If both play well, every game is a draw.", "Make it harder", "Play so that three in a row loses."),
   Q("dots-and-boxes", "dotsboxes", "Dots and boxes", "Dots and Boxes Game Paper", "Pencil games", {}, "A full page of dots for two or more players.", [v("wide", "Wide spacing", {}), v("narrow", "Narrow spacing", { size: "small" })], "Rules", "Take turns drawing a line between two neighboring dots. Whoever closes a box writes an initial in it and goes again. Most boxes wins.", "The trick", "Near the end, boxes come in long chains. Try to make the other player open the first one. For a short game, draw a frame around 5 by 5 dots."),
-  Q("sea-battle", "battleship", "Sea battle grids", "Sea Battle Grids, Battleship Style", "Pencil games", {}, "Two grids from A1 to J10 and a fleet to place.", [v("grids", "Two grids", {})], "Setting up", "Each player needs one page and something to hide it behind. Shade five ships on My waters, straight across or down and never on top of each other.", "Playing", "Call a square, such as D7. The other player says hit or miss, and you mark it on Enemy waters. The first to sink all five ships wins."),
+  Q("sea-battle", "battleship", "Sea battle grids", "Sea Battle Grids", "Pencil games", {}, "Two grids from A1 to J10 and a fleet to place.", [v("grids", "Two grids", {})], "Setting up", "Each player needs one page and something to hide it behind. Shade five ships on My waters, straight across or down and never on top of each other.", "Playing", "Call a square, such as D7. The other player says hit or miss, and you mark it on Enemy waters. The first to sink all five ships wins."),
 ];
 
 // ---------- planners and logs
@@ -356,8 +360,8 @@ const sheets4 = (o: Opts) => [1, 2, 3, 4].map((seed) => v(`sheet-${seed}`, `Shee
 const drills: Page[] = DRILL_PAGES.map(([slug, drill, name, title, group, grade, lead, ...bs]) => one(slug, "drill", name, title, group, grade, { drill }, lead, sheets4({ drill }), kids(bs), "math", `${name} worksheets`));
 
 const extra: Page[] = [
-  ...Object.entries(DIVIDE_NOTES).map(([k, tip]) => one(`dividing-by-${k}`, "divide", `Dividing by ${k}`, `Dividing by ${k} Worksheets`, "Division tables", G[3], { by: Number(k) }, `36 division facts with ${k}, from ${k} ÷ ${k} to ${Number(k) * 12} ÷ ${k}.`,
-    [v("mixed", "Mixed order", { by: Number(k) }), v("in-order", "In order", { by: Number(k), order: "inorder" }), v("mixed-2", "Mixed order, sheet 2", { by: Number(k), seed: 2 })], [...kids([tip]), { h: `${k} division table`, p: [], rows: Array.from({ length: 4 }, (_, i) => [0, 4, 8].map((j) => `${Number(k) * (i + j + 1)} ÷ ${k} = ${i + j + 1}`) as [string, string, string]) }], "math", `Dividing by ${k} worksheets`)),
+  one("division-tables", "divide", "Division tables 2 to 12", "Division Tables 2 to 12 Worksheets", "Division", G[3], { by: 7 }, "36 facts on a sheet. Choose the number to divide by, from 2 to 12.",
+    Object.keys(DIVIDE_NOTES).map((k) => v(`by-${k}`, `Dividing by ${k}`, { by: Number(k) })), [{ h: "Shortcuts, one for each number", p: [], rows: Object.entries(DIVIDE_NOTES).map(([k, [, tip]]) => [`÷ ${k}`, tip]) }, { h: "Division facts from the 7s", p: ["Change Divide by to get the others."], rows: Array.from({ length: 4 }, (_, i) => [0, 4, 8].map((j) => `${7 * (i + j + 1)} ÷ 7 = ${i + j + 1}`)) }]),
   one("multiplication-flash-cards", "flash", "Multiplication flash cards", "Multiplication Flash Cards", "Times tables", G[3], {}, "Print on both sides and the answers land on the back.", [v("all", "2s to 9s, 36 cards", {}), v("sixes", "Just the 6s", { table: 6 }), v("sevens", "Just the 7s", { table: 7 }), v("eights", "Just the 8s", { table: 8 }), v("nines", "Just the 9s", { table: 9 })],
     kids([["Printer settings", "Choose two-sided and flip on the long edge. Print one sheet first and hold it up to a window to see that the answers line up. Heavier paper, about 65 lb, keeps the answer from showing through."], ["36 cards, not 100", "The set leaves out the 1s and 10s, and has 3 × 7 but not 7 × 3. Turn the card around in your head for the other one."]])),
   one("addition-chart", "addchart", "Addition chart", "Addition Chart", "Addition", G[1], {}, "Every sum from 0 + 0 to 10 + 10.", [v("full", "Filled in", {}), v("blank", "Empty grid", { fill: "blank" }), v("twelve", "Up to 12 + 12", { size: 12 })], kids([["Patterns to look for", "Each sum repeats along a diagonal: all the tens sit on one line. Ask your child to color every 10 and then every 12."]])),
@@ -377,24 +381,25 @@ const cursives: Page[] = [
 const cursiveLetters: Page[] = Object.entries(CURSIVE_TIPS).map(([l, tip]) => script(`cursive-letter-${l}`, "cursiveletter", `Cursive ${l.toUpperCase()} and ${l}`, `Cursive Letter ${l.toUpperCase()} Worksheet`, "Cursive letters", { text: l }, `Trace capital ${l.toUpperCase()} and lowercase ${l} in cursive, then try them on your own.`, [v("sheet", `${l.toUpperCase()} and ${l}`, { text: l })], [[`Writing a lowercase ${l}`, tip]]));
 const schoolYear = (y: number): Page => ({ cat: "calendars", slug: `${y}-${y + 1}-school-calendar`, kind: "school", opts: { year: y }, name: `${y}–${y + 1} school year`, group: "Full year and blank", h1: `${y}–${y + 1} school year calendar`, title: `${y}-${y + 1} School Calendar: Free Printable PDF`, lead: `August ${y} to July ${y + 1} on one page.`, desc: `Free printable ${y}-${y + 1} school year calendar, August to July on one page with federal holidays. Letter or A4 PDF.`,
   variants: [v("holidays", "With US holidays", { year: y }), v("plain", "Without holidays", { year: y, holidays: "no" }), v("landscape", "Landscape", { year: y, turn: "landscape" })],
-  body: [{ h: "Fill in from your district", p: [`First day, last day, breaks and teacher workdays are different in every district, so they aren't printed here. Copy them from your school's website once the ${y}–${y + 1} calendar is posted.`] }, { h: "Dates that are the same everywhere", p: [], rows: [...holidays(y).filter((h) => h.m >= 8).map((h) => [h, y] as const), ...holidays(y + 1).filter((h) => h.m < 8).map((h) => [h, y + 1] as const)].filter(([h]) => h.federal).map(([h, yy]) => [`${MONTHS[h.m - 1]} ${h.d}, ${yy}`, DAYS[dow(yy, h.m, h.d)], h.short]) }] });
+  body: [{ h: "Fill in from your district", p: [`First day, last day, breaks and teacher workdays are different in every district, so they aren't printed here. Copy them from your school's website once the ${y}–${y + 1} calendar is posted.`] }, { h: "Dates that are the same everywhere", p: [], rows: [...holidays(y).filter((h) => h.m >= 8).map((h) => [h, y] as const), ...holidays(y + 1).filter((h) => h.m < 8).map((h) => [h, y + 1] as const)].filter(([h]) => h.federal).map(([h, yy]) => [`${MONTHS[h.m - 1]} ${h.d}, ${yy}`, DAYS[dow(yy, h.m, h.d)], h.short + (h.observed ? `, observed ${h.observed}` : "")]) }] });
 
+const cut = (a: string[], n: number) => { const r = a.length / n; return Array.from({ length: r }, (_, i) => Array.from({ length: n }, (_, c) => a[c * r + i])); };
 // ---------- classroom
-const classroom: Page[] = [...CLASSROOM, ...EVERYDAY, ...PLACE_PAGES, ...CHRISTMAS].map((s) => one(s.slug, s.kind, s.name, s.title, s.group, s.grade ?? "", s.opts, s.lead, s.variants.map(([id, label, o]) => v(id, label, o)), s.body.map(([h, p]) => ({ h, p: [p] })), s.cat, s.h1 ?? s.name));
+const classroom: Page[] = [...CLASSROOM, ...EVERYDAY, ...PLACE_PAGES, ...CHRISTMAS].map((s) => one(s.slug, s.kind, s.name, s.title, s.group, s.grade ?? "", s.opts, s.lead, s.variants.map(([id, label, o]) => v(id, label, o)), [...s.body.map(([h, p]): Block => ({ h, p: [p] })), ...(s.table ? [{ h: "Weekdays in each month of 2027", p: ["Monday to Friday, before taking out holidays. Together they make 261."], rows: cut(MONTHS.map((m, i) => `${m} ${weekdaysIn(2027, i + 1)}`), 3) }] : [])], s.cat, s.h1 ?? s.name));
 
 // ---------- release queue: one page a day, letters first with 2028 months in between
+const LATER = new Set(["fruit", "weather", "spring", "summer", "fall", "sports", "food", "camping", "garden", "travel", "music"].map((t) => `${t}-word-search`));
+const held = games.filter((p) => LATER.has(p.slug));
 const queue: Page[] = [];
-for (let i = 0; i < 26; i++) {
-  queue.push(letters[i]);
-  queue.push(cursiveLetters[i]);
-  if (i % 2 && i < 24) queue.push(monthPage(2028, (i + 1) / 2));
-}
+for (let i = 0; i < 12; i++) { queue.push(monthPage(2028, i + 1)); if (held[i]) queue.push(held[i]); }
+for (let i = 0; i < 26; i++) queue.push(letters[i], cursiveLetters[i]);
 const day0 = Date.parse(SITE.queueStart + "T00:00:00Z");
 queue.forEach((p, i) => (p.publish = new Date(day0 + i * 864e5).toISOString().slice(0, 10)));
 
-const MATH_ORDER = ["Number charts", "Comparing and rounding", "Addition", "Subtraction", "Mixed practice", "Times tables", "Multiplication charts", "Multiplication", "Division tables", "Division", "Fractions", "Decimals and percent", "Telling time", "Money", "Measuring", "Negative numbers", "Equations", "Word problems", "Timed tests", "Reference charts"];
-const ALL_RAW: Page[] = [...MONTHS.map((_, i) => monthPage(2027, i + 1)), yearPage(2027), yearPage(2028), schoolYear(2026), schoolYear(2027), ...planners, ...logs, ...charts, ...tablePages, ...arithPages, ...others.filter((p) => p.group !== "Number charts"), ...numbers, ...others.filter((p) => p.group === "Number charts"), ...drills, ...extra, ...papers, ...writing, ...cursives, ...classroom, ...games, ...queue];
+const MATH_ORDER = ["Number charts", "Comparing and rounding", "Addition", "Subtraction", "Mixed practice", "Times tables", "Multiplication charts", "Multiplication", "Division", "Fractions", "Decimals and percent", "Telling time", "Money", "Measuring", "Negative numbers", "Equations", "Word problems", "Timed tests", "Reference charts"];
+const ALL_RAW: Page[] = [...MONTHS.map((_, i) => monthPage(2027, i + 1)), yearPage(2027), yearPage(2028), schoolYear(2026), schoolYear(2027), ...planners, ...logs, ...charts, ...tablePages, ...arithPages, ...others.filter((p) => p.group !== "Number charts"), ...numbers, ...others.filter((p) => p.group === "Number charts"), ...drills, ...extra, ...papers, ...writing, ...cursives, ...classroom, ...games.filter((p) => !LATER.has(p.slug)), ...queue];
 const CAT_ORDER = Object.keys(CATS);
+for (const p of ALL_RAW) p.body.push(...extraBlocks(p));
 export const ALL: Page[] = [...ALL_RAW].sort((a, b) => CAT_ORDER.indexOf(a.cat) - CAT_ORDER.indexOf(b.cat) || (a.cat === "math" ? MATH_ORDER.indexOf(a.group) - MATH_ORDER.indexOf(b.group) : 0));
 const today = new Date().toISOString().slice(0, 10);
 /** Pages whose release day has come. The daily build picks up new ones by itself. */

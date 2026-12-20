@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Json, Pic, Thumb, Top } from "@/components/bits";
 import { Ad } from "@/components/ads";
+import { Facts } from "@/components/facts";
 import { Maker } from "@/components/maker";
 import { renderKind } from "@/lib/kinds";
 import { mapFor } from "@/lib/maps-load";
@@ -35,7 +36,7 @@ export default async function SheetPage(props: Props) {
             {p.variants.length > 1 && <div className="made">
               <h2>Ready-made PDFs</h2>
               <ul>
-                {p.variants.map((v) => <li key={v.id}><a href={fileOf(p, v)} download><Pic page={p} variant={v} />{v.label}</a></li>)}
+                {p.variants.map((v) => <li key={v.id}><a href={fileOf(p, v)} download><Pic page={p} variant={v} alt={`${p.h1}, ${v.label[0].toLowerCase()}${v.label.slice(1)}`} />{v.label}</a></li>)}
               </ul>
             </div>}
           </Maker>
@@ -43,15 +44,7 @@ export default async function SheetPage(props: Props) {
 
         <Ad unit="sheet" />
 
-        <div className="wrap facts">
-          {p.body.map((b) => (
-            <section key={b.h}>
-              <h2>{b.h}</h2>
-              {b.p.map((t) => <p key={t}>{t}</p>)}
-              {b.rows && <table className="rows"><tbody>{b.rows.map((r) => <tr key={r.join()}>{r.map((x) => <td key={x}>{x}</td>)}</tr>)}</tbody></table>}
-            </section>
-          ))}
-        </div>
+        <Facts blocks={p.body} />
 
         <section className="wrap"><div className="more">
           <h2>{MORE[p.group] ?? `More ${p.group.toLowerCase()}`}</h2>
@@ -60,7 +53,7 @@ export default async function SheetPage(props: Props) {
       </main>
       <Json data={{
         "@context": "https://schema.org", "@type": p.grade || ["math", "writing", "maps"].includes(p.cat) ? "LearningResource" : "CreativeWork", "@id": `${SITE.url}${path(p)}#sheet`, name: p.h1, description: p.desc, url: SITE.url + path(p),
-        inLanguage: "en-US", isAccessibleForFree: true, license: `${SITE.url}/terms`, publisher: { "@id": `${SITE.url}/#org` }, isPartOf: { "@id": `${SITE.url}/#site` },
+        inLanguage: "en-US", datePublished: p.publish ?? SITE.published, dateModified: p.publish ?? SITE.updated, isAccessibleForFree: true, license: `${SITE.url}/terms`, publisher: { "@id": `${SITE.url}/#org` }, isPartOf: { "@id": `${SITE.url}/#site` },
         ...(p.grade ? { educationalLevel: GRADES.find((g) => g.tag === p.grade)?.name ?? p.grade, learningResourceType: "Worksheet", audience: { "@type": "EducationalAudience", educationalRole: "teacher" } } : {}),
         image: { "@type": "ImageObject", contentUrl: SITE.url + imgOf(p), caption: p.h1, creditText: SITE.name, creator: { "@id": `${SITE.url}/#org` }, copyrightNotice: SITE.owner.company, license: `${SITE.url}/terms`, acquireLicensePage: `${SITE.url}/terms` },
         encoding: p.variants.map((v) => ({ "@type": "MediaObject", name: v.label, encodingFormat: "application/pdf", contentUrl: SITE.url + fileOf(p, v) })),

@@ -7,6 +7,8 @@ import { ALL, path, type Page } from "../lib/catalog";
 import { MONTHS } from "../lib/dates";
 import { svgInner } from "../lib/draw";
 import { renderKind } from "../lib/kinds";
+import { knitSvg } from "../lib/knit";
+import { season } from "../lib/season";
 import { SITE } from "../lib/site";
 import { FILES } from "./raster";
 
@@ -42,19 +44,20 @@ const posts = Array.from({ length: days }, (_, i) => {
 });
 
 fs.mkdirSync(dir, { recursive: true });
+const xmas = season(`${ym}-15`) === "christmas", strip = xmas ? `<div style="height:95px;margin:-64px -72px 0;background:url('data:image/svg+xml,${encodeURIComponent(knitSvg(5, "#ffffff"))}') 50% 0 repeat-x"></div>` : "";
 const b64 = (f: string) => fs.readFileSync(f).toString("base64"), ui = "node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2";
 const face = (n: string, w: string, f: string) => `@font-face{font-family:"${n}";font-weight:${w};font-stretch:62% 125%;src:url(data:font/woff2;base64,${b64(f)})}`;
 const css = `${face("UI", "100 900", ui)}${face("S", "400", FILES.sans)}${face("S", "700", FILES["sans-bold"])}${face("K", "400", FILES.school)}${face("K", "700", FILES["school-bold"])}${face("C", "400", FILES.cursive)}${face("B", "700", FILES["book-bold"])}
-*{box-sizing:border-box;margin:0}body{width:1080px;height:1350px;background:#ffe873;color:#16181d;font-family:UI;padding:64px 72px;display:flex;flex-direction:column;gap:44px}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1350px;background:${xmas ? "#a81e2b" : "#ffe873"};color:${xmas ? "#ffffff" : "#16181d"};font-family:UI;padding:64px 72px;display:flex;flex-direction:column;gap:44px}
 h1{font-family:B;font-size:72px;line-height:1.06;font-weight:700;letter-spacing:-.015em;text-wrap:balance}main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 .s{background:#fff;box-shadow:0 3px 5px rgb(60 45 0/.35),0 24px 44px -14px rgb(60 45 0/.4)}.s svg{display:block;width:100%}.fc{font-family:C}.fb{font-family:B}.fs{font-family:S}.fk{font-family:K}footer{font-size:34px;font-weight:640}`;
 const browser = await chromium.launch({ channel: "chrome" }), queue = [...posts];
 await Promise.all(Array.from({ length: 4 }, async () => {
   const t = await browser.newPage({ viewport: { width: 1080, height: 1350 } });
   for (let q = queue.shift(); q; q = queue.shift()) {
-    const s = renderKind(q.page.kind, q.page.opts)[0], lines = q.page.h1.length > 26 ? 2 : 1, room = 1350 - 128 - 88 - 45 - 74 * lines - 30;
+    const s = renderKind(q.page.kind, q.page.opts)[0], lines = q.page.h1.length > 26 ? 2 : 1, room = 1350 - (xmas ? 75 : 0) - 128 - 88 - 45 - 74 * lines - 30;
     const w = Math.min(936, (room * s.w) / s.h);
-    await t.setContent(`<style>${css}</style><h1>${q.page.h1}</h1><main><div class="s" style="width:${w}px"><svg viewBox="0 0 ${s.w} ${s.h}">${svgInner(s)}</svg></div></main><footer>${SITE.domain}</footer>`);
+    await t.setContent(`<style>${css}</style>${strip}<h1>${q.page.h1}</h1><main><div class="s" style="width:${w}px"><svg viewBox="0 0 ${s.w} ${s.h}">${svgInner(s)}</svg></div></main><footer>${SITE.domain}</footer>`);
     await t.evaluate(() => document.fonts.ready);
     await t.screenshot({ path: q.image, type: "jpeg", quality: 90 });
   }

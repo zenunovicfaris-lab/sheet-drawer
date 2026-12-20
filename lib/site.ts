@@ -12,6 +12,9 @@ export const SITE = {
   ads: { sheet: "", list: "" },
   /** Who runs the site, as shown on /about and in the legal pages. */
   owner: { person: "Faris Zenunović", company: "ZT Media", country: "Bosnia and Herzegovina" },
+  /** First day online, and the last day sheets or text changed. Search engines see both. */
+  published: "2026-12-20",
+  updated: "2026-12-20",
   /** Date shown on the legal pages. Change it when a policy really changes. */
   policies: "December 20, 2026",
   /** Public key that tells Bing and others about new pages (IndexNow). Not a secret: it is served at /<key>.txt. */

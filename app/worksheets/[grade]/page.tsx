@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Ad } from "@/components/ads";
+import { Facts } from "@/components/facts";
 import { Json, Thumb, Top } from "@/components/bits";
-import { groups, imgOf, path, type Page } from "@/lib/catalog";
+import { groups, imgOf, type Page } from "@/lib/catalog";
+import { SKILLS_BY_GRADE } from "@/lib/hubs";
 import { GRADES, ofGrade } from "@/lib/grades";
 import { SITE } from "@/lib/site";
 
@@ -31,7 +33,7 @@ export default async function GradePage(props: Props) {
           <h1>{g.h1}</h1>
           <nav className="jump" aria-label="Other grades">{GRADES.map((x) => <a key={x.slug} href={`/worksheets/${x.slug}`} aria-current={x === g ? "page" : undefined}>{x.name}</a>)}</nav>
         </div></div>
-        <div className="wrap facts">{g.text.map(([h, p]) => <section key={h}><h2>{h}</h2><p>{p}</p></section>)}</div>
+        <Facts blocks={[...g.text.map(([h, p]) => ({ h, p: [p] })), ...(SKILLS_BY_GRADE[g.tag] ? [{ h: "Skills and standards", head: ["Skill", "Sheet", "Common Core"], rows: SKILLS_BY_GRADE[g.tag] }] : [])]} />
         <div className="wrap tight">
           {shelves(ps).map(({ g: name, items }) => (
             <section className="group" key={name}>
@@ -42,7 +44,8 @@ export default async function GradePage(props: Props) {
         </div>
         <Ad unit="list" />
       </main>
-      <Json data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: g.h1, url: `${SITE.url}/worksheets/${g.slug}`, hasPart: ps.map((p) => ({ "@type": "WebPage", name: p.h1, url: SITE.url + path(p) })) }} />
+      <Json data={{ "@context": "https://schema.org", "@type": "CollectionPage", "@id": `${SITE.url}/worksheets/${g.slug}#page`, name: g.h1, description: g.desc, url: `${SITE.url}/worksheets/${g.slug}`, inLanguage: "en-US", isPartOf: { "@id": `${SITE.url}/#site` }, publisher: { "@id": `${SITE.url}/#org` } }} />
+      <Json data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Home", ""], [g.h1, `/worksheets/${g.slug}`]].map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE.url + u })) }} />
     </>
   );
 }

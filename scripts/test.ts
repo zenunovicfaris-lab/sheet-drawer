@@ -10,6 +10,7 @@ import { DRILLS, makeDrill, prime, roman } from "../lib/sheets/math2";
 import { ELEMENTS, phi, ringmm, spot } from "../lib/sheets/useful";
 import { MAPS, STATES } from "../lib/sheets/maps";
 import { STORIES, makeStories } from "../lib/sheets/words";
+import { HUBS, SKILLS_BY_GRADE } from "../lib/hubs";
 import { DOLCH, makeFacts } from "../lib/sheets/class";
 import { WORDS, makeBingo, makeMaze, makeSearch, makeSudoku, singlesOnly, solutions, times } from "../lib/sheets/games";
 import { SKILLS, makeProblems } from "../lib/sheets/math";
@@ -155,6 +156,8 @@ for (const key of ["title", "desc", "h1", "lead"] as const) {
   }
 }
 assert.equal(new Set(ALL.map((p) => p.cat + p.slug)).size, ALL.length);
+// Links in the guide tables must lead to sheets that are online from the first day.
+for (const t of [...Object.values(HUBS).flatMap((h) => h.flatMap((b) => b.rows ?? [])), ...Object.values(SKILLS_BY_GRADE).flat()].flat()) { const [slug, text] = t.split("|"); if (text) assert.ok(ALL.some((p) => p.slug === slug && !p.publish), `guide links to ${slug}`); }
 // No paragraph may appear on two pages.
 const para = new Map<string, string>(), twice: string[] = [];
 for (const p of ALL) for (const b of p.body) for (const t of b.p) { if (para.has(t)) twice.push(`${p.slug} = ${para.get(t)}: ${t}`); para.set(t, p.slug); }

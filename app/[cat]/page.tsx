@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Ad } from "@/components/ads";
+import { Facts } from "@/components/facts";
 import { Json, Thumb, Top } from "@/components/bits";
-import { CATS, groups, inCat, imgOf, path, type Cat } from "@/lib/catalog";
+import { CATS, groups, inCat, imgOf, type Cat } from "@/lib/catalog";
+import { HUBS } from "@/lib/hubs";
 import { GRADES } from "@/lib/grades";
 import { SITE } from "@/lib/site";
 
@@ -33,9 +35,11 @@ export default async function Category({ params }: Props) {
             </section>
           ))}
         </div>
+        <Facts blocks={HUBS[cat]} />
         <Ad unit="list" />
       </main>
-      <Json data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: c.h1, url: `${SITE.url}/${cat}`, hasPart: inCat(cat).map((p) => ({ "@type": "WebPage", name: p.h1, url: SITE.url + path(p) })) }} />
+      <Json data={{ "@context": "https://schema.org", "@type": "CollectionPage", "@id": `${SITE.url}/${cat}#page`, name: c.h1, description: c.desc, url: `${SITE.url}/${cat}`, inLanguage: "en-US", isPartOf: { "@id": `${SITE.url}/#site` }, publisher: { "@id": `${SITE.url}/#org` } }} />
+      <Json data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Home", ""], [c.name, `/${cat}`]].map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE.url + u })) }} />
     </>
   );
 }

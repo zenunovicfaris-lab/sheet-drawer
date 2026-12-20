@@ -1,7 +1,7 @@
 // Pages for the third batch: timed tests, sight words, organizers, certificates and a few others.
 import type { Opts } from "./kinds";
 
-export type Spec = { cat: "calendars" | "games" | "maps" | "math" | "writing" | "planners" | "paper"; slug: string; kind: string; name: string; h1?: string; title: string; group: string; grade?: string; opts: Opts; lead: string; variants: [id: string, label: string, opts: Opts][]; body: [string, string][] };
+export type Spec = { cat: "calendars" | "games" | "maps" | "math" | "writing" | "planners" | "paper"; slug: string; kind: string; name: string; h1?: string; title: string; group: string; grade?: string; opts: Opts; lead: string; variants: [id: string, label: string, opts: Opts][]; body: [string, string][]; table?: "weekdays" };
 const four = (o: Opts): Spec["variants"] => [1, 2, 3, 4].map((seed) => [`sheet-${seed}`, `Sheet ${seed}`, { ...o, seed }]);
 const timed = (slug: string, facts: string, name: string, title: string, grade: string, lead: string, body: [string, string][]): Spec => ({ cat: "math", slug, kind: "facts", name, title, group: "Timed tests", grade, opts: { facts }, lead, variants: four({ facts }), body });
 const org = (slug: string, id: string, name: string, title: string, lead: string, body: [string, string][], h1?: string): Spec => ({ cat: "writing", slug, kind: "organizer", name, h1, title, group: "Graphic organizers", opts: { org: id }, lead, variants: [["sheet", name, { org: id }]], body });
