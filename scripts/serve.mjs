@@ -7,7 +7,7 @@ const types = { html: "text/html", css: "text/css", js: "text/javascript", svg: 
 export function serve(port = 0, root = "out") {
   const server = http.createServer((q, r) => {
   const u = decodeURIComponent(new URL(q.url, "http://x").pathname);
-  const f = ["", ".html", "/index.html"].map((s) => path.join(root, u + s)).find((x) => fs.existsSync(x) && fs.statSync(x).isFile());
+  const base = path.resolve(root), f = ["", ".html", "/index.html"].map((s) => path.resolve(base, "." + u + s)).find((x) => x.startsWith(base + path.sep) && fs.existsSync(x) && fs.statSync(x).isFile());
   r.writeHead(f ? 200 : 404, { "content-type": types[(f ?? "x.html").split(".").pop()] ?? "application/octet-stream" });
   r.end(fs.readFileSync(f ?? `${root}/404.html`));
 }).listen(port);
