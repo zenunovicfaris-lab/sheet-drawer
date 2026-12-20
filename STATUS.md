@@ -18,12 +18,10 @@ Sajt ni u jednom trenutku ne smije odavati da ga je napravio AI. Svaki krug se p
 - Krug 10: treći pregled (sajt stvarno korišten na računaru, telefonu i tastaturom). Ispravljeno: naslov i ime fajla prate izbor, dugo ime na diplomi, poruke za pogrešan broj, tabele na 320 px, pretraga s greškama u kucanju, opisi za čitače ekrana. Novo: do 30 različitih listova s ključevima u jednom PDF-u
 - Stanje: 264 objavljenih + 64 u redu = 320 stranica, 734 PDF-a, 1.689 provjerenih linkova
 
-## Red poslova
-1. Raznolikost: skinuti tekstualni blok tamo gdje nema šta posebno da kaže
-2. Još stranica po potražnji
-3. SEO: naslovi, opisi, strukturirani podaci, slike, interni linkovi
-4. Brzina (Lighthouse) i pristupačnost
-6. About stranica: ljudskija, bez izmišljanja
+## Spremno za puštanje. Sljedeće, kad domena proradi
+1. Google Search Console: prijaviti sitemap, gledati koje stranice Google uzima
+2. Poslije 4 do 6 sedmica: širiti grupe koje dobijaju prikaze (red se prazni oko 15. marta 2027)
+3. AdSense prijava kad krenu posjete
 
 ## Nije uspjelo / namjerno ostavljeno
 - Hallmark FAIL 58 (više od 80 riječi na ekranu): stranice su za pretragu i čitanje, tekst ostaje
