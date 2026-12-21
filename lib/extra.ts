@@ -6,6 +6,8 @@ import { SHEET_EXAMPLES } from "./examples";
 import { makeStories } from "./sheets/words";
 import { WORDS } from "./sheets/games";
 import { makeProblems } from "./sheets/math";
+import { DAYS, MONTHS, dow, holidays } from "./dates";
+import { dayOfYear } from "./sheets/charts";
 
 const cols = (a: string[], n: number) => { const r = Math.ceil(a.length / n); return Array.from({ length: r }, (_, i) => Array.from({ length: n }, (_, c) => a[c * r + i] ?? "")); };
 
@@ -46,7 +48,16 @@ const REGION: Record<string, [string, string][]> = {
 const RULES: Record<string, string[]> = { wide: ["11/32 inch", "8.7 mm", "28"], college: ["9/32 inch", "7.1 mm", "34"], narrow: ["1/4 inch", "6.4 mm", "38"] };
 const GRIDS: Record<string, [string, string, string]> = { quarter: ["1/4 inch", "6.35 mm", "32 by 42"], half: ["1/2 inch", "12.7 mm", "16 by 21"], "1in": ["1 inch", "25.4 mm", "8 by 10"], fifth: ["1/5 inch", "5.08 mm", "40 by 52"], cm: ["1 cm", "0.39 inch", "20 by 26"], "5mm": ["5 mm", "0.2 inch", "40 by 53"] };
 
+const fedRows = (y: number) => holidays(y).filter((h) => h.federal).map((h) => [h.name, `${DAYS[dow(y, h.m, h.d)]}, ${MONTHS[h.m - 1]} ${h.d}`, h.observed ?? "Same day"]);
+const NEW_FACTS: Record<string, () => Block[]> = {
+  "decimal-to-fraction-chart": () => [{ h: "Decimals people look up most", p: [], head: ["Decimal", "Fraction", "How"], rows: [["0.125", "1/8", "125/1000, divide both by 125"], ["0.25", "1/4", "25/100, divide by 25"], ["0.375", "3/8", "375/1000, divide by 125"], ["0.4", "2/5", "4/10, divide by 2"], ["0.6", "3/5", "6/10, divide by 2"], ["0.625", "5/8", "625/1000, divide by 125"], ["0.75", "3/4", "75/100, divide by 25"], ["0.875", "7/8", "875/1000, divide by 125"], ["1.5", "1 1/2 or 3/2", "The 1 stays whole, .5 is 1/2"], ["2.5", "2 1/2 or 5/2", "Same idea"]] }],
+  "kitchen-conversion-chart": () => [{ h: "What a cup weighs", p: ["Weights from the King Arthur Baking ingredient chart. Spoon flour into the cup and level it. Scooping straight from the bag packs in a lot more."], head: ["1 cup of", "Ounces", "Grams"], rows: [["All-purpose flour", "4 1/4", "120"], ["Granulated sugar", "7", "198"], ["Brown sugar, packed", "7 1/2", "213"], ["Butter (2 sticks)", "8", "227"], ["Water", "8.3", "237"]] }],
+  "federal-holidays-2027": () => [{ h: "All 11, with the day off", p: [], head: ["Holiday", "Date", "Day off"], rows: fedRows(2027) }, { h: "And in 2028", p: [], head: ["Holiday", "Date", "Day off"], rows: fedRows(2028) }],
+  "julian-date-calendar-2027": () => [{ h: "First day of each month", p: [], head: ["Month", "2027", "2028"], rows: MONTHS.map((m, i) => [m, String(dayOfYear(2027, i + 1, 1)).padStart(3, "0"), String(dayOfYear(2028, i + 1, 1)).padStart(3, "0")]) }],
+};
+
 export function extraBlocks(p: Page): Block[] {
+  if (NEW_FACTS[p.slug]) return NEW_FACTS[p.slug]();
   if (SHEET_EXAMPLES[p.slug]) return SHEET_EXAMPLES[p.slug];
   if (SLUG_FACTS[p.slug]) return SLUG_FACTS[p.slug];
   const o = p.opts, id = String(o.log ?? "");

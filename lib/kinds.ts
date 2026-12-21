@@ -12,6 +12,7 @@ import { STORIES, stories } from "./sheets/words";
 import * as xm from "./sheets/christmas";
 import * as games from "./sheets/games";
 import * as logs from "./sheets/logs";
+import * as charts from "./sheets/charts";
 import type { Opts } from "./sheets/shared";
 
 export type { Opts };
@@ -71,6 +72,10 @@ export const KINDS: Record<string, Kind> = {
   addchart: { fields: [pick("size", "Goes up to", [[10, "10 + 10"], [12, "12 + 12"]]), pick("fill", "Numbers", [["full", "All filled in"], ["blank", "Empty grid"]]), PAPER], defaults: { ...base, size: 10, fill: "full" }, render: math2.addchart },
   roman: { fields: [PAPER], defaults: base, render: math2.romanchart },
   primes: { fields: [PAPER], defaults: base, render: math2.primes },
+  decfrac: { fields: [pick("set", "Chart", [["common", "Common fractions"], ["inch", "64ths of an inch"]]), PAPER], defaults: { ...base, set: "common" }, render: charts.decfrac },
+  kitchen: { fields: [pick("units", "Units", [["both", "US and metric"], ["us", "US only"]]), PAPER], defaults: { ...base, units: "both" }, render: charts.kitchen },
+  fedholidays: { fields: [count("year", "Year", 2022, 2199), PAPER], defaults: { ...base, year: 2027 }, render: charts.fedholidays },
+  julian: { fields: [YEAR, PAPER], defaults: { ...base, year: 2027 }, render: charts.julian },
   squares: { fields: [PAPER], defaults: base, render: math2.squares },
   cursive: { fields: [pick("set", "Letters", [["lower", "Lowercase a to z"], ["upper", "Capitals A to Z"]]), PAPER], defaults: { ...base, set: "lower" }, render: cursive },
   cursiveletter: { fields: [PAPER], defaults: { ...base, set: "letter", text: "a" }, render: cursive },
