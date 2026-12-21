@@ -6,7 +6,7 @@ import { SITE } from "../lib/site";
 import { LIVE_GUIDES, guidePath } from "../lib/guides";
 
 const today = new Date().toISOString().slice(0, 10), all = process.argv.includes("--all");
-const urls = [...PAGES.filter((p) => all || p.publish === today).map((p) => SITE.url + path(p)), ...LIVE_GUIDES.filter((g) => all || g.approved === today).map((g) => SITE.url + guidePath(g))];
+const urls = [...PAGES.filter((p) => all || p.publish === today).map((p) => SITE.url + path(p)), ...LIVE_GUIDES.filter((g) => all || (g.release ?? g.approved) === today).map((g) => SITE.url + guidePath(g))];
 if (!SITE.live) console.log("The site is not live yet, nothing sent.");
 else if (!urls.length) console.log("No new pages today.");
 else {

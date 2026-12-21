@@ -3,7 +3,7 @@ import { Json, Thumb, Top } from "@/components/bits";
 import { Ad } from "@/components/ads";
 import { Facts } from "@/components/facts";
 import { PAGES } from "@/lib/catalog";
-import { GUIDES, guidePath } from "@/lib/guides";
+import { GUIDES, guidePath, isLive } from "@/lib/guides";
 import { SITE } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -14,7 +14,7 @@ const long = (d: string) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const g = await get(props);
-  return { title: g.title, description: g.desc, alternates: { canonical: guidePath(g) }, openGraph: { title: g.h1, description: g.lead, url: guidePath(g), type: "article" }, ...(g.approved ? {} : { robots: { index: false, follow: true } }) };
+  return { title: g.title, description: g.desc, alternates: { canonical: guidePath(g) }, openGraph: { title: g.h1, description: g.lead, url: guidePath(g), type: "article" }, ...(isLive(g) ? {} : { robots: { index: false, follow: true } }) };
 }
 
 export default async function GuidePage(props: Props) {
@@ -27,7 +27,7 @@ export default async function GuidePage(props: Props) {
           <nav className="crumb" aria-label="Breadcrumb"><a href="/guides">Guides</a></nav>
           <h1>{g.h1}</h1>
           <p>{g.lead}</p>
-          {g.approved && <p className="by">Checked by <a href={SITE.owner.profile} rel="noopener">{SITE.owner.person}</a>, {long(g.approved)}</p>}
+          {isLive(g) && <p className="by">Checked by <a href={SITE.owner.profile} rel="noopener">{SITE.owner.person}</a>, {long(g.approved!)}</p>}
         </div></div>
 
         {sheets.length > 0 && <section className="wrap"><div className="more">
@@ -45,8 +45,8 @@ export default async function GuidePage(props: Props) {
       </main>
       <Json data={{
         "@context": "https://schema.org", "@type": "Article", "@id": `${SITE.url}${guidePath(g)}#article`, headline: g.h1, description: g.desc, url: SITE.url + guidePath(g), inLanguage: "en-US",
-        datePublished: g.approved ?? g.written, dateModified: g.approved ?? g.written, author: { "@id": `${SITE.url}/#org` }, publisher: { "@id": `${SITE.url}/#org` }, isPartOf: { "@id": `${SITE.url}/#site` },
-        ...(g.approved ? { editor: { "@type": "Person", name: SITE.owner.person, url: `${SITE.url}/about`, sameAs: [SITE.owner.profile] } } : {}),
+        datePublished: isLive(g) ? g.approved : g.written, dateModified: isLive(g) ? g.approved : g.written, author: { "@id": `${SITE.url}/#org` }, publisher: { "@id": `${SITE.url}/#org` }, isPartOf: { "@id": `${SITE.url}/#site` },
+        ...(isLive(g) ? { editor: { "@type": "Person", name: SITE.owner.person, url: `${SITE.url}/about`, sameAs: [SITE.owner.profile] } } : {}),
         ...(g.sources ? { citation: g.sources.map(([name, url]) => ({ "@type": "CreativeWork", name, url })) } : {}),
         mentions: sheets.map((p) => ({ "@type": "CreativeWork", name: p.h1, url: `${SITE.url}/${p.cat}/${p.slug}` })),
       }} />
