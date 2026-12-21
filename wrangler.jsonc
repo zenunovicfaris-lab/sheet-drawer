@@ -1,5 +1,6 @@
 {
   "name": "sheet-drawer",
   "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "sheetdrawer.com", "custom_domain": true }],
   "assets": { "directory": "./out", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" }
 }
