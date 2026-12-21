@@ -8,6 +8,7 @@ import { mapFor } from "@/lib/maps-load";
 import { CATS, PAGES, fileOf, find, imgOf, path, related } from "@/lib/catalog";
 import { GRADES } from "@/lib/grades";
 import { SITE } from "@/lib/site";
+import { guidePath, guidesFor } from "@/lib/guides";
 
 const MORE: Record<string, string> = { Health: "More health logs", Home: "More for the house", Money: "More for money", "School and groups": "More for school and groups", "Week and day": "More planners", "Full year and blank": "More calendars", "Telling time": "More clocks", "Note taking": "More paper", "Mixed practice": "More practice", "United States": "More US maps", World: "More maps", Continents: "More maps", Christmas: "More for Christmas", Awards: "More planners and charts", Office: "More for the office", "Cards and tags": "More cards and lists", Measuring: "More to measure with", "Cards and spelling": "More for writing", Cursive: "More handwriting", "Cursive letters": "More cursive" };
 type Props = { params: Promise<{ cat: string; slug: string }> };
@@ -45,6 +46,8 @@ export default async function SheetPage(props: Props) {
         <Ad unit="sheet" />
 
         <Facts blocks={p.body} />
+
+        {guidesFor(p.slug).length > 0 && <section className="wrap"><div className="more"><h2>Read more</h2><ul>{guidesFor(p.slug).map((g) => <li key={g.slug}><a href={guidePath(g)}>{g.h1}</a></li>)}</ul></div></section>}
 
         <section className="wrap"><div className="more">
           <h2>{MORE[p.group] ?? `More ${p.group.toLowerCase()}`}</h2>

@@ -18,7 +18,8 @@ Sajt ni u jednom trenutku ne smije odavati da ga je napravio AI. Svaki krug se p
 - Krug 10: treći pregled (sajt stvarno korišten na računaru, telefonu i tastaturom). Ispravljeno: naslov i ime fajla prate izbor, dugo ime na diplomi, poruke za pogrešan broj, tabele na 320 px, pretraga s greškama u kucanju, opisi za čitače ekrana. Novo: do 30 različitih listova s ključevima u jednom PDF-u
 - Krug 11: božićna tema do 28. 2. 2027. i 11 božićnih listova; pravne stranice, AdSense priprema (pristanak, ads.txt, mjesta za oglase), llms.txt, feed, IndexNow, manifest, ikone, sheme
 - Krug 12: četiri SEO/GEO/AdSense provjere. Dodani odgovori u tekst, popunjeni primjeri i vodiči na svim sekcijama; 11 stranica za dijeljenje spojeno u jednu, slične osmosmjerke idu u red za kasnije
-- Stanje: 246 listova + 25 ostalih stranica = 271 objavljena, 75 u redu, 702 PDF-a
+- Krug 13 (21. 12.): Semrush istraživanje i plan sadržaja (`CONTENT-STRATEGY.md`, podaci u `D:\projekti\ideje\printables\semrush\`). Novo: tablica decimala u razlomke, kuhinjska tablica mjera, federalni praznici 2027., julijanski kalendar 2027. Kurzivna slova A–Z dobila opis velikog slova, česte greške i riječi za vježbu, i idu prva u red (s, f, j, g... po broju pretraga). Sekcija `/guides` s 4 vodiča (prsten, zahvalnica, expanded form, college/wide ruled): noindex dok ih ne odobriš
+- Stanje: 275 objavljenih stranica + 4 nacrta vodiča, 75 u redu
 
 ## Spremno za puštanje. Sljedeće, kad domena proradi
 1. Google Search Console: prijaviti sitemap, gledati koje stranice Google uzima
@@ -29,6 +30,7 @@ Sajt ni u jednom trenutku ne smije odavati da ga je napravio AI. Svaki krug se p
 - Hallmark FAIL 58 (više od 80 riječi na ekranu): stranice su za pretragu i čitanje, tekst ostaje
 
 ## Treba od Farisa
+- Pročitaj 4 vodiča (http://localhost:4310/guides kad pokreneš pregled). Za svaki koji je u redu, u `lib/guides.ts` upiši `approved: "2026-12-22"` (datum kad si pročitao). Ako želiš, dodaj i `take: "..."`: 2 do 4 rečenice tvojim riječima. Bez odobrenja vodič ostaje van Googlea, sitemapa i llms.txt
 - Provjeri About stranicu: piše tvoje ime i ZT Media, kao na socceru
 - Semrush (groupseotools) traži prijavu; kad se prijaviš u Chromeu, mogu provjeriti tačne brojke
 - Domena (sheetdrawer.com je bila slobodna 20. 12. 2026) i email hello@

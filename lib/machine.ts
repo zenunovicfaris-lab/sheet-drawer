@@ -2,6 +2,7 @@
 import { CATS, PAGES, imgOf, inCat, path, type Cat } from "./catalog";
 import { GRADES } from "./grades";
 import { SITE } from "./site";
+import { LIVE_GUIDES, guidePath } from "./guides";
 
 const x = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const line = (name: string, url: string, note: string) => `- [${name}](${SITE.url}${url}): ${note}`;
@@ -23,7 +24,7 @@ ${(Object.keys(CATS) as Cat[]).map((c) => `## ${CATS[c].name}\n\n${inCat(c).map(
 
 ${GRADES.map((g) => line(g.h1, `/worksheets/${g.slug}`, g.desc)).join("\n")}
 
-## About
+${LIVE_GUIDES.length ? `## Guides\n\n${LIVE_GUIDES.map((g) => line(g.h1, guidePath(g), g.lead)).join("\n")}\n\n` : ""}## About
 
 ${line("About", "/about", "Who runs the site")}
 ${line("How sheets are made and checked", "/editorial-policy", "Sources, checks and corrections")}

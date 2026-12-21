@@ -4,6 +4,7 @@ import { ALL } from "../lib/catalog";
 import * as fontkit from "@pdf-lib/fontkit";
 import fs from "node:fs";
 import { FILES } from "./raster";
+import { GUIDES } from "../lib/guides";
 import { DAYS, closures, daysIn, dow, easter, holidays } from "../lib/dates";
 import { KINDS, renderKind } from "../lib/kinds";
 import { DRILLS, makeDrill, prime, roman } from "../lib/sheets/math2";
@@ -160,7 +161,8 @@ assert.equal(new Set(ALL.map((p) => p.cat + p.slug)).size, ALL.length);
 for (const t of [...Object.values(HUBS).flatMap((h) => h.flatMap((b) => b.rows ?? [])), ...Object.values(SKILLS_BY_GRADE).flat()].flat()) { const [slug, text] = t.split("|"); if (text) assert.ok(ALL.some((p) => p.slug === slug && !p.publish), `guide links to ${slug}`); }
 // No paragraph may appear on two pages.
 const para = new Map<string, string>(), twice: string[] = [];
-for (const p of ALL) for (const b of p.body) for (const t of b.p) { if (para.has(t)) twice.push(`${p.slug} = ${para.get(t)}: ${t}`); para.set(t, p.slug); }
+for (const p of [...ALL, ...GUIDES]) for (const b of p.body) for (const t of b.p ?? []) { if (para.has(t)) twice.push(`${p.slug} = ${para.get(t)}: ${t}`); para.set(t, p.slug); }
+for (const g of GUIDES) { for (const s of g.sheets) assert.ok(ALL.some((p) => p.slug === s), `guide ${g.slug} links to missing sheet ${s}`); assert.ok(g.desc.length <= 170 && g.title.length <= 75, `guide ${g.slug} title or description too long`); }
 assert.equal(twice.length, 0, `paragraphs used twice:\n${twice.join("\n")}`);
 for (const p of ALL) {
   for (const b of p.body) assert.ok(b.p.length || b.rows?.length, `empty block in ${p.slug}: ${b.h}`);

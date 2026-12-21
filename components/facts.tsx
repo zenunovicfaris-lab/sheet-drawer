@@ -10,8 +10,8 @@ export function Rows({ head, rows }: { head?: string[]; rows: string[][] }) {
     </table>
   );
 }
-export const Facts = ({ blocks }: { blocks: { h: string; p?: string[]; head?: string[]; rows?: string[][] }[] }) => (
-  <div className="wrap facts">
+export const Facts = ({ blocks, read }: { blocks: { h: string; p?: string[]; head?: string[]; rows?: string[][] }[]; read?: boolean }) => (
+  <div className={read ? "wrap facts read" : "wrap facts"}>
     {blocks.map((b) => <section key={b.h}><h2>{b.h}</h2>{b.p?.map((t) => <p key={t}>{t}</p>)}{b.rows && <Rows head={b.head} rows={b.rows} />}</section>)}
   </div>
 );

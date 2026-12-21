@@ -5,6 +5,7 @@ import { season } from "@/lib/season";
 import { SITE } from "@/lib/site";
 import { CookieSettings } from "./ads";
 import { Find } from "./home";
+import { LIVE_GUIDES } from "@/lib/guides";
 
 export function Top({ at, xmas }: { at?: Cat; xmas?: boolean }) {
   return (
@@ -28,6 +29,7 @@ export function Foot() {
       <div className="wrap">
         <p>Free to print at home, at school and at work. Published by {SITE.owner.company}.</p>
         <ul>
+          {LIVE_GUIDES.length > 0 && <li><a href="/guides">Guides</a></li>}
           <li><a href="/about">About</a></li>
           <li><a href="/editorial-policy">How sheets are checked</a></li>
           <li><a href="/contact">Contact</a></li>

@@ -88,7 +88,7 @@ export function kitchen(o: Opts): Sheet[] {
 // ---------- federal holidays
 export function fedholidays(o: Opts): Sheet[] {
   const y = num(o.year, 2022, 2199, 2027), p = new Pen(ps(o)), list = holidays(y).filter((h) => h.federal), top = 100, h = (p.h - top - M - 40) / (list.length + 1), w = p.w - 2 * M, cols = [0, 0.48, 0.72];
-  header(p, `Federal holidays ${y}`, "The 11 days federal offices, banks and the mail close", false);
+  header(p, `Federal holidays ${y}`, "The 11 holidays set by federal law, with the day off when one lands on a weekend", false);
   ["Holiday", "Date", "Day off if it moves"].forEach((t, i) => p.text(M + 8 + cols[i] * w, top + h * 0.6, t, 10, { bold: true, c: SOFT }));
   list.forEach((d, i) => {
     const yy = top + h * (i + 1);
@@ -98,6 +98,7 @@ export function fedholidays(o: Opts): Sheet[] {
     p.text(M + 8 + cols[2] * w, yy + h * 0.55, d.observed ? d.observed.replace(/^(\w{3})\w*, (\w{3})\w* /, "$1, $2 ") : "", 13, { c: INK });
   });
   p.text(M, p.h - M - 8, "A holiday on Saturday is observed the Friday before, and one on Sunday the Monday after.", 10, { c: SOFT });
+  if (dow(y + 1, 1, 1) === 6) p.text(M, p.h - M - 24, `New Year's Day ${y + 1} is a Saturday, so Friday, December 31, ${y} is a day off as well.`, 10, { bold: true });
   return [p.done()];
 }
 

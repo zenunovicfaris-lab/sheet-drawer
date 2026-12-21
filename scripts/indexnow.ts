@@ -3,9 +3,10 @@
 //   npx tsx scripts/indexnow.ts --all    every page, once after launch
 import { PAGES, path } from "../lib/catalog";
 import { SITE } from "../lib/site";
+import { LIVE_GUIDES, guidePath } from "../lib/guides";
 
 const today = new Date().toISOString().slice(0, 10), all = process.argv.includes("--all");
-const urls = PAGES.filter((p) => all || p.publish === today).map((p) => SITE.url + path(p));
+const urls = [...PAGES.filter((p) => all || p.publish === today).map((p) => SITE.url + path(p)), ...LIVE_GUIDES.filter((g) => all || g.approved === today).map((g) => SITE.url + guidePath(g))];
 if (!SITE.live) console.log("The site is not live yet, nothing sent.");
 else if (!urls.length) console.log("No new pages today.");
 else {

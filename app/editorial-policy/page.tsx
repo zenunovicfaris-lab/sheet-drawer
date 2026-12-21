@@ -19,6 +19,10 @@ export default function Page() {
         <p>Answer keys are calculated together with the problems. Before every update, a separate test solves thousands of problems again and compares the results. It also confirms that each sudoku has one solution, that every maze has a way out, and that nothing is printed outside the page.</p>
       </section>
       <section>
+        <h2>Guides</h2>
+        <p>Guides answer one question each and link to the sheets that go with it. {SITE.owner.person} reads every guide and checks its numbers before it's listed. The date under the title is the day he did.</p>
+      </section>
+      <section>
         <h2>Corrections</h2>
         <p><a href="/contact">Tell us</a> the page and the sheet number under the title. Wrong answers and dates are fixed first.</p>
       </section>

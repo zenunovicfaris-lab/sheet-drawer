@@ -161,6 +161,13 @@ ul { margin: 0; padding: 0; list-style: none; }
 .facts section { min-width: 0; }
 
 .more { border-top: 1px solid var(--line); padding-block: 32px 64px; }
+.facts.read { grid-template-columns: minmax(0, 40rem); gap: 36px; }
+.head .by { font-size: 0.9375rem; color: var(--soft, #545a64); }
+.take { border-left: 4px solid var(--ink, #16181d); padding: 4px 0 4px 20px; max-width: 40rem; margin-block: 8px 40px; display: grid; gap: 8px; }
+.take h2 { font-size: 1.25rem; }
+.guides { list-style: none; padding: 0; display: grid; gap: 28px; }
+.guides a { font-size: 1.25rem; font-weight: 700; }
+.guides p { margin-top: 4px; }
 .more h2 { font-size: 1.5rem; margin-bottom: 20px; }
 .six { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px; align-items: start; }
 .thumb { display: block; color: var(--ink); min-width: 0; line-height: 1.35; text-decoration: none; }
