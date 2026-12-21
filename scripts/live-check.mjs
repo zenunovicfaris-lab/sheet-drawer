@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 const dir = process.argv[2], f = "lib/site.ts", old = fs.readFileSync(f, "utf8"), id = /adsense: "(ca-pub-\d+)"/.exec(old)?.[1];
 try {
   fs.writeFileSync(f, old.replace("live: false", "live: true"));
-  execSync("node scripts/clean.mjs && npx next build && node scripts/tidy.mjs", { stdio: "pipe" });
+  execSync("npx tsx scripts/make-files.ts && node scripts/clean.mjs && npx next build && node scripts/tidy.mjs", { stdio: "pipe" });
 } finally { fs.writeFileSync(f, old); }
 const all = fs.readdirSync("out", { recursive: true }).filter((x) => x.endsWith(".html") && !/404|_not-found/.test(x)), seen = { title: new Map(), desc: new Map() };
 // Guides Faris hasn't approved yet are meant to be noindex and out of the sitemap. Nothing else may be.

@@ -3,15 +3,14 @@ import { INK, Pen, RULE, SOFT, WASH, type Sheet } from "../draw";
 import { M, header, num, ps, wide, type Opts } from "./shared";
 
 const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
-/** 0.375 → ".375", 1/3 → ".333…". Up to `places` digits, trailing zeros dropped. */
+/** 3/8 → ".375", 1/6 → ".1666…". Long division to `places` digits, cut off (not rounded) with dots when it doesn't end. */
 export function dec(n: number, d: number, places = 4) {
-  const s = (n / d).toFixed(places).replace(/0+$/, "").replace(/\.$/, ".0");
-  let r = n % d; const seen = new Set<number>(); let k = 0;
-  while (r && !seen.has(r) && k < 40) { seen.add(r); r = (r * 10) % d; k++; }
-  const ends = r === 0 && k <= places;
-  return (n >= d ? s : s.replace(/^0/, "")) + (ends ? "" : "…");
+  let r = n % d, out = "";
+  for (let i = 0; i < places && r; i++) { r *= 10; out += Math.floor(r / d); r %= d; }
+  return `${n >= d ? Math.floor(n / d) : ""}.${out || "0"}${r ? "…" : ""}`;
 }
-export const pct = (n: number, d: number) => `${(Math.round((n / d) * 1000) / 10).toString()}%`;
+/** Exact when it ends within two decimals (1/16 → 6.25%), otherwise one decimal (1/3 → 33.3%). */
+export const pct = (n: number, d: number) => ((n * 10000) % d === 0 ? `${(n * 10000) / d / 100}%` : `${(Math.round((n / d) * 1000) / 10).toString()}%`);
 
 /** Fractions with these denominators, lowest terms only, in order of size. */
 export function fracs(dens: number[]) {
@@ -106,7 +105,7 @@ export function fedholidays(o: Opts): Sheet[] {
 export const dayOfYear = (y: number, m: number, d: number) => Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 0)) / 864e5);
 export function julian(o: Opts): Sheet[] {
   const y = num(o.year, 1900, 2199, 2027), p = new Pen(ps(o)), top = 92, w = p.w - 2 * M, cw = w / 13, h = (p.h - top - M - 18) / 32;
-  header(p, `Julian date calendar ${y}`, `Day of the year for every date. ${y % 4 === 0 ? "Leap year: 366 days" : "365 days"}.`, false);
+  header(p, `Julian date calendar ${y}`, `Day of the year for every date. ${daysIn(y, 2) === 29 ? "Leap year: 366 days" : "365 days"}.`, false);
   p.rect(M, top, w, h, { fill: WASH });
   MONTHS.forEach((mo, i) => p.text(M + cw * (i + 1.5), top + h * 0.7, mo.slice(0, 3), 10.5, { bold: true, align: "middle" }));
   for (let d = 1; d <= 31; d++) {

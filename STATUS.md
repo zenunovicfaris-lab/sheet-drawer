@@ -30,7 +30,9 @@ Sajt ni u jednom trenutku ne smije odavati da ga je napravio AI. Svaki krug se p
 - Hallmark FAIL 58 (više od 80 riječi na ekranu): stranice su za pretragu i čitanje, tekst ostaje
 
 ## Treba od Farisa
-- Pročitaj 4 vodiča (http://localhost:4310/guides kad pokreneš pregled). Za svaki koji je u redu, u `lib/guides.ts` upiši `approved: "2026-12-22"` (datum kad si pročitao). Ako želiš, dodaj i `take: "..."`: 2 do 4 rečenice tvojim riječima. Bez odobrenja vodič ostaje van Googlea, sitemapa i llms.txt
+- Pročitaj 4 vodiča (http://localhost:4310/guides kad pokreneš pregled). Za svaki koji je u redu, u `lib/guides.ts` upiši `approved: "2026-12-22"` (datum kad si pročitao). Ako želiš, dodaj i `take: "..."`: 2 do 4 rečenice tvojim riječima. Bez odobrenja vodič ostaje van Googlea, sitemapa i llms.txt. Vodiči ne pomažu za AdSense dok ih ne odobriš
+- Kad odobriš prvi vodič, na editorial policy se sama pojavi rečenica: "Faris Zenunović reads every guide and checks its numbers before it's listed. The date under the title is the day he did." Potvrdi da to stoji tako i da ćeš ih zaista čitati
+- 26 stranica s kurzivnim slovima (red od 11. 1. 2027, prvo s, f, j, g) nema odobravanja kao vodiči. Opisi velikih slova su u `lib/more.ts` (`CURSIVE_CAPS`), provjereni prema fontu. Baci pogled prije 11. 1.
 - Provjeri About stranicu: piše tvoje ime i ZT Media, kao na socceru
 - Semrush (groupseotools) traži prijavu; kad se prijaviš u Chromeu, mogu provjeriti tačne brojke
 - Domena (sheetdrawer.com je bila slobodna 20. 12. 2026) i email hello@

@@ -31,7 +31,7 @@ export const GUIDES: Guide[] = [
     title: "How to Write a Thank-You Note (Examples for Gifts, Money and Teachers)", h1: "How to write a thank-you note",
     desc: "A simple order for a thank-you note, with short examples for a gift, money, a wedding present, a teacher and notes written by kids.",
     lead: "Three or four sentences are enough. What makes a note good is that it could only have been written to that one person.",
-    sheets: ["thank-you-notes", "letter-to-santa"],
+    sheets: ["thank-you-notes"],
     sources: [["The Emily Post Institute, wedding thank-yous", "https://emilypost.com/advice/wedding-thank-yous"]],
     body: [
       { h: "The order that works", p: ["Start with their name. Thank them for the thing itself, by name. Say how you're using it, or how it made you feel. Add a line about them or about seeing them soon. Sign it.", "That's it. If the note is late, one short line saying so is plenty. Skip the paragraph about how busy you've been."] },
@@ -39,7 +39,7 @@ export const GUIDES: Guide[] = [
       { h: "For money or a gift card", p: ["Say what the money is going toward, and leave out the amount. \"Thank you for the check. It's going into the fund for my first car, which is now a little less imaginary.\" If you don't know yet, say that you're saving it for something you'll enjoy."] },
       { h: "For a wedding present", p: ["Both names can go at the bottom, but one person usually writes the note. Mention the gift and something from the day, if the person was there. \"We loved seeing you dance with Grandpa.\" Gifts that came off the registry still get their own sentence, not a form letter."] },
       { h: "For a teacher", p: ["Teachers keep these. Name one thing they did that you noticed. \"Leo talks about the frog unit at dinner every night\" says more than \"thank you for a great year.\" If your child writes a line too, leave it as it is, spelling and all."] },
-      { h: "When kids write them", p: ["Young children can fill in a card with blanks: who it's for, what the present was, and one thing they like about it. By second or third grade most can write the three sentences themselves if you leave the gift list next to them.", "Our fill-in thank-you notes print four to a page. Cut them apart and let the kids add a drawing on the back."] },
+      { h: "When kids write them", p: ["Young children can fill in a card with blanks: who it's for, what the present was, and one thing they like about it. By second or third grade most can write the three sentences themselves if you leave the gift list next to them.", "Our fill-in thank-you notes print two to a page, with the first words already there. Cut them apart and let the kids add a drawing on the back."] },
       { h: "How soon to send it", p: [], head: ["After", "Send it within"], rows: [["A birthday or holiday gift", "About two weeks"], ["A wedding gift", "Three months is the usual outside limit"], ["A job interview", "A day, by email is fine"], ["A dinner or overnight stay", "A few days"]] },
       { h: "Ways to sign off", p: [], head: ["To", "Try"], rows: [["Family and close friends", "Love, Lots of love, Hugs"], ["Friends and neighbors", "Thanks again, Warmly, See you soon"], ["Teachers and coworkers", "With thanks, Gratefully, All the best"], ["Someone you barely know", "Sincerely, With appreciation"]] },
     ],
