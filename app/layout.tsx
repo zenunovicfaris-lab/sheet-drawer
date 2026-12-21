@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   openGraph: { siteName: SITE.name, type: "website", locale: "en_US" },
   twitter: { card: "summary_large_image" },
   alternates: { types: { "application/rss+xml": "/feed.xml" } },
+  verification: { google: "hny46MCrt-Bz0eQtsrKU1zkKANfHDZ_HH9ojV5nCG4U" },
   other: SITE.adsense ? { "google-adsense-account": SITE.adsense } : {},
 };
 export const viewport: Viewport = { themeColor: season() ? "#a81e2b" : "#ffe873" };
