@@ -29,6 +29,8 @@ Sajt ni u jednom trenutku ne smije odavati da ga je napravio AI. Svaki krug se p
 - Ostaje: Google Search Console + Bing Webmaster (sitemap https://sheetdrawer.com/sitemap.xml).
 - Mail: hello@sheetdrawer.com radi preko Cloudflare Email Routing, prosljeđuje na waltermachine4@gmail.com (samo prijem).
 
+- Vodiči 5–12 odobreni 21. 12.; izlaze sami (polje `release`): 24. 12. equivalent fractions, 28. 12. A4 vs Letter, 31. 12. negative times negative, 4. 1. cursive capitals, 7. 1. comparing fractions, 11. 1. Dolch vs Fry, 14. 1. how to tell time, 18. 1. Cornell notes.
+
 ## Spremno za puštanje. Sljedeće, kad domena proradi
 1. Google Search Console: prijaviti sitemap, gledati koje stranice Google uzima
 2. Poslije 4 do 6 sedmica: širiti grupe koje dobijaju prikaze (red se prazni oko 15. marta 2027)
