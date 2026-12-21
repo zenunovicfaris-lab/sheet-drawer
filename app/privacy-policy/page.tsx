@@ -14,6 +14,7 @@ export default function Page() {
       <section>
         <h2>What we collect</h2>
         <p>You don't need an account and we don't ask for your name. Our hosting provider, Cloudflare, processes technical data such as your IP address, browser type and the page requested, to deliver the site and protect it from abuse. We don't keep a copy of those logs ourselves.</p>
+        <p>To see which sheets are useful, we count visits with Cloudflare Web Analytics, which sets no cookies and doesn't follow individual visitors. When you download or print a PDF, we also count the page, the kind of sheet, whether you changed its settings, the paper size and your country. No IP address, name or other identifier is stored with that count.</p>
         <p>If you write to us, we keep your message and address only as long as we need to answer it.</p>
       </section>
       <section>

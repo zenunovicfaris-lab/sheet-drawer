@@ -1,6 +1,8 @@
 {
   "name": "sheet-drawer",
   "compatibility_date": "2026-12-01",
+  "main": "worker/index.js",
+  "analytics_engine_datasets": [{ "binding": "EVENTS", "dataset": "sheet_events" }],
   "routes": [{ "pattern": "sheetdrawer.com", "custom_domain": true }],
-  "assets": { "directory": "./out", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" }
+  "assets": { "directory": "./out", "binding": "ASSETS", "run_worker_first": ["/api/*"], "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" }
 }

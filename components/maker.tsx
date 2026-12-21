@@ -56,6 +56,7 @@ const EXACT = new Set(["graph", "lined", "dots", "iso", "hex", "handwriting", "r
 export function Maker({ label, kind: id, preset, file, first: given, children }: { first?: Sheet[]; label: string; kind: string; preset: Opts; file: string; children: ReactNode }) {
   const kind = KINDS[id];
   const [opts, setOpts] = useState<Opts>(() => ({ ...kind.defaults, ...preset }));
+  const startOpts = useRef(opts);
   const [page, setPage] = useState(0);
   const [busy, setBusy] = useState("");
   const [note, setNote] = useState("");
@@ -120,6 +121,11 @@ export function Maker({ label, kind: id, preset, file, first: given, children }:
         frame.onload = () => { clearTimeout(late); try { frame.contentWindow!.focus(); frame.contentWindow!.print(); } catch { open(); } };
         document.body.append(frame);
       }
+      // Counts the download or print: page, kind of sheet, settings changed or not, paper size. Nothing about the person.
+      try {
+        const c = Object.keys(opts).some((k) => k !== "seed" && opts[k] !== startOpts.current[k]);
+        navigator.sendBeacon?.("/api/event", JSON.stringify({ a: what, p: location.pathname, k: id, c, s: String(opts.paper ?? "") }));
+      } catch {}
       setTimeout(() => URL.revokeObjectURL(url), 300000);
     } catch {
       setNote("The PDF could not be made. Check your connection and try again.");
