@@ -11,7 +11,7 @@ export type Guide = {
 
 export const GUIDES: Guide[] = [
   {
-    slug: "how-to-measure-ring-size-at-home", written: "2026-12-21",
+    slug: "how-to-measure-ring-size-at-home", written: "2026-12-21", approved: "2026-12-21",
     title: "How to Measure Ring Size at Home (With a Printable Chart)", h1: "How to measure your ring size at home",
     desc: "Two ways to find a US ring size at home: measure a ring that fits, or wrap your finger. With a size table in millimeters and the mistakes that make rings too tight.",
     lead: "You need a ruler with millimeters, a strip of paper and five minutes. If you already own a ring that fits, it's even quicker.",
@@ -27,7 +27,7 @@ export const GUIDES: Guide[] = [
     ],
   },
   {
-    slug: "how-to-write-a-thank-you-note", written: "2026-12-21",
+    slug: "how-to-write-a-thank-you-note", written: "2026-12-21", approved: "2026-12-21",
     title: "How to Write a Thank-You Note (Examples for Gifts, Money and Teachers)", h1: "How to write a thank-you note",
     desc: "A simple order for a thank-you note, with short examples for a gift, money, a wedding present, a teacher and notes written by kids.",
     lead: "Three or four sentences are enough. What makes a note good is that it could only have been written to that one person.",
@@ -45,7 +45,7 @@ export const GUIDES: Guide[] = [
     ],
   },
   {
-    slug: "what-is-expanded-form", written: "2026-12-21",
+    slug: "what-is-expanded-form", written: "2026-12-21", approved: "2026-12-21",
     title: "Expanded Form in Math: What It Is, With Examples", h1: "What is expanded form?",
     desc: "Expanded form writes a number as the sum of what each digit is worth: 4,372 = 4,000 + 300 + 70 + 2. Examples with zeros, decimals, multiplication and powers of ten.",
     lead: "Expanded form takes a number apart by place value. 4,372 becomes 4,000 + 300 + 70 + 2, so you can see what each digit is actually worth.",
@@ -62,7 +62,7 @@ export const GUIDES: Guide[] = [
     ],
   },
   {
-    slug: "college-ruled-vs-wide-ruled", written: "2026-12-21",
+    slug: "college-ruled-vs-wide-ruled", written: "2026-12-21", approved: "2026-12-21",
     title: "College Ruled vs Wide Ruled Paper: The Difference", h1: "College ruled vs wide ruled paper",
     desc: "Wide ruled lines are 11/32 inch apart and college ruled are 9/32 inch. Which grades use which, how many lines fit on a page, and where narrow and primary paper fit in.",
     lead: "The only difference is the space between the lines. Wide ruled leaves 11/32 of an inch, about 8.7 mm. College ruled leaves 9/32, about 7.1 mm.",
