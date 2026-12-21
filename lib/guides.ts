@@ -77,7 +77,7 @@ export const GUIDES: Guide[] = [
     ],
   },
   {
-    slug: "equivalent-fractions", written: "2026-12-21",
+    slug: "equivalent-fractions", written: "2026-12-21", approved: "2026-12-21", release: "2026-12-24",
     title: "Equivalent Fractions: How to Find Them, With a Chart", h1: "Equivalent fractions",
     desc: "Equivalent fractions name the same amount, like 1/2, 2/4 and 4/8. How to make them, how to check two fractions in a few seconds, and a chart of the common ones.",
     lead: "Two fractions are equivalent when they stand for the same amount. Half a pizza cut into 2 slices or into 8 is still half a pizza, so 1/2 = 4/8.",
@@ -94,7 +94,7 @@ export const GUIDES: Guide[] = [
     ],
   },
   {
-    slug: "comparing-fractions", written: "2026-12-21",
+    slug: "comparing-fractions", written: "2026-12-21", approved: "2026-12-21", release: "2027-01-07",
     title: "Comparing Fractions: 5 Ways to Tell Which Is Bigger", h1: "How to compare fractions",
     desc: "Five ways to compare fractions, from the quickest to the one that always works: same denominator, same numerator, one half, common denominator and cross multiplying.",
     lead: "Most pairs of fractions can be compared without any calculating. Try the quick checks first and keep the common denominator for when they don't help.",
@@ -112,7 +112,7 @@ export const GUIDES: Guide[] = [
     ],
   },
   {
-    slug: "why-is-a-negative-times-a-negative-positive", written: "2026-12-21",
+    slug: "why-is-a-negative-times-a-negative-positive", written: "2026-12-21", approved: "2026-12-21", release: "2026-12-31",
     title: "Why Is a Negative Times a Negative Positive?", h1: "Why is a negative times a negative a positive?",
     desc: "Three ways to see why (−3) × (−4) = 12: a number pattern, the distributive property and a money example. With the sign rules in one table.",
     lead: "Because anything else would break the rules of arithmetic that already work for positive numbers. Here are three ways to see it, from the easiest to the one a math teacher would give.",
@@ -129,7 +129,7 @@ export const GUIDES: Guide[] = [
     ],
   },
   {
-    slug: "cursive-capital-letters", written: "2026-12-21",
+    slug: "cursive-capital-letters", written: "2026-12-21", approved: "2026-12-21", release: "2027-01-04",
     title: "Cursive Capital Letters: How Each One Is Formed", h1: "Cursive capital letters",
     desc: "How to write all 26 cursive capitals in the traditional style, which ones look nothing like print, which pairs get mixed up and the order that makes them easier to learn.",
     lead: "Most cursive capitals are a bigger, fancier version of the printed letter. A handful look like nothing you'd guess, and those are the ones worth slowing down for.",
@@ -145,7 +145,7 @@ export const GUIDES: Guide[] = [
     ],
   },
   {
-    slug: "dolch-vs-fry-sight-words", written: "2026-12-21",
+    slug: "dolch-vs-fry-sight-words", written: "2026-12-21", approved: "2026-12-21", release: "2027-01-11",
     title: "Dolch vs Fry Sight Words: What's the Difference?", h1: "Dolch vs Fry sight words",
     desc: "Dolch has 220 words split by grade level, Fry has 1,000 in order of how often they appear. How the two lists differ, which one schools use and how to teach either.",
     lead: "Both are lists of the words children meet most often in print. Dolch is shorter and grouped by grade. Fry is longer, includes nouns and runs in order of frequency.",
@@ -161,8 +161,8 @@ export const GUIDES: Guide[] = [
     ],
   },
   {
-    slug: "how-to-teach-telling-time", written: "2026-12-21",
-    title: "How to Teach a Child to Tell Time on an Analog Clock", h1: "How to teach telling time",
+    slug: "how-to-tell-time", written: "2026-12-21", approved: "2026-12-21", release: "2027-01-14",
+    title: "How to Tell Time on a Clock, Step by Step (for Kids and Parents)", h1: "How to tell time on a clock",
     desc: "The order that makes clock reading easier: hours, half hours, counting by fives, quarters, then minutes. What each grade covers and the mistakes kids make most.",
     lead: "Go in small steps and don't start with the minute hand. A child who can read the hour hand alone is halfway there.",
     sheets: ["telling-time-to-the-hour", "telling-time-to-the-half-hour", "telling-time-to-five-minutes", "telling-time-to-the-minute"],
@@ -178,7 +178,7 @@ export const GUIDES: Guide[] = [
     ],
   },
   {
-    slug: "a4-vs-letter-paper", written: "2026-12-21",
+    slug: "a4-vs-letter-paper", written: "2026-12-21", approved: "2026-12-21", release: "2026-12-28",
     title: "A4 vs Letter Paper: Size Difference and How to Print", h1: "A4 vs Letter paper",
     desc: "Letter is 8.5 x 11 inches and A4 is 210 x 297 mm, a bit narrower and taller. Who uses which, and how to print one on the other without losing the edges.",
     lead: "US Letter is 8.5 by 11 inches. A4 is 210 by 297 millimeters, which is about 8.27 by 11.69 inches. A4 is a bit narrower and noticeably taller.",
@@ -195,7 +195,7 @@ export const GUIDES: Guide[] = [
     ],
   },
   {
-    slug: "cornell-notes-method", written: "2026-12-21",
+    slug: "cornell-notes-method", written: "2026-12-21", approved: "2026-12-21", release: "2027-01-18",
     title: "The Cornell Notes Method: How to Take and Use Them", h1: "How to take Cornell notes",
     desc: "How the Cornell note-taking method works: the three parts of the page, what to write in each, how to study from them afterward and where students go wrong.",
     lead: "Cornell notes split the page into three parts: a wide column for notes, a narrow column for questions and a box at the bottom for a summary. Most of the value comes after class.",
