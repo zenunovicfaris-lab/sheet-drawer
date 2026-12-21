@@ -21,7 +21,7 @@ export default function Page() {
       </section>
       {LIVE_GUIDES.length > 0 && <section>
         <h2>Guides</h2>
-        <p>Guides answer one question each and link to the sheets that go with it. {SITE.owner.person} reads every guide and checks its numbers before it's listed. The date under the title is the day he did.</p>
+        <p>Guides answer one question each and link to the sheets that go with it. {SITE.owner.person} reads every guide and checks its numbers before it's listed. The date under the title is the day it was checked.</p>
       </section>}
       <section>
         <h2>Corrections</h2>

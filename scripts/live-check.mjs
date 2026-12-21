@@ -9,7 +9,7 @@ try {
   execSync("npx tsx scripts/make-files.ts && node scripts/clean.mjs && npx next build && node scripts/tidy.mjs", { stdio: "pipe" });
 } finally { fs.writeFileSync(f, old); }
 const all = fs.readdirSync("out", { recursive: true }).filter((x) => x.endsWith(".html") && !/404|_not-found/.test(x)), seen = { title: new Map(), desc: new Map() };
-// Guides Faris hasn't approved yet are meant to be noindex and out of the sitemap. Nothing else may be.
+// Guides the editor hasn't approved yet are meant to be noindex and out of the sitemap. Nothing else may be.
 const url = (p) => "/" + p.replaceAll("\\", "/").replace(/(index)?\.html$/, "");
 const draft = (p) => /^\/guides(\/|$)/.test(url(p)) && fs.readFileSync(`out/${p}`, "utf8").includes('name="robots" content="noindex, follow"');
 const drafts = all.filter(draft), pages = all.filter((p) => !drafts.includes(p));

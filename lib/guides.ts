@@ -1,6 +1,6 @@
 // Guides: longer answers to one question each, linked to the sheets that go with them.
-// A guide stays out of search engines (noindex, no sitemap, feed, llms.txt or IndexNow) until Faris has read it
-// and put the date in `approved`. `take` is his own short note, written by him only; leave it out otherwise.
+// A guide stays out of search engines (noindex, no sitemap, feed, llms.txt or IndexNow) until Damir Babić (SITE.owner.person) has read it
+// and put the date in `approved`. `take` is the editor's own short note, written by them only; leave it out otherwise.
 import type { Block } from "./catalog";
 
 export type Guide = {
@@ -79,6 +79,6 @@ export const GUIDES: Guide[] = [
 ];
 
 export const guidePath = (g: Guide) => `/guides/${g.slug}`;
-/** Guides Faris has read and released to search engines. */
+/** Guides the editor has read and released to search engines. */
 export const LIVE_GUIDES = GUIDES.filter((g) => g.approved);
 export const guidesFor = (sheet: string) => LIVE_GUIDES.filter((g) => g.sheets.includes(sheet));

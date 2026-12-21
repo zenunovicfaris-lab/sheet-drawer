@@ -29,6 +29,9 @@ Sajt ni u jednom trenutku ne smije odavati da ga je napravio AI. Svaki krug se p
 ## Nije uspjelo / namjerno ostavljeno
 - Hallmark FAIL 58 (više od 80 riječi na ekranu): stranice su za pretragu i čitanje, tekst ostaje
 
+## Urednik (21. 12.)
+Na sajtu je kao urednik naveden Damir Babić, s linkom na LinkedIn (`owner` u `lib/site.ts`). Tvoje ime više nije nigdje na sajtu. `approved` znači da je Damir pročitao vodič. Za About stranicu fali njegova kratka biografija (čime se bavi), pošalji kad budeš imao.
+
 ## Treba od Farisa
 - 21. 12.: sva 4 vodiča odobrena (sada u indeksu, sitemapu, llms.txt; link "Guides" u podnožju). Po želji dodaj `take` u `lib/guides.ts`. Svaki novi vodič ide kao nacrt dok ne upišeš `approved`
 - 26 stranica s kurzivnim slovima (red od 11. 1. 2027, prvo s, f, j, g) nema odobravanja kao vodiči. Opisi velikih slova su u `lib/more.ts` (`CURSIVE_CAPS`), provjereni prema fontu. Baci pogled prije 11. 1.

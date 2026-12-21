@@ -162,7 +162,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .more { border-top: 1px solid var(--line); padding-block: 32px 64px; }
 .facts.read { grid-template-columns: minmax(0, 40rem); gap: 36px; }
-.head .by { font-size: 0.9375rem; color: var(--soft, #545a64); }
+.head .by { font-size: 0.9375rem; color: inherit; opacity: 0.9; }
+.head .by a { color: inherit; }
 .take { border-left: 4px solid var(--ink, #16181d); padding: 4px 0 4px 20px; max-width: 40rem; margin-block: 8px 40px; display: grid; gap: 8px; }
 .take h2 { font-size: 1.25rem; }
 .guides { list-style: none; padding: 0; display: grid; gap: 28px; }

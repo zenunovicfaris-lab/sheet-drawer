@@ -25,13 +25,13 @@ export default function About() {
       </section>
       <section>
         <h2>Who runs it</h2>
-        <p>{SITE.owner.person} started {SITE.name} and runs it from {SITE.owner.country}. It&apos;s published by {SITE.owner.company}, a small web company. Ads pay for the site, so the sheets can stay free. <a href="/editorial-policy">How sheets are made and checked</a> has the details.</p>
+        <p><a href={SITE.owner.profile} rel="me noopener">{SITE.owner.person}</a> runs {SITE.name}. It&apos;s published by {SITE.owner.company}, a small web company in {SITE.owner.country}. Ads pay for the site, so the sheets can stay free. <a href="/editorial-policy">How sheets are made and checked</a> has the details.</p>
       </section>
       <section>
         <h2>Something wrong?</h2>
         <p><a href="/contact">Tell us</a> which sheet and what you saw. Corrections come before new pages.</p>
       </section>
-      <Json data={{ "@context": "https://schema.org", "@type": "AboutPage", name: `About ${SITE.name}`, url: `${SITE.url}/about`, mainEntity: { "@id": `${SITE.url}/#org` }, author: { "@type": "Person", name: SITE.owner.person, worksFor: { "@type": "Organization", name: SITE.owner.company } } }} />
+      <Json data={{ "@context": "https://schema.org", "@type": "AboutPage", name: `About ${SITE.name}`, url: `${SITE.url}/about`, mainEntity: { "@id": `${SITE.url}/#org` }, author: { "@type": "Person", name: SITE.owner.person, sameAs: [SITE.owner.profile], worksFor: { "@type": "Organization", name: SITE.owner.company } } }} />
     </TextPage>
   );
 }

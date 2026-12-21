@@ -32,8 +32,8 @@ Za AdSense one rade glavni posao, jer ih pregledač vidi.
 ## Faza 2: vodiči (`/guides`)
 - Dva do tri sedmično, ne svaki dan. Do AdSense prijave najviše 10 do 15 jakih.
 - Svaki odgovara na jedno stvarno pitanje: brojke, tabela, primjer, i link na list koji to vježba.
-- **Dok ih Faris ne pročita, vodiči su noindex** i nema ih u sitemapu, feedu, llms.txt ni IndexNow. Pregledač AdSensea ih tada ne broji, pa se odbrana od „low value" i dalje oslanja na Fazu 1.
-- „Faris kaže" kutiju piše samo Faris. Nema izmišljenog iskustva u prvom licu.
+- **Dok ih Damir Babić (urednik) ne pročita, vodiči su noindex** i nema ih u sitemapu, feedu, llms.txt ni IndexNow. Pregledač AdSensea ih tada ne broji, pa se odbrana od „low value" i dalje oslanja na Fazu 1.
+- Kutiju s napomenom urednika piše samo Damir. Nema izmišljenog iskustva u prvom licu.
 
 Redoslijed (pretrage/KD → list na koji vodi):
 1. How to measure ring size at home (135K/31) → ring size chart
@@ -52,7 +52,7 @@ Redoslijed (pretrage/KD → list na koji vodi):
 ## Prije AdSense prijave
 1. soccer365.news skinut s AdSense naloga (HITNO, i dalje ima tvoj broj).
 2. Sajt živ na domeni najmanje 3 do 4 sedmice, Search Console bez grešaka.
-3. Faza 1 objavljena. Najmanje 8 vodiča koje je Faris pročitao i pustio u indeks, s njegovom kratkom napomenom na bar polovini.
+3. Faza 1 objavljena. Najmanje 8 vodiča koje je Damir pročitao i pustio u indeks, s njegovom kratkom napomenom na bar polovini.
 4. About, kontakt i pravne stranice provjerene, kontakt mail radi.
 
 ## Šta treba od Farisa

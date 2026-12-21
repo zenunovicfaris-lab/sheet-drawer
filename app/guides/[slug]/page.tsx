@@ -27,7 +27,7 @@ export default async function GuidePage(props: Props) {
           <nav className="crumb" aria-label="Breadcrumb"><a href="/guides">Guides</a></nav>
           <h1>{g.h1}</h1>
           <p>{g.lead}</p>
-          {g.approved && <p className="by">Checked by {SITE.owner.person}, {long(g.approved)}</p>}
+          {g.approved && <p className="by">Checked by <a href={SITE.owner.profile} rel="noopener">{SITE.owner.person}</a>, {long(g.approved)}</p>}
         </div></div>
 
         {sheets.length > 0 && <section className="wrap"><div className="more">
@@ -46,7 +46,7 @@ export default async function GuidePage(props: Props) {
       <Json data={{
         "@context": "https://schema.org", "@type": "Article", "@id": `${SITE.url}${guidePath(g)}#article`, headline: g.h1, description: g.desc, url: SITE.url + guidePath(g), inLanguage: "en-US",
         datePublished: g.approved ?? g.written, dateModified: g.approved ?? g.written, author: { "@id": `${SITE.url}/#org` }, publisher: { "@id": `${SITE.url}/#org` }, isPartOf: { "@id": `${SITE.url}/#site` },
-        ...(g.approved ? { editor: { "@type": "Person", name: SITE.owner.person, url: `${SITE.url}/about` } } : {}),
+        ...(g.approved ? { editor: { "@type": "Person", name: SITE.owner.person, url: `${SITE.url}/about`, sameAs: [SITE.owner.profile] } } : {}),
         ...(g.sources ? { citation: g.sources.map(([name, url]) => ({ "@type": "CreativeWork", name, url })) } : {}),
         mentions: sheets.map((p) => ({ "@type": "CreativeWork", name: p.h1, url: `${SITE.url}/${p.cat}/${p.slug}` })),
       }} />
