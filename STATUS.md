@@ -21,6 +21,13 @@ Sajt ni u jednom trenutku ne smije odavati da ga je napravio AI. Svaki krug se p
 - Krug 13 (21. 12.): Semrush istraživanje i plan sadržaja (`CONTENT-STRATEGY.md`, podaci u `D:\projekti\ideje\printables\semrush\`). Novo: tablica decimala u razlomke, kuhinjska tablica mjera, federalni praznici 2027., julijanski kalendar 2027. Kurzivna slova A–Z dobila opis velikog slova, česte greške i riječi za vježbu, i idu prva u red (s, f, j, g... po broju pretraga). Sekcija `/guides` s 4 vodiča (prsten, zahvalnica, expanded form, college/wide ruled): noindex dok ih ne odobriš
 - Stanje: 275 objavljenih stranica + 4 nacrta vodiča, 75 u redu
 
+## UŽIVO (21. 12. 2026)
+- https://sheetdrawer.com radi (Cloudflare Workers, deploy iz GitHub Actions, tajne CLOUDFLARE_API_TOKEN i CLOUDFLARE_ACCOUNT_ID postavljene). `live: true`, robots index.
+- Cloudflare: www -> apex 301 (redirect rule + proxied A www 192.0.2.1), Always Use HTTPS uključen.
+- AdSense ID izbačen (`adsense: ""`): nema ad koda ni ads.txt dok ne stigne prijateljev ca-pub. Kad stigne: upiši ga u lib/site.ts i pushaj.
+- IndexNow `--all` vratio 403 (nova domena, Bing još ne vidi ključ). Dnevni workflow šalje nove stranice; ponovi `npx tsx scripts/indexnow.ts --all` za dan-dva.
+- Ostaje: Google Search Console + Bing Webmaster (sitemap https://sheetdrawer.com/sitemap.xml), pravi kontakt mail umjesto hello@sheetdrawer.com.
+
 ## Spremno za puštanje. Sljedeće, kad domena proradi
 1. Google Search Console: prijaviti sitemap, gledati koje stranice Google uzima
 2. Poslije 4 do 6 sedmica: širiti grupe koje dobijaju prikaze (red se prazni oko 15. marta 2027)
