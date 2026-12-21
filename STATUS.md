@@ -26,7 +26,8 @@ Sajt ni u jednom trenutku ne smije odavati da ga je napravio AI. Svaki krug se p
 - Cloudflare: www -> apex 301 (redirect rule + proxied A www 192.0.2.1), Always Use HTTPS uključen.
 - AdSense ID izbačen (`adsense: ""`): nema ad koda ni ads.txt dok ne stigne prijateljev ca-pub. Kad stigne: upiši ga u lib/site.ts i pushaj.
 - IndexNow `--all` vratio 403 (nova domena, Bing još ne vidi ključ). Dnevni workflow šalje nove stranice; ponovi `npx tsx scripts/indexnow.ts --all` za dan-dva.
-- Ostaje: Google Search Console + Bing Webmaster (sitemap https://sheetdrawer.com/sitemap.xml), pravi kontakt mail umjesto hello@sheetdrawer.com.
+- Ostaje: Google Search Console + Bing Webmaster (sitemap https://sheetdrawer.com/sitemap.xml).
+- Mail: hello@sheetdrawer.com radi preko Cloudflare Email Routing, prosljeđuje na waltermachine4@gmail.com (samo prijem).
 
 ## Spremno za puštanje. Sljedeće, kad domena proradi
 1. Google Search Console: prijaviti sitemap, gledati koje stranice Google uzima
