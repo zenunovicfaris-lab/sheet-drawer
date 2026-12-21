@@ -9,7 +9,7 @@ const line = (name: string, url: string, note: string) => `- [${name}](${SITE.ur
 const newest = () => PAGES.filter((p) => p.publish).sort((a, b) => b.publish!.localeCompare(a.publish!)).slice(0, 30);
 
 export const machineFiles = (): Record<string, string> => ({
-  "ads.txt": `google.com, ${SITE.adsense.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n`,
+  ...(SITE.adsense ? { "ads.txt": `google.com, ${SITE.adsense.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n` } : {}),
   [`${SITE.indexnow}.txt`]: SITE.indexnow,
   "manifest.webmanifest": JSON.stringify({ name: SITE.name, short_name: SITE.name, description: "Free calendars, worksheets, maps and paper to print.", start_url: "/", display: "browser", background_color: "#ffffff", theme_color: "#ffe873", icons: [192, 512].map((n) => ({ src: `/icon-${n}.png`, sizes: `${n}x${n}`, type: "image/png" })) }),
   "llms.txt": `# ${SITE.name}

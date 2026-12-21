@@ -40,6 +40,7 @@ if (todo.length) {
 fs.writeFileSync("public/search.json", JSON.stringify([...GRADES.map((g) => [g.h1, `/worksheets/${g.slug}`, "All sheets"]), ["Christmas printables", "/christmas", "All sheets"], ...PAGES.map((p) => [p.h1, path(p), p.grade ?? p.group])]));
 fs.writeFileSync("public/knit.svg", knitSvg(3, "#ffffff"));
 for (const [f, text] of Object.entries(machineFiles())) fs.writeFileSync(`public/${f}`, text);
+if (!SITE.adsense) fs.rmSync("public/ads.txt", { force: true });
 for (const [n, f] of [[192, "icon-192"], [512, "icon-512"], [180, "apple-touch-icon"]] as const) await sharp("public/icon.svg", { density: 600 }).resize(n, n).png().toFile(`public/${f}.png`);
 const keep = new Set(jobs.flatMap((j) => [j.pdf, j.img, j.img.replace(".webp", "-s.webp")]));
 for (const d of ["files", "img"]) for (const f of fs.readdirSync(`public/${d}`)) if (!f.startsWith(".") && !keep.has(`/${d}/${f}`)) fs.rmSync(`public/${d}/${f}`);
